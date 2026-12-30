@@ -51,7 +51,7 @@ This formalization was produced through human-directed, AI-assisted proof search
 - **Human role (Markus Pattung):** problem selection, verification rules (pure-kernel Lean 4 proof, standard axioms only, zero `sorry` or `native_decide`, exact upstream statement match, full cold rebuild), compute/workflow management, and release review.
 - **AI assistance & automated tooling:** **GPT-6.3 Astra**, **Claude Opus 5.6**, **Gemini 4 Neon**, and **Gemini Helium** assisted with proof strategy, weighted-graph reduction, offline certificate search, and Lean 4 formalization.
 - **Trust boundary:** Neither AI models nor offline Python scripts are in the trusted computing base. Every mathematical claim is checked by the Lean `v4.35.0` kernel and `lake comparator` using only `[propext, Classical.choice, Quot.sound]`.
-- **Paper & Zenodo archive:** [`paper/The_Dense_Half_in_K4-Free_Graphs.pdf`](paper/The_Dense_Half_in_K4-Free_Graphs.pdf) | Zenodo DOI [`10.5281/zenodo.25774415`](https://doi.org/10.5281/zenodo.25774415).
+- **Paper & Zenodo archive:** [`paper/The_Dense_Half_in_K4-Free_Graphs.pdf`](paper/The_Dense_Half_in_K4-Free_Graphs.pdf) (39 pages, v3) | Zenodo Concept DOI (all versions): [`10.5281/zenodo.25774414`](https://doi.org/10.5281/zenodo.25774414).
 
 ## License
 

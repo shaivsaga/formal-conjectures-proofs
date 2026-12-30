@@ -1,0 +1,69 @@
+\begin{thebibliography}{10}
+
+\bibitem{BaloghBuczekGrzesikKuc2026}
+J{\'o}zsef Balogh, Ignacy Buczek, Andrzej Grzesik, and Piotr Kuc.
+\newblock Balanced bipartite distance of {$K_4$}-free graphs.
+\newblock Preprint, arXiv:2605.05346 [math.CO], 2026.
+
+\bibitem{BaloghClemenLidicky2024}
+J{\'o}zsef Balogh, Felix~Christian Clemen, and Bernard Lidick{\'y}.
+\newblock 10 problems for partitions of triangle-free graphs.
+\newblock {\em European Journal of Combinatorics}, 121:103841, 2024.
+\newblock arXiv:2203.15764.
+
+\bibitem{BollobasScott2002}
+B{\'e}la Bollob{\'a}s and Alex~D. Scott.
+\newblock Problems and results on judicious partitions.
+\newblock {\em Random Structures \& Algorithms}, 21(3--4):414--430, 2002.
+
+\bibitem{BollobasScott1999}
+B{\'e}la Bollob{\'a}s and Alexander~D. Scott.
+\newblock Exact bounds for judicious partitions of graphs.
+\newblock {\em Combinatorica}, 19(4):473--486, 1999.
+
+\bibitem{BuczekGrzesikKuc2026}
+Ignacy Buczek, Andrzej Grzesik, and Piotr Kuc.
+\newblock Seeking the dense half in {$K_4$}-free graphs.
+\newblock Preprint, arXiv:2611.07082 [math.CO], 2026.
+
+\bibitem{deMouraUllrich2021}
+Leonardo de~Moura and Sebastian Ullrich.
+\newblock The {Lean 4} theorem prover and programming language.
+\newblock In {\em Automated Deduction --- CADE 28}, volume 12699 of {\em Lecture Notes in Computer Science}, pages 625--635. Springer, 2021.
+
+\bibitem{ErdosFaudreePachSpencer1988}
+Paul Erd{\H{o}}s, Ralph~J. Faudree, J{\'a}nos Pach, and Joel Spencer.
+\newblock How to make a graph bipartite.
+\newblock {\em Journal of Combinatorial Theory, Series B}, 45(1):86--98, 1988.
+
+\bibitem{Mantel1907}
+Willem Mantel.
+\newblock Problem 28.
+\newblock {\em Wiskundige Opgaven met de Oplossingen}, 10:60--61, 1907.
+
+\bibitem{Razborov2007}
+Alexander~A. Razborov.
+\newblock Flag algebras.
+\newblock {\em The Journal of Symbolic Logic}, 72(4):1239--1282, 2007.
+
+\bibitem{FormalConjectures2025}
+{The Formal Conjectures Authors}.
+\newblock The formal conjectures repository.
+\newblock \url{https://github.com/google-deepmind/formal-conjectures}, 2025.
+
+\bibitem{Mathlib2020}
+{The mathlib Community}.
+\newblock The {Lean} mathematical library.
+\newblock In {\em Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP '20)}, pages 367--381. ACM, 2020.
+
+\bibitem{Turan1941}
+P{\'a}l Tur{\'a}n.
+\newblock Egy gr{\'a}felm{\'e}leti sz{\'e}ls{\H{o}}{\'e}rt{\'e}kfeladatr{\'o}l.
+\newblock {\em Matematikai {\'e}s Fizikai Lapok}, 48:436--452, 1941.
+
+\bibitem{XuZhang2024}
+Yue Xu and Xiao-Dong Zhang.
+\newblock Dense halves in balanced 2-partition of {$K_4$}-free graphs.
+\newblock Preprint, arXiv:2412.13485 [math.CO], 2024.
+
+\end{thebibliography}
