@@ -4,7 +4,7 @@ A pure-kernel Lean 4 (`v4.35.0`, module system) formal proof of Conjecture 2.3 o
 
 ## What is proved
 
-In `Challenge.lean` (statement) and `Solution.lean` (proved), `Arxiv.«2611.07082».k4_free_balanced_bipartition` proves:
+In `Challenge.lean` (statement) and `Solution.lean` (proved), `Arxiv2611_07082.k4_free_balanced_bipartition` proves:
 
 > For every $\varepsilon > 0$, there exists $N \in \mathbb{N}$ such that every $K_4$-free simple graph $G$ on $n \ge N$ vertices admits a balanced bipartition $V(G) = A \cup A^c$ with $||A| - |A^c|| \le 1$ in which both $A$ and $A^c$ contain at most $(425/6498 + \varepsilon)\,n^2$ internal edges.
 
@@ -22,7 +22,7 @@ This matches `FormalConjectures/Arxiv/2611.07082/DenseHalfK4Free.lean` in `googl
 
 - `Challenge.lean` — small, human-auditable statement module (Mathlib-only imports, deliberate `sorry`).
 - `Solution.lean` — proved module matching `Challenge.lean`.
-- `comparator.json` — `lake comparator` configuration for `Arxiv.«2611.07082».k4_free_balanced_bipartition`.
+- `comparator.json` — `lake comparator` configuration for `Arxiv2611_07082.k4_free_balanced_bipartition`.
 - `formalization.yaml` — Palomar Registry `v0.4` metadata.
 - `WeightedEquivalence.lean`, `BSharpCap/`, `DenseHalfK4Free/`, `H0Region/`, `DHK4/` — the 2,864 proof and certificate modules (all using Lean's `module` system).
 - `LICENSE` / `NOTICE` — Apache-2.0 license and upstream attributions.
