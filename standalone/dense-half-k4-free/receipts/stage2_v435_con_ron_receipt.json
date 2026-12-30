@@ -1,0 +1,44 @@
+{
+  "status": "PASS",
+  "verdict": "V435_REBUILD_AND_CON_RON_VERIFIED_PASS",
+  "completed_utc": "2026-12-30T00:26:51Z",
+  "upstream_statement_commit": "cf95275ab9c511809aadb90ee53855a2c9054188",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "target": "Arxiv.«2611.07082».k4_free_balanced_bipartition",
+  "transitive_module_count": 2864,
+  "build_wall_seconds": 16612.03,
+  "build_jobs": 28,
+  "v435_compatibility_patch_sha256": "de5cd188b7898e63157492484b98ccf33bcdde683fa6106e71d8f3c0e675adac",
+  "Reference_pp_sha256": "c05803cdf2b825a1c5651e53fcd7e41eea528d733958d1528c8401317aeb6bb4",
+  "Solution_pp_sha256": "c05803cdf2b825a1c5651e53fcd7e41eea528d733958d1528c8401317aeb6bb4",
+  "pp_all_exact_match": true,
+  "definition_hashes": {
+    "Arxiv.«2611.07082».innerEdges": "034b95e0ad8d48a927842c6b180d112423c1bdd5a782320d8d29f7d172dbc7a2"
+  },
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "leanchecker_solution": {
+    "exit": 0,
+    "wall_seconds": 5.34
+  },
+  "leanexport": {
+    "exit": 0,
+    "wall_seconds": 66.95,
+    "size_bytes": 1684238933,
+    "lines": 32350161,
+    "declarations": 350001,
+    "sha256": "4034da09ab31c762c8c58f6917d40c90e743fcfdf94da0e3f99cdadae9535cbb"
+  },
+  "con_ron_verified": {
+    "exit": 0,
+    "workers": 30,
+    "declarations_accepted": 350001,
+    "checks_passed": 349026,
+    "wall_seconds": 9673.23,
+    "peak_rss_kib": 120089684
+  }
+}

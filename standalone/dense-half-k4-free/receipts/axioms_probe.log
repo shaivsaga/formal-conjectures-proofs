@@ -1,0 +1,5 @@
+=== ProbeReference ===
+'Arxiv.«2611.07082».gateReference' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== ProbeSolution ===
+'Arxiv.«2611.07082».k4_free_balanced_bipartition' depends on axioms: [propext, Classical.choice, Quot.sound]

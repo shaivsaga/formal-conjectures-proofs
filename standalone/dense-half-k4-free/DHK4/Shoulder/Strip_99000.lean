@@ -1,0 +1,29 @@
+import DHK4.Shoulder.Glue
+import DHK4.Shoulder.Grid00
+import DHK4.Shoulder.RectCap
+
+set_option maxRecDepth 100000
+
+namespace DHK4.Shoulder
+
+theorem strip_99000 : Rect (599000 / 1000000) (604000 / 1000000) (31 / 50) (24 / 25) := by
+  have b0 : Rect (599000 / 1000000) (604000 / 1000000) (620000 / 1000000) (640000 / 1000000) :=
+    (g_99000_104000_620000_640000).mono (by norm_num [val]) (by norm_num [val])
+      (by norm_num [val]) (by norm_num [val])
+  have b1 : Rect (599000 / 1000000) (604000 / 1000000) (640000 / 1000000) (660000 / 1000000) :=
+    (g_99000_104000_640000_660000).mono (by norm_num [val]) (by norm_num [val])
+      (by norm_num [val]) (by norm_num [val])
+  have b2 : Rect (599000 / 1000000) (604000 / 1000000) (660000 / 1000000) (680000 / 1000000) :=
+    (g_99000_104000_660000_680000).mono (by norm_num [val]) (by norm_num [val])
+      (by norm_num [val]) (by norm_num [val])
+  have b3 : Rect (599000 / 1000000) (604000 / 1000000) (680000 / 1000000) (700000 / 1000000) :=
+    (g_99000_104000_680000_700000).mono (by norm_num [val]) (by norm_num [val])
+      (by norm_num [val]) (by norm_num [val])
+  have b4 : Rect (599000 / 1000000) (604000 / 1000000) (700000 / 1000000) (720000 / 1000000) :=
+    (g_99000_104000_700000_720000).mono (by norm_num [val]) (by norm_num [val])
+      (by norm_num [val]) (by norm_num [val])
+  have b5 : Rect (599000 / 1000000) (604000 / 1000000) (720000 / 1000000) (960000 / 1000000) :=
+    rect_of_corner _ _ _ _ (by norm_num) (by decide +kernel)
+  exact (b0.joinL (b1.joinL (b2.joinL (b3.joinL (b4.joinL b5))))).mono (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+
+end DHK4.Shoulder

@@ -65,6 +65,9 @@ def render_markdown(status: dict) -> str:
     main_bundles = [
         items for items in bundles.values() if items[0]["location_type"] == "main_subproject"
     ]
+    standalone_bundles = [
+        items for items in bundles.values() if items[0]["location_type"] == "standalone_subproject"
+    ]
 
     public_bundles = summary["total_bundles"]
     public_declarations = summary["total_declarations"]
@@ -76,10 +79,28 @@ def render_markdown(status: dict) -> str:
         "",
         f"> **Upstream baseline audited:** `google-deepmind/formal-conjectures` `main` `@` `{status['upstream_main_sha_audited']}` (plus pinned snapshot `{status['upstream_snapshot_sha']}`).",
         "",
+    ]
+
+    if standalone_bundles:
+        lines.extend([
+            "## Standalone Pure-Kernel Proof: Dense Half in $K_4$-Free Graphs (`425/6498`)",
+            "",
+            "- **Folder:** [`standalone/dense-half-k4-free`](standalone/dense-half-k4-free) | **Paper PDF:** [`The_Dense_Half_in_K4-Free_Graphs.pdf`](standalone/dense-half-k4-free/paper/The_Dense_Half_in_K4-Free_Graphs.pdf)",
+            "- **Declaration:** `Arxiv.«2611.07082».k4_free_balanced_bipartition` — full unconditional proof of Conjecture 2.3 of Buczek, Grzesik, and Kuc ([arXiv:2611.07082](https://arxiv.org/abs/2611.07082)), matching `FormalConjectures/Arxiv/2611.07082/DenseHalfK4Free.lean` (`cf95275ab9c511809aadb90ee53855a2c9054188`, byte-identical `pp.all` SHA-256 `c05803cd...`).",
+            "- **Committed source files (`Lean v4.34.1`):** All `2,864` proof modules (`WeightedEquivalence.lean`, `BSharpCap/`, `DenseHalfK4Free/`, `H0Region/`, `DHK4/`) plus `Solution.lean` in `standalone/dense-half-k4-free/` are pinned to `leanprover/lean4:v4.34.1` (non-`module` syntax). Cold-rebuilt from zero `.olean` files (`18,029.3 s`, `-DwarningAsError=true`, `0` failures) and checked with `leanchecker` on `Solution`, `DHK4.Main`, and `546` non-leaf modules (`receipts/clean_rebuild_receipt.json`).",
+            "- **Independent `Lean v4.35.0` replay & external kernel (`con-ron --verified`):** All `2,864` modules were independently rebuilt on `leanprover/lean4:v4.35.0` (`16,612.03 s`, 3-line compatibility patch), verified byte-identical `pp.all` and `innerEdges` hashes, passed `leanchecker Solution` (`5.34 s`), exported via `leanexport` (`350,001` declarations, `1.68 GB` ndjson, SHA-256 `4034da09...`), and re-checked outside Lean by `con-ron --verified` (`349,026/349,026` checks, `350,001` declarations accepted, `9,673.23 s`, exit `0`; `receipts/stage2_v435_con_ron_receipt.json`). Standard axioms `[propext, Classical.choice, Quot.sound]` only.",
+            "- **Palomar status:** Not submitted.",
+            "",
+            "---",
+            "",
+        ])
+
+    lines.extend([
         "## Live Scoreboard Summary",
         "",
         "| Bucket / Stage | Bundles | Declarations | Branch / Location | Verification Bar |",
         "| --- | ---: | ---: | --- | --- |",
+        f"| **Standalone Pure-Kernel Proof (`main`)** | {summary['by_stage_bundles'].get('STANDALONE_CON_RON_VERIFIED', 0)} | {summary['by_stage_declarations'].get('STANDALONE_CON_RON_VERIFIED', 0)} | `main` (`standalone/`) | Lean `v4.34.1` cold rebuild + `v4.35.0` replay + `con-ron --verified` (Palomar: not submitted) |",
         f"| **DeepMind Merged (Locked External)** | {summary['by_stage_bundles']['DEEPMIND_MERGED']} | {summary['by_stage_declarations']['DEEPMIND_MERGED']} | External repo | Lean `v4.35.0` triple-kernel + Palomar registered + upstream merged |",
         f"| **Palomar Registered (Locked External)** | {summary['by_stage_bundles']['PALOMAR_REGISTERED']} | {summary['by_stage_declarations']['PALOMAR_REGISTERED']} | External repo | Lean `v4.35.0` triple-kernel + Palomar registered |",
         f"| **Triple-Kernel Verified (Locked External)** | {summary['by_stage_bundles']['AZURE_TRIPLE_VERIFIED_EXTERNAL']} | {summary['by_stage_declarations']['AZURE_TRIPLE_VERIFIED_EXTERNAL']} | External repo | Lean `v4.35.0` triple-kernel (`con-ron`, `nanoda`, Lean default) |",
@@ -94,7 +115,7 @@ def render_markdown(status: dict) -> str:
         "",
         "| Repository | Domain | Declarations | Stage | Palomar Registry | Upstream PR |",
         "| --- | --- | --- | --- | --- | --- |",
-    ]
+    ])
 
     for items in locked_bundles:
         head = items[0]

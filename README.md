@@ -4,15 +4,26 @@ Canonical Lean 4 proof repository for verified solutions, partial results, and c
 
 > **Upstream baseline audited:** `google-deepmind/formal-conjectures` `main` `@` `3a717b71b67443671ba09d555b9dbf2a22bcc1ea` (plus pinned snapshot `8d74a57aadafa82413b97f04af34c2b363427eef`).
 
+## Standalone Pure-Kernel Proof: Dense Half in $K_4$-Free Graphs (`425/6498`)
+
+- **Folder:** [`standalone/dense-half-k4-free`](standalone/dense-half-k4-free) | **Paper PDF:** [`The_Dense_Half_in_K4-Free_Graphs.pdf`](standalone/dense-half-k4-free/paper/The_Dense_Half_in_K4-Free_Graphs.pdf)
+- **Declaration:** `Arxiv.«2611.07082».k4_free_balanced_bipartition` — full unconditional proof of Conjecture 2.3 of Buczek, Grzesik, and Kuc ([arXiv:2611.07082](https://arxiv.org/abs/2611.07082)), matching `FormalConjectures/Arxiv/2611.07082/DenseHalfK4Free.lean` (`cf95275ab9c511809aadb90ee53855a2c9054188`, byte-identical `pp.all` SHA-256 `c05803cd...`).
+- **Committed source files (`Lean v4.34.1`):** All `2,864` proof modules (`WeightedEquivalence.lean`, `BSharpCap/`, `DenseHalfK4Free/`, `H0Region/`, `DHK4/`) plus `Solution.lean` in `standalone/dense-half-k4-free/` are pinned to `leanprover/lean4:v4.34.1` (non-`module` syntax). Cold-rebuilt from zero `.olean` files (`18,029.3 s`, `-DwarningAsError=true`, `0` failures) and checked with `leanchecker` on `Solution`, `DHK4.Main`, and `546` non-leaf modules (`receipts/clean_rebuild_receipt.json`).
+- **Independent `Lean v4.35.0` replay & external kernel (`con-ron --verified`):** All `2,864` modules were independently rebuilt on `leanprover/lean4:v4.35.0` (`16,612.03 s`, 3-line compatibility patch), verified byte-identical `pp.all` and `innerEdges` hashes, passed `leanchecker Solution` (`5.34 s`), exported via `leanexport` (`350,001` declarations, `1.68 GB` ndjson, SHA-256 `4034da09...`), and re-checked outside Lean by `con-ron --verified` (`349,026/349,026` checks, `350,001` declarations accepted, `9,673.23 s`, exit `0`; `receipts/stage2_v435_con_ron_receipt.json`). Standard axioms `[propext, Classical.choice, Quot.sound]` only.
+- **Palomar status:** Not submitted.
+
+---
+
 ## Live Scoreboard Summary
 
 | Bucket / Stage | Bundles | Declarations | Branch / Location | Verification Bar |
 | --- | ---: | ---: | --- | --- |
+| **Standalone Pure-Kernel Proof (`main`)** | 1 | 1 | `main` (`standalone/`) | Lean `v4.34.1` cold rebuild + `v4.35.0` replay + `con-ron --verified` (Palomar: not submitted) |
 | **DeepMind Merged (Locked External)** | 1 | 1 | External repo | Lean `v4.35.0` triple-kernel + Palomar registered + upstream merged |
 | **Palomar Registered (Locked External)** | 1 | 2 | External repo | Lean `v4.35.0` triple-kernel + Palomar registered |
 | **Triple-Kernel Verified (Locked External)** | 1 | 6 | External repo | Lean `v4.35.0` triple-kernel (`con-ron`, `nanoda`, Lean default) |
 | **Triple-Kernel Verified (`main` Monorepo)** | 21 | 41 | `main` (`proofs/`) | Lean `v4.35.0` `module` + triple-kernel Comparator + `0` warnings |
-| **Public Verified Total** | **24** | **50** | — | Single root `Apache-2.0` license; zero `sorry`/`native_decide` |
+| **Public Verified Total** | **25** | **51** | — | Single root `Apache-2.0` license; zero `sorry`/`native_decide` |
 
 ---
 

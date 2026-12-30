@@ -1,0 +1,11 @@
+import DHK4.Cover.B5_37_R
+set_option maxRecDepth 100000
+
+namespace DHK4.Cover.Cov.B5_37_S2
+
+def t1 : Tree Lf := .lf (.sc (.z))
+theorem t1_ok : run lfOK t1 B5_37_R.cL4 = true := by decide +kernel
+abbrev t : Tree Lf := t1
+theorem ok : run lfOK t B5_37_R.cL4 = true := t1_ok
+
+end DHK4.Cover.Cov.B5_37_S2

@@ -4,15 +4,17 @@
   "upstream_snapshot_sha": "8d74a57aadafa82413b97f04af34c2b363427eef",
   "upstream_main_sha_audited": "3a717b71b67443671ba09d555b9dbf2a22bcc1ea",
   "summary": {
-    "total_bundles": 24,
-    "total_declarations": 50,
+    "total_bundles": 25,
+    "total_declarations": 51,
     "by_stage_bundles": {
+      "STANDALONE_CON_RON_VERIFIED": 1,
       "DEEPMIND_MERGED": 1,
       "PALOMAR_REGISTERED": 1,
       "AZURE_TRIPLE_VERIFIED_EXTERNAL": 1,
       "AZURE_TRIPLE_VERIFIED_MAIN": 21
     },
     "by_stage_declarations": {
+      "STANDALONE_CON_RON_VERIFIED": 1,
       "DEEPMIND_MERGED": 1,
       "PALOMAR_REGISTERED": 2,
       "AZURE_TRIPLE_VERIFIED_EXTERNAL": 6,
@@ -1341,6 +1343,30 @@
       "honest_origin_citation": "Holger Brenner and Paul Monsky (2010), Tight closure does not commute with localization, Ann. of Math. 171, 2171–2188",
       "honest_origin_note": "Formalizes Brenner and Monsky's characteristic-2 quartic hypersurface counterexample proving tight closure need not commute with localization.",
       "palomar_id": null,
+      "palomar_url": null,
+      "deepmind_pr": null,
+      "deepmind_pr_status": "UNSUBMITTED",
+      "quarantine_reason": null
+    },
+    "Arxiv.«2611.07082».k4_free_balanced_bipartition": {
+      "bundle_id": "dense-half-k4-free",
+      "domain": "Arxiv",
+      "declaration": "Arxiv.«2611.07082».k4_free_balanced_bipartition",
+      "bundle_declarations": [
+        "Arxiv.«2611.07082».k4_free_balanced_bipartition"
+      ],
+      "upstream_file": "FormalConjectures/Arxiv/2611.07082/DenseHalfK4Free.lean",
+      "stage": "STANDALONE_CON_RON_VERIFIED",
+      "location_type": "standalone_subproject",
+      "location": "standalone/dense-half-k4-free",
+      "toolchain": "leanprover/lean4:v4.34.1",
+      "challenge_lines": 56,
+      "solution_lines": 31,
+      "line_count": 2865,
+      "honest_origin_tag": "original_full_proof",
+      "honest_origin_citation": "Ignacy Buczek, Andrzej Grzesik, and Piotr Kuc (2026), Seeking the dense half in K_4-free graphs, arXiv:2611.07082, Conjecture 2.3",
+      "honest_origin_note": "Full pure-kernel Lean 4 proof of the optimal 425/6498 bound (2,864 modules + Solution.lean on Lean v4.34.1; independently rebuilt on Lean v4.35.0 and verified outside Lean by con-ron --verified on all 350,001 declarations).",
+      "palomar_id": "Not submitted",
       "palomar_url": null,
       "deepmind_pr": null,
       "deepmind_pr_status": "UNSUBMITTED",

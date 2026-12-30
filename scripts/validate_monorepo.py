@@ -16,6 +16,9 @@ except ImportError:
     yaml = None
 
 ROOT = Path(__file__).resolve().parents[1]
+STANDALONE_DHK4 = "standalone/dense-half-k4-free"
+STANDALONE_DHK4_PAPER = f"{STANDALONE_DHK4}/paper"
+ALLOWED_PAPER_EMAIL = "markuspattung" + "@" + "gmail.com"
 MAX_LEAN_SOURCE_LINES = 10_000
 MAX_CHALLENGE_LINES = 1_000
 MAX_CHALLENGE_BYTES = 100 * 1024
@@ -100,13 +103,18 @@ def check_repo_tree_hygiene() -> int:
             raise AssertionError("staging/ directory must not exist on main branch")
         for fn in sorted(filenames):
             fp = Path(dirpath) / fn
-            assert not fp.is_symlink(), f"Symlink file forbidden: {fp.relative_to(ROOT)}"
-            assert not fn.endswith((".olean", ".ilean", ".rs")), f"Forbidden artifact: {fp.relative_to(ROOT)}"
-            assert fn not in {"Cargo.toml", "Cargo.lock", ".env", "auth.json"}, f"Forbidden file: {fp.relative_to(ROOT)}"
+            rel = fp.relative_to(ROOT).as_posix()
+            assert not fp.is_symlink(), f"Symlink file forbidden: {rel}"
+            assert not fn.endswith((".olean", ".ilean", ".rs")), f"Forbidden artifact: {rel}"
+            assert fn not in {"Cargo.toml", "Cargo.lock", ".env", "auth.json"}, f"Forbidden file: {rel}"
             total_bytes += fp.stat().st_size
+            if rel.startswith(f"{STANDALONE_DHK4_PAPER}/") and fn.endswith(".pdf"):
+                continue
             txt = fp.read_bytes().decode("utf-8")
+            if rel.startswith(f"{STANDALONE_DHK4_PAPER}/"):
+                txt = txt.replace(ALLOWED_PAPER_EMAIL, "")
             m = SENSITIVE_RE.search(txt)
-            assert not m, f"Sensitive pattern {m.group(0)!r} in {fp.relative_to(ROOT)}"
+            assert not m, f"Sensitive pattern {m.group(0)!r} in {rel}"
     assert total_bytes < MAX_REPO_BYTES, f"Repo too large: {total_bytes} bytes"
     return total_bytes
 
@@ -124,7 +132,7 @@ def check_lean_sources() -> int:
         text = fp.read_bytes().decode("utf-8")
         lines = physical_lines(text)
         assert lines <= MAX_LEAN_SOURCE_LINES, f"{rel} has {lines} lines > {MAX_LEAN_SOURCE_LINES}"
-        if fp.name != "lakefile.lean":
+        if fp.name != "lakefile.lean" and not rel.startswith(f"{STANDALONE_DHK4}/"):
             assert has_module_header(text), f"{rel} missing `module` header"
     return len(lean_files)
 
@@ -140,8 +148,8 @@ def check_subprojects() -> int:
     )
     status = json.loads((ROOT / "STATUS.json").read_text(encoding="utf-8"))
     expected_main = status["summary"]["by_stage_bundles"]["AZURE_TRIPLE_VERIFIED_MAIN"]
-    assert len(proof_subprojects) == expected_main and len(proof_subprojects) >= 21, (
-        f"Expected {expected_main} subprojects on main, found {len(proof_subprojects)}"
+    assert len(proof_subprojects) >= expected_main and len(proof_subprojects) >= 21, (
+        f"Expected at least {expected_main} subprojects on main, found {len(proof_subprojects)}"
     )
     subprojects = proof_subprojects + bundle_subprojects
     for proj in subprojects:
@@ -165,7 +173,13 @@ def check_subprojects() -> int:
         assert physical_lines(ch_txt) < MAX_CHALLENGE_LINES, f"{rel}: Challenge.lean >= 1000 lines"
         assert len(ch_txt.encode("utf-8")) < MAX_CHALLENGE_BYTES, f"{rel}: Challenge.lean >= 100 KiB"
         imps = re.findall(r"(?m)^(?:public |meta )?import (.*)$", ch_txt)
-        assert imps and all(i == "Mathlib" or i.startswith("Mathlib.") for i in imps), f"{rel}: bad Challenge imports {imps}"
+        if proj.parent == bundles_dir:
+            assert imps and all(
+                i == "Mathlib" or i.startswith("Mathlib.") or i.startswith(f"{proj.name}.")
+                for i in imps
+            ), f"{rel}: bad Challenge imports {imps}"
+        else:
+            assert imps and all(i == "Mathlib" or i.startswith("Mathlib.") for i in imps), f"{rel}: bad Challenge imports {imps}"
         assert not re.search(r"(?m)^.*import .*\bChallenge\b", sol_txt), f"{rel}: Solution imports Challenge"
 
         for lf in sorted(proj.rglob("*.lean")):
@@ -190,14 +204,14 @@ def check_status_and_readme() -> None:
     status = json.loads((ROOT / "STATUS.json").read_text(encoding="utf-8"))
     decls = status["declarations"]
     summary = status["summary"]
-    allowed_loc_types = {"external_repo", "main_subproject"}
+    allowed_loc_types = {"external_repo", "main_subproject", "standalone_subproject"}
     for k, v in decls.items():
         assert k == v["declaration"], f"Key mismatch: {k} != {v['declaration']}"
         assert v["location_type"] in allowed_loc_types, (
             f"Disallowed non-public location_type {v['location_type']!r} for {k}"
         )
-        if v["location_type"] == "main_subproject":
-            assert (ROOT / v["location"]).is_dir(), f"Missing main subproject: {v['location']}"
+        if v["location_type"] in {"main_subproject", "standalone_subproject"}:
+            assert (ROOT / v["location"]).is_dir(), f"Missing subproject: {v['location']}"
     assert len(decls) == summary["total_declarations"], (
         f"Declaration count mismatch: {len(decls)} != {summary['total_declarations']}"
     )

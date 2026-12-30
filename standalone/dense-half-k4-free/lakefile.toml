@@ -1,0 +1,32 @@
+name = "dense_half_k4_free"
+version = "0.1.0"
+keywords = ["math", "combinatorics", "graph-theory", "lean4"]
+defaultTargets = ["Solution"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.34.1"
+
+[[lean_lib]]
+name = "WeightedEquivalence"
+
+[[lean_lib]]
+name = "BSharpCap"
+
+[[lean_lib]]
+name = "DenseHalfK4Free"
+
+[[lean_lib]]
+name = "H0Region"
+
+[[lean_lib]]
+name = "DHK4"
+
+[[lean_lib]]
+name = "Solution"

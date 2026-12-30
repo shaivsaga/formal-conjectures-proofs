@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+title: "Dense Half in K4-Free Graphs (425/6498): Lean 4 Proof"
+message: "If you use or reference this formal proof, please cite it as below."
+type: software
+authors:
+  - family-names: Pattung
+    given-names: Markus
+version: 0.1.0
+date-released: "2026-12-29"
+license: Apache-2.0
+repository-code: "https://github.com/shaivsaga/formal-conjectures-proofs"
+abstract: >-
+  Pure-kernel Lean 4 (v4.34.1) formal proof of Conjecture 2.3 of Buczek,
+  Grzesik, and Kuc (arXiv:2611.07082), establishing that every K4-free graph
+  on n vertices admits a balanced bipartition in which each part contains at
+  most (425/6498 + eps) n^2 internal edges, using only the standard axioms
+  [propext, Classical.choice, Quot.sound].
+keywords:
+  - Lean 4
+  - formal verification
+  - extremal graph theory
+  - K4-free graphs
+  - balanced bipartition
+references:
+  - type: article
+    title: "Seeking the dense half in K_4-free graphs"
+    authors:
+      - family-names: Buczek
+        given-names: Ignacy
+      - family-names: Grzesik
+        given-names: Andrzej
+      - family-names: Kuc
+        given-names: Piotr
+    year: 2026
+    identifiers:
+      - type: other
+        value: "arXiv:2611.07082"
+    url: "https://arxiv.org/abs/2611.07082"

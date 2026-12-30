@@ -1,0 +1,1136 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{microtype}
+\emergencystretch=2em
+\allowdisplaybreaks
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\cext}{c}
+\newcommand{\mH}{m_H}
+\newcommand{\nuZero}{\nu_0}
+\newcommand{\Dcross}{D_{\times}}
+\newcommand{\dhp}{\mathrm{dh}}
+\newcommand{\uu}{\mathrm{uu}}
+\newcommand{\ttfun}{\mathrm{tt}}
+\newcommand{\mt}{\mathrm{mt}}
+\newcommand{\Win}{\mathrm{Win}}
+
+\title{The Dense Half in $K_4$-Free Graphs}
+\author{Markus Pattung}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove Conjecture~2.3 of Buczek, Grzesik, and Kuc~(arXiv:2611.07082): for every $\varepsilon > 0$, there exists $N \in \N$ such that every $K_4$-free simple graph $G$ on $n \ge N$ vertices admits a balanced bipartition $V(G) = A \cup A^c$ with $||A| - |A^c|| \le 1$ in which each part induces at most $(425/6498 + \varepsilon) n^2$ edges. Together with the extremal construction of Buczek, Grzesik, and Kuc, this determines the asymptotic dense-half constant for $K_4$-free graphs as $425/6498$.
+
+Our proof first reduces the asymptotic finite-graph statement to an exact fractional bisection problem on finite vertex-weighted $K_4$-free graphs with minimum weighted degree at least $4c = 850/3249$. We then exclude any strictly failing weighted $K_4$-free graph by covering the space of edge density $m$ and low-degree vertex mass $\lambda = w(\{v : d(v) < 1/2\})$ with an elementary sparse range ($m \le 8c$) and five structured regimes: a low-density neighborhood-sweep regime, a high-density and extreme-$\lambda$ dual-polynomial regime, a weighted high-profile regime, a central vertex-cover and $H_0$-stability regime, and a high-$\lambda$ shoulder regime. Each regime combines analytic inequalities with exact rational or integer certificates checked inside the Lean~4 kernel. The complete formal proof compiles from source in Lean~4.34.1 across $2{,}864$ transitive modules using only the standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), with a byte-identical match to the pinned formal conjecture statement.
+\end{abstract}
+
+\section{Introduction}
+
+Understanding how the edges of a graph can be distributed across a vertex partition is a central theme in extremal combinatorics, going back to the foundational theorems of Mantel~\cite{Mantel1907} and Tur\'an~\cite{Turan1941}, the bipartization problem of Erd\H{o}s, Faudree, Pach, and Spencer~\cite{ErdosFaudreePachSpencer1988}, and the systematic study of judicious partitions initiated by Bollob\'as and Scott~\cite{BollobasScott1999,BollobasScott2002}.
+
+Given a simple graph $G$ on $n$ vertices, a bipartition $V(G) = A \cup A^c$ is \emph{balanced} if $||A| - |A^c|| \le 1$. Let $e(G[A])$ denote the number of edges of $G$ with both endpoints in $A$, and define the \emph{dense-half parameter}
+\[
+  \dhp(G) := \min \bigl\{\max\{e(G[A]), e(G[A^c])\} : A \subseteq V(G),\; ||A| - |A^c|| \le 1\bigr\}.
+\]
+For triangle-free graphs, Balogh, Clemen, and Lidick\'y~\cite{BaloghClemenLidicky2024} studied balanced bipartitions and related judicious-partition problems, and conjectured that every $K_4$-free graph on $n$ vertices satisfies $\dhp(G) \le n^2/16$. In a related direction, Balogh, Buczek, Grzesik, and Kuc~\cite{BaloghBuczekGrzesikKuc2026} recently resolved the balanced bipartite distance problem for $K_4$-free graphs, showing that every $K_4$-free graph on $n$ vertices can be made balanced bipartite by removing at most $n^2/9$ edges. For the dense-half parameter, Xu and Zhang~\cite{XuZhang2024} disproved the $n^2/16$ conjecture by constructing a family of $K_4$-free counterexamples and proved the asymptotic upper bound $\dhp(G) \le 0.074\,n^2$ for sufficiently large even $n$.
+
+Recently, Buczek, Grzesik, and Kuc~\cite{BuczekGrzesikKuc2026} improved the upper bound to $\dhp(G) \le 0.0671\,n^2 + o(n^2)$ using Razborov's flag algebra method~\cite{Razborov2007}, and constructed a family of $K_4$-free graphs (obtained by joining an independent set to a balanced blow-up of $C_5$) attaining $\dhp(G) = \frac{425}{6498} n^2$ whenever $114 \mid n$. They formulated Conjecture~2.3 of~\cite{BuczekGrzesikKuc2026}, predicting that $\frac{425}{6498} \approx 0.06540474$ is asymptotically best possible.
+
+In this paper we prove their conjecture.
+
+\begin{theorem}[Main Theorem]\label{thm:main}
+For every $\varepsilon > 0$, there exists $N \in \N$ such that for every integer $n \ge N$ and every $K_4$-free simple graph $G$ on $n$ vertices, there exists a subset $A \subseteq V(G)$ satisfying $||A| - |A^c|| \le 1$ and
+\[
+  e(G[A]) \le \left(\frac{425}{6498} + \varepsilon\right) n^2
+  \qquad\text{and}\qquad
+  e(G[A^c]) \le \left(\frac{425}{6498} + \varepsilon\right) n^2.
+\]
+\end{theorem}
+
+Theorem~\ref{thm:main} is an \emph{asymptotic} upper bound: our proof relies on compactness to pass between finite graphs and weighted fractional bisections, and does not extract an explicit threshold $N(\varepsilon)$ or prove stability or uniqueness of the extremal construction. The theorem statement above matches the formal Lean~4 theorem \texttt{Arxiv.\guillemotleft 2611.07082\guillemotright.\allowbreak k4\_free\_balanced\_bipartition} quantifier for quantifier.
+
+\medskip
+\noindent\textbf{Overview of the paper.}
+In Section~\ref{sec:defs} we introduce the weighted $K_4$-free graph formalism, summarize our notation in Table~\ref{tab:notation}, recall the extremal construction $H_0$ of Buczek, Grzesik, and Kuc~\cite{BuczekGrzesikKuc2026}, and prove the structural reductions: equivalence between the asymptotic finite-graph problem and exact fractional bisection on weighted graphs (Lemma~\ref{lem:weighted-equiv}), the minimum-degree reduction $d(v) \ge 4\cext = 850/3249$ (Lemma~\ref{lem:min-deg}), and weighted Mantel, Tur\'an, and second-moment bounds (Lemma~\ref{lem:mantel-turan}). Section~\ref{sec:split} describes how the parameter space of edge density $m$ and low-degree vertex mass $\lambda$ is covered by six regimes and joined without gaps. Section~\ref{sec:engines} presents the mathematical lemmas and proofs behind each of the five computational engines, together with the structure of their exact certificates. Section~\ref{sec:lean} documents the Lean~4.34.1 formalization, statement fidelity, axiom audit, clean rebuild, and verification scope. Section~\ref{sec:limits} discusses limitations, AI and tool use, and acknowledgements. Appendices~\ref{app:scaled}--\ref{app:shoulder} give complete proofs of the supporting analytic lemmas and exact formal statements of the certificate-side refutation tests whose proofs are carried out in Lean.
+
+\section{Definitions, Extremal Construction, and Reductions}\label{sec:defs}
+
+Throughout the paper, set
+\[
+  \cext := \frac{425}{6498}, \qquad
+  d_{\min} := 4\cext = \frac{850}{3249}, \qquad
+  m_{\mathrm{sp}} := 8\cext = \frac{1700}{3249}, \qquad
+  \nuZero := 4\cext - \frac{1}{4} = \frac{151}{12996}.
+\]
+
+\subsection{Weighted $K_4$-free graphs and degree-split coordinates}
+
+\begin{definition}\label{def:weighted}
+A \emph{weighted $K_4$-free graph} on $k$ vertices is a pair $W = (G, w)$ where $G$ is a $K_4$-free simple graph on $[k] = \{0, \dots, k-1\}$ and $w : [k] \to \R_{\ge 0}$ satisfies $\sum_{v \in [k]} w_v = 1$. For any nonnegative vector (\emph{profile}) $x : [k] \to \R_{\ge 0}$, define its neighborhood mass at $v$ and its (unordered) edge mass by
+\[
+  \mathrm{nb}_G(x, v) := \sum_{u \sim v} x_u, \qquad
+  e_G(x) := \frac{1}{2} \sum_{v \in [k]} x_v \, \mathrm{nb}_G(x, v),
+\]
+and for two profiles $x, y$, define the cross-edge mass $\mathrm{cr}_G(x, y) := \sum_{v \in [k]} x_v \, \mathrm{nb}_G(y, v)$. For $W = (G, w)$, the \emph{weighted degree} of $v$ is $d(v) := \mathrm{nb}_G(w, v)$, and the \emph{edge density} of $W$ is
+\[
+  m := \sum_{v \in [k]} w_v d(v) = 2 e_G(w).
+\]
+A \emph{balanced fractional split} is a function $\chi : [k] \to [0, 1]$ with $\sum_v w_v \chi(v) = 1/2$. We write $e_W(\chi) := e_G(w \cdot \chi)$ for the weighted edge mass of $\chi$, where $(w \cdot \chi)_v = w_v \chi(v)$. We say $W$ \emph{fails at $\vartheta$} if
+\[
+  \max\bigl\{e_W(\chi),\, e_W(1 - \chi)\bigr\} \ge \vartheta
+  \qquad \text{for every balanced fractional split } \chi,
+\]
+and $W$ \emph{fails strictly at $\cext$} if there exists $M > \cext$ such that $W$ fails at $M$. We say $W$ has \emph{minimum degree at least $d_0$} if $d(v) \ge d_0$ for every $v$ with $w_v > 0$.
+\end{definition}
+
+Because the extremal construction separates vertices into those of degree below $1/2$ and those of degree at least $1/2$, we partition $[k] = L \cup H$ where
+\[
+  L := \{v \in [k] : d(v) < 1/2\}, \qquad H := \{v \in [k] : d(v) \ge 1/2\}.
+\]
+Let $\mathbf{1}_L w$ and $\mathbf{1}_H w$ denote the restrictions of $w$ to $L$ and $H$. We attach to $W$ the following global coordinates:
+\begin{align*}
+  \lambda &:= \sum_{v \in L} w_v, & \eta &:= 1 - \lambda = \sum_{v \in H} w_v, & a_0 &:= \lambda - \frac{1}{2}, \\
+  u &:= e_G(\mathbf{1}_L w), & v_{\times} &:= \sum_{x \in L,\, y \in H,\, x \sim y} w_x w_y, & w_H &:= e_G(\mathbf{1}_H w), \\
+  \varepsilon_0 &:= m - \frac{1}{2}, & G_{\mathrm{def}} &:= \sum_{v \in L} w_v \Bigl(\frac{1}{2} - d(v)\Bigr), & Z &:= \sum_{v \in H} w_v \Bigl(d(v) - \frac{1}{2}\Bigr), \\
+  \Dcross &:= \lambda \eta - v_{\times}, & Q &:= \cext - \frac{\varepsilon_0}{2} - G_{\mathrm{def}}, & W_{\mathrm{coord}} &:= \frac{1}{2} + \frac{w_H - \cext}{\lambda - 1/2} \quad (\lambda > 1/2).
+\end{align*}
+For each vertex $y \in [k]$, we write
+\[
+  d_L(y) := \mathrm{nb}_G(\mathbf{1}_L w, y), \qquad
+  d_H(y) := \mathrm{nb}_G(\mathbf{1}_H w, y), \qquad
+  S(y) := \sum_{u \sim y} w_u d(u),
+\]
+so $d(y) = d_L(y) + d_H(y)$. We also write $M(y) := \lambda - d_L(y)$ for the missing low-side mass at $y \in H$, $\delta(y) := \eta - d_H(y)$ for the missing high-side mass at $y \in L$, and
+\[
+  T(y) := \sum_{u \in H,\, u \sim y} w_u \Bigl(d(u) - \frac{1}{2}\Bigr)
+\]
+for the high-excess neighborhood sum at $y \in [k]$. These quantities satisfy the elementary identities
+\begin{equation}\label{eq:global-ids}
+  m = 2u + 2v_{\times} + 2w_H, \qquad
+  \sum_{v \in L} w_v d(v) = 2u + v_{\times} = \frac{\lambda}{2} - G_{\mathrm{def}}, \qquad
+  \varepsilon_0 + G_{\mathrm{def}} = Z,
+\end{equation}
+and, whenever $\lambda > 1/2$,
+\begin{equation}\label{eq:u-coord}
+  u = a_0 W_{\mathrm{coord}} + Q, \qquad
+  \Dcross = \sum_{v \in L} w_v \delta(v) = \sum_{v \in H} w_v M(v).
+\end{equation}
+Indeed, subtracting $u + v_{\times} + w_H = m/2 = 1/4 + \varepsilon_0/2$ from $2u + v_{\times} = 1/4 + a_0/2 - G_{\mathrm{def}}$ gives $u - w_H = a_0/2 - \varepsilon_0/2 - G_{\mathrm{def}} = (a_0/2 - \cext) + Q$, so $u = a_0(1/2 + (w_H - \cext)/a_0) + Q = a_0 W_{\mathrm{coord}} + Q$. Table~\ref{tab:notation} summarizes the notation used throughout the paper.
+
+\begin{table}[t]
+\centering
+\caption{Summary of global and vertex-level notation; letters local to a single lemma are defined there.}
+\label{tab:notation}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}ll@{\quad}ll@{}}
+\toprule
+Symbol & Meaning & Symbol & Meaning \\
+\midrule
+$\cext$ & $425/6498$ (extremal constant) & $\nuZero$ & $4\cext - 1/4 = 151/12996$ \\
+$d_{\min}, m_{\mathrm{sp}}$ & $4\cext = 850/3249$, $8\cext = 1700/3249$ & $\mH$ & $5673634810561351 / 2^{53} \approx 0.6299$ \\
+$\dhp(G)$ & Dense-half parameter of $G$ & $\chi$ & Balanced fractional split $[k] \to [0, 1]$ \\
+$W = (G, w)$ & Weighted $K_4$-free graph on $[k]$ & $d(v), m$ & Weighted degree, edge density $2e_G(w)$ \\
+$L, H$ & $\{v : d(v) < 1/2\}$, $\{v : d(v) \ge 1/2\}$ & $\lambda, \eta$ & Low mass $w(L)$, high mass $1 - \lambda = w(H)$ \\
+$a_0, \varepsilon_0$ & $\lambda - 1/2$, $m - 1/2$ & $u, v_{\times}, w_H$ & $e_G(\mathbf{1}_L w)$, cross mass, $e_G(\mathbf{1}_H w)$ \\
+$G_{\mathrm{def}}, Z$ & Low deficit $\sum_L w_v(\frac12 - d)$, high excess & $\Dcross$ & Missing cross-mass $\lambda\eta - v_{\times}$ \\
+$Q, W_{\mathrm{coord}}$ & $\cext - \varepsilon_0/2 - G_{\mathrm{def}}$, $\frac12 + (w_H - \cext)/a_0$ & $d_L(v), d_H(v)$ & Low and high neighborhood mass at $v$ \\
+$M(v), \delta(v)$ & $\lambda - d_L(v)$ ($v \in H$), $\eta - d_H(v)$ ($v \in L$) & $S(v), T(v)$ & $\sum_{u \sim v} w_u d(u)$, $\sum_{u \in H, u \sim v} w_u(d(u) - \frac12)$ \\
+$\Gamma, \tau$ & Vertex cover of $G[L]$, min cover weight & $Y_{\max}$ & $\max_{v \in H}(d(v) - 1/2)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The extremal construction $H_0$}
+
+Buczek, Grzesik, and Kuc~\cite{BuczekGrzesikKuc2026} constructed the following weighted $K_4$-free graph $H_0$ (and its finite blow-ups on $n = 114k$ vertices): take an independent set $L$ of total weight $\lambda(H_0) = 32/57$ and join every vertex of $L$ to every vertex of a balanced blow-up $H$ of the $5$-cycle $C_5$ whose five parts each have weight $5/57$ (total weight $\eta(H_0) = 25/57$). Since $L$ is independent and $C_5$ is triangle-free, $H_0$ is $K_4$-free.
+
+Every vertex of $L$ has degree $25/57 < 1/2$, while every vertex of $H$ has degree $32/57 + 10/57 = 42/57 \ge 1/2$. The coordinates of $H_0$ are
+\[
+  \lambda(H_0) = \frac{32}{57}, \qquad
+  u(H_0) = 0, \qquad
+  v_{\times}(H_0) = \frac{32}{57} \cdot \frac{25}{57} = \frac{800}{3249}, \qquad
+  w_H(H_0) = 5 \left(\frac{5}{57}\right)^2 = \frac{125}{3249},
+\]
+so $\Dcross(H_0) = 0$ and $m(H_0) = 2 v_{\times}(H_0) + 2 w_H(H_0) = \frac{1850}{3249} \approx 0.569406$. Placing all of $H$ together with mass $7/114$ of $L$ on one side $A$, and the remaining mass $1/2$ of $L$ on $A^c$, yields $e(A^c) = 0$ and
+\[
+  e(A) = \frac{125}{3249} + \frac{7}{114}\cdot\frac{25}{57} = \frac{250 + 175}{6498} = \frac{425}{6498}.
+\]
+As shown in~\cite{BuczekGrzesikKuc2026}, no balanced bipartition of $H_0$ achieves a smaller maximum side, so $H_0$ witnesses the sharpness of the constant $425/6498$ in Theorem~\ref{thm:main}.
+
+\subsection{Weighted equivalence, minimum degree, and Mantel/Tur\'an bounds}
+
+We first prove the exact equivalence between the asymptotic finite-graph problem and weighted fractional bisection.
+
+\begin{lemma}[Weighted equivalence]\label{lem:weighted-equiv}
+For every $\beta_0 \in \R$, the asymptotic statement
+\begin{align*}
+  &\forall \varepsilon > 0,\; \exists N,\; \forall n \ge N,\; \forall K_4\text{-free } G \text{ on } [n],\\
+  &\quad \exists A \subseteq [n]\text{ with } ||A|-|A^c|| \le 1 \text{ and } e(G[A]),\, e(G[A^c]) \le (\beta_0+\varepsilon)n^2
+\end{align*}
+holds if and only if for every $k \in \N$, every $K_4$-free simple graph $H$ on $[k]$, and every $w : [k] \to \R_{\ge 0}$, there exists $x : [k] \to \R$ with $0 \le x \le w$, $2\sum_i x_i = \sum_i w_i$, and $e_H(x), e_H(w - x) \le \beta_0 (\sum_i w_i)^2$.
+\end{lemma}
+
+\begin{proof}
+\emph{Forward direction.} Assume the asymptotic statement holds for $\beta_0$. Fix $k \in \N$ and a $K_4$-free graph $H$ on $[k]$. First consider integral weights $a : [k] \to \N$ with total weight $W_0 := \sum_i a_i$. If $W_0 = 0$, take $x \equiv 0$. Otherwise $W_0 > 0$, and the feasible split polytope
+\[
+  \mathcal{P}(a) := \Bigl\{x \in \R^k : 0 \le x_i \le a_i \text{ for all } i,\; 2\sum_i x_i = W_0\Bigr\}
+\]
+is nonempty (containing $x_i = a_i/2$) and compact. Hence the continuous function $\psi(x) := \max\{e_H(x), e_H(a - x)\}$ attains its minimum on $\mathcal{P}(a)$ at some $x^*$. Suppose for contradiction that $\psi(x^*) > \beta_0 W_0^2$, and set $\beta_1 := \psi(x^*) / W_0^2 > \beta_0$ and $\varepsilon := (\beta_1 - \beta_0)/2 > 0$. Let $N$ be given by the asymptotic hypothesis for $\varepsilon$, set $d_{\mathrm{sc}} := 2(N + 1)$, and let $G$ be the weighted blow-up of $H$ with fiber sizes $v_i := a_i d_{\mathrm{sc}}$ on $n := W_0 d_{\mathrm{sc}} \ge N$ vertices. Because cliques project injectively onto $H$, $G$ is $K_4$-free; because $n$ is even, any balanced bipartition $A \subseteq [n]$ has $|A| = n/2$. Letting $f_i \in \{0, \dots, v_i\}$ be the number of vertices of $A$ in fiber $i$ and setting $x_i := f_i / d_{\mathrm{sc}}$, we have $x \in \mathcal{P}(a)$, $e(G[A]) = d_{\mathrm{sc}}^2 e_H(x)$, and $e(G[A^c]) = d_{\mathrm{sc}}^2 e_H(a - x)$. By minimality of $x^*$,
+\[
+  \max\bigl\{e(G[A]), e(G[A^c])\bigr\} \ge d_{\mathrm{sc}}^2 \psi(x^*) = \beta_1 n^2 > (\beta_0 + \varepsilon) n^2,
+\]
+contradicting the asymptotic hypothesis. Thus $\psi(x^*) \le \beta_0 W_0^2$ for all integral weights $a$.
+
+Now let $w : [k] \to \R_{\ge 0}$ be arbitrary real weights. Define the compact set
+\[
+  \mathcal{K} := \bigl\{(v, x) \in ([0, w] \times [0, w]) : 0 \le x \le v,\; 2\sum_i x_i = \sum_i v_i,\; e_H(x), e_H(v - x) \le \beta_0 (\textstyle\sum_i v_i)^2\bigr\},
+\]
+where $[0, w] := \prod_i [0, w_i]$. Its first projection $\pi_1(\mathcal{K})$ is closed. For each $q \ge 1$, let $a^{(q)}_i := \lfloor q w_i \rfloor \in \N$ and $v^{(q)}_i := a^{(q)}_i / q \le w_i$. By the integral case and homogeneity of $e_H$ of degree $2$, there exists $x^{(q)}$ with $(v^{(q)}, x^{(q)}) \in \mathcal{K}$, so $v^{(q)} \in \pi_1(\mathcal{K})$. Letting $q \to \infty$ gives $v^{(q)} \to w$, hence $w \in \pi_1(\mathcal{K})$, which provides the required fractional split $x$.
+
+\medskip
+\emph{Converse direction.} Assume the weighted statement holds. Given $\varepsilon > 0$, choose $N \in \N$ with $N > 1/\varepsilon$, and let $G$ be any $K_4$-free graph on $[n]$ with $n \ge N$. Applying the weighted hypothesis to $(G, \mathbf{1})$ gives $x : [n] \to [0, 1]$ with $2\sum_i x_i = n$ and $e_G(x), e_G(1 - x) \le \beta_0 n^2$. We round $x$ deterministically to a balanced set $A \subseteq [n]$ with error at most $\lfloor (n - 1)/2 \rfloor$ on both sides, as follows (formalized in \texttt{DHK4/Round34.lean}, \texttt{fractional\_bisection\_round}).
+
+Let $\mathrm{frac}(x) := \{i \in [n] : 0 < x_i < 1\}$. Whenever $|\mathrm{frac}(x)| \ge 4$, there exists a nonzero vector $h : [n] \to \R$ supported on $\mathrm{frac}(x)$ satisfying $\sum_i h_i = 0$, $\sum_i h_i d_G(i) = 0$, and $e_G(h) \le 0$ (proved by an elementary $4$-vertex case analysis in \texttt{Round34.lean}, \texttt{good\_direction}; replacing $h$ by $-h$ if necessary, we may also ensure $\sum_{i \sim j} h_i x_j \le 0$). For any $s \ge 0$, expanding the quadratics gives
+\[
+  e_G(x + s h) = e_G(x) + s \sum_{i \sim j} h_i x_j + s^2 e_G(h) \le e_G(x),
+\]
+and since $\sum_{i \sim j} (-h_i)(1 - x_j) = -\sum_i h_i d_G(i) + \sum_{i \sim j} h_i x_j = \sum_{i \sim j} h_i x_j \le 0$, we likewise have $e_G(1 - (x + sh)) \le e_G(1 - x)$. Taking the smallest $s > 0$ at which some coordinate of $x + sh$ hits $0$ or $1$ strictly decreases $|\mathrm{frac}(x)|$ while keeping $x + sh \in [0, 1]^n$ and $2\sum_i (x_i + sh_i) = n$. Repeating finitely many times yields $y \in [0, 1]^n$ with $2\sum_i y_i = n$, $|\mathrm{frac}(y)| \le 3$, $e_G(y) \le e_G(x)$, and $e_G(1 - y) \le e_G(1 - x)$.
+
+Next, replacing $y$ by $1 - y$ if needed (which swaps $A$ and $A^c$), we may assume $\sigma_{\mathrm{frac}} := \sum_{i \in \mathrm{frac}(y)} y_i \le 3/2$. Let $U_1 := \{i : y_i = 1\}$, so $|U_1| + \sigma_{\mathrm{frac}} = n/2$.
+\begin{itemize}
+  \item If $\sigma_{\mathrm{frac}} \le 1/2$, set $A := U_1$. Then $n/2 - 1/2 \le |A| \le n/2$, so $||A| - |A^c|| \le 1$, $\sum_{i \in A}(1 - y_i) = 0 \le 1$, and $\sum_{i \in A^c} y_i = \sigma_{\mathrm{frac}} \le 1/2 \le 1$.
+  \item If $1/2 < \sigma_{\mathrm{frac}} \le 3/2$, choose $i^* \in \mathrm{frac}(y)$ maximizing $y_{i^*}$ and set $A := U_1 \cup \{i^*\}$. Since $|\mathrm{frac}(y)| \le 3$, we have $y_{i^*} \ge \sigma_{\mathrm{frac}}/3$. Thus $|A| = |U_1| + 1 = n/2 + (1 - \sigma_{\mathrm{frac}}) \in [n/2 - 1/2, n/2 + 1/2]$, giving $||A| - |A^c|| \le 1$; moreover $\sum_{i \in A}(1 - y_i) = 1 - y_{i^*} \le 1$, and $\sum_{i \in A^c} y_i = \sigma_{\mathrm{frac}} - y_{i^*} \le \frac{2}{3}\sigma_{\mathrm{frac}} \le 1$.
+\end{itemize}
+Finally, for any $A \subseteq [n]$ and $y \in [0, 1]^n$, each edge $ij$ inside $A$ satisfies $1 = y_i y_j + (1 - y_i) + (1 - y_j) - (1 - y_i)(1 - y_j) \le y_i y_j + (1 - y_i) + (1 - y_j)$, and every $i \in A$ has at most $|A| - 1$ neighbors in $A$. Summing over unordered edges in $A$ (each vertex $i \in A$ appears at most $|A| - 1$ times) yields
+\[
+  e(G[A]) \le e_G(y) + (|A| - 1) \sum_{i \in A} (1 - y_i) \le e_G(y) + \left\lfloor \frac{n - 1}{2} \right\rfloor,
+\]
+since $||A| - |A^c|| \le 1$ implies $|A| - 1 \le \lfloor (n - 1)/2 \rfloor$. The identical estimate for $A^c$ and $1 - y$ gives $e(G[A^c]) \le e_G(1 - y) + \lfloor (n - 1)/2 \rfloor$. As $\lfloor (n - 1)/2 \rfloor \le n < \varepsilon n^2$ for $n \ge N > 1/\varepsilon$, both sides have at most $(\beta_0 + \varepsilon) n^2$ edges.
+\end{proof}
+
+Next, compactness over the probability simplex lets us impose a minimum weighted degree condition $d(v) \ge 4\cext$ at no cost.
+
+\begin{lemma}[Minimum-degree reduction]\label{lem:min-deg}
+Suppose there is no weighted $K_4$-free graph $W$ that fails strictly at $\cext$ and satisfies $d(v) \ge 4\cext = 850/3249$ for every $v$ with $w_v > 0$. Then Theorem~\ref{thm:main} holds.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:weighted-equiv}, it suffices to show that for every $K_4$-free graph $G$ on $[k]$ ($k > 0$), the worst-case optimal fractional bisection value over the probability simplex $\Delta_k = \{w \in [0,1]^k : \sum_v w_v = 1\}$,
+\[
+  M := \sup_{w \in \Delta_k} \inf_{\chi \text{ balanced for } w} \max\bigl\{e_G(w \cdot \chi),\, e_G(w \cdot (1 - \chi))\bigr\},
+\]
+satisfies $M \le \cext$. Using a continuous retraction onto balanced splits, the inner infimum is a continuous function of $w$ on the compact simplex $\Delta_k$, so $M$ is attained by some maximizer $w^* \in \Delta_k$.
+
+Suppose for contradiction that $M > \cext$, so $W^* = (G, w^*)$ fails at $M$ (and hence fails strictly at $\cext$). We claim $d_{W^*}(v) \ge 4M > 4\cext$ whenever $w^*_v > 0$. Fix $v$ with $w^*_v > 0$ and any $0 < \rho < w^*_v$. Define $w' \in \Delta_k$ by removing mass $\rho$ from $v$ and rescaling: $w'_u := (w^*_u - \rho \mathbf{1}_{u=v}) / (1 - \rho)$. By maximality of $M$, $w'$ admits a balanced split $\chi$ with both sides having edge mass at most $M$. Define a balanced split of $w^*$ by scaling each side of $w'$ by $(1 - \rho)$ and adding mass $\rho/2$ at $v$ to both sides:
+\[
+  x_u := (1 - \rho) w'_u \chi(u) + \frac{\rho}{2}\mathbf{1}_{u=v}, \qquad
+  w^*_u - x_u = (1 - \rho) w'_u (1 - \chi(u)) + \frac{\rho}{2}\mathbf{1}_{u=v}.
+\]
+Because $x_u - \frac{\rho}{2}\mathbf{1}_{u=v} \le w^*_u$ and a single vertex spans no edges, adding mass $\rho/2$ at $v$ increases edge mass by at most $\frac{\rho}{2} d_{W^*}(v)$. Hence both $e_G(x)$ and $e_G(w^* - x)$ are at most $M(1 - \rho)^2 + \frac{\rho}{2} d_{W^*}(v)$. Since $W^*$ fails at $M$,
+\[
+  M \le M(1 - \rho)^2 + \frac{\rho}{2} d_{W^*}(v)
+  \implies \frac{\rho}{2}\bigl(d_{W^*}(v) - 4M + 2M\rho\bigr) \ge 0.
+\]
+Dividing by $\rho/2 > 0$ and letting $\rho \to 0^+$ gives $d_{W^*}(v) \ge 4M > 4\cext$, contradicting the hypothesis.
+\end{proof}
+
+We also use weighted forms of Mantel's theorem~\cite{Mantel1907} and Tur\'an's theorem~\cite{Turan1941}, proved directly by double counting.
+
+\begin{lemma}[Weighted Mantel, Tur\'an, and second moment]\label{lem:mantel-turan}
+Let $G$ be a $K_4$-free simple graph on $[k]$ and let $x : [k] \to \R_{\ge 0}$ have total mass $\mu_x := \sum_v x_v$.
+\begin{enumerate}[label=(\roman*)]
+  \item If the support of $x$ is triangle-free (in particular, if $x$ is supported inside the neighborhood $N_G(y)$ of any vertex $y$), then $e_G(x) \le \mu_x^2 / 4$.
+  \item (\emph{Second-moment bound}) For every nonnegative profile $x$ on $G$, $\sum_v x_v \,\mathrm{nb}_G(x, v)^2 \le \frac{4}{3} \mu_x \, e_G(x)$.
+  \item (\emph{Weighted Tur\'an}) For every nonnegative profile $x$ on $G$, $e_G(x) \le \mu_x^2 / 3$. In particular, $m = 2 e_G(w) \le 2/3$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (i), on any edge $uv$ in the support of $x$, triangle-freeness implies that the neighborhoods of $u$ and $v$ are disjoint, so $\mathrm{nb}_G(x, u) + \mathrm{nb}_G(x, v) \le \mu_x$. Summing $x_u x_v (\mathrm{nb}_G(x, u) + \mathrm{nb}_G(x, v)) \le x_u x_v \mu_x$ over ordered edges gives $2 \sum_u x_u \mathrm{nb}_G(x, u)^2 \le 2 \mu_x e_G(x)$. By Cauchy--Schwarz, $(2 e_G(x))^2 = (\sum_u x_u \mathrm{nb}_G(x, u))^2 \le \mu_x \sum_u x_u \mathrm{nb}_G(x, u)^2 \le \mu_x^2 e_G(x)$, whence $e_G(x) \le \mu_x^2/4$.
+
+For (ii), fix any vertex $u \in [k]$ and let $y_v := x_v \mathbf{1}_{u \sim v}$ be the restriction of $x$ to $N_G(u)$. Then $\sum_v y_v = \mathrm{nb}_G(x, u)$, and since $G$ is $K_4$-free, $y$ has triangle-free support, so $e_G(y) \le \mathrm{nb}_G(x, u)^2 / 4$ by~(i). Since $x - y \ge 0$ has mass $\mu_x - \mathrm{nb}_G(x, u)$, every $v \in [k]$ satisfies $\mathrm{nb}_G(x, v) = \mathrm{nb}_G(y, v) + \mathrm{nb}_G(x - y, v) \le \mathrm{nb}_G(y, v) + (\mu_x - \mathrm{nb}_G(x, u))$. Multiplying by $y_v$ and summing over $v$ gives
+\begin{align*}
+  \sum_{v \sim u} x_v \mathrm{nb}_G(x, v)
+  &= \sum_v y_v \mathrm{nb}_G(x, v)
+   \le \sum_v y_v \mathrm{nb}_G(y, v) + \mathrm{nb}_G(x, u)(\mu_x - \mathrm{nb}_G(x, u)) \\
+  &= 2 e_G(y) + \mu_x \mathrm{nb}_G(x, u) - \mathrm{nb}_G(x, u)^2
+   \le \mu_x \mathrm{nb}_G(x, u) - \frac{1}{2} \mathrm{nb}_G(x, u)^2.
+\end{align*}
+Now multiply by $x_u$ and sum over $u \in [k]$. By symmetry of adjacency, the left-hand side equals $\sum_v x_v \mathrm{nb}_G(x, v)^2$, while $\sum_u x_u \mathrm{nb}_G(x, u) = 2 e_G(x)$. Thus
+\[
+  \sum_v x_v \mathrm{nb}_G(x, v)^2 \le 2 \mu_x e_G(x) - \frac{1}{2} \sum_u x_u \mathrm{nb}_G(x, u)^2,
+\]
+and moving the last term to the left gives $\frac{3}{2} \sum_v x_v \mathrm{nb}_G(x, v)^2 \le 2 \mu_x e_G(x)$, which is~(ii).
+
+For (iii), Cauchy--Schwarz and~(ii) give
+\[
+  4 e_G(x)^2 = \Bigl(\sum_v x_v \mathrm{nb}_G(x, v)\Bigr)^2
+  \le \mu_x \sum_v x_v \mathrm{nb}_G(x, v)^2
+  \le \frac{4}{3} \mu_x^2 e_G(x).
+\]
+If $e_G(x) = 0$ the bound is trivial; otherwise dividing by $4 e_G(x) > 0$ gives $e_G(x) \le \mu_x^2 / 3$.
+\end{proof}
+
+\section{Decomposition of the Parameter Space}\label{sec:split}
+
+By Lemma~\ref{lem:min-deg}, it suffices to exclude every weighted $K_4$-free graph $W$ that fails strictly at $\cext$ and has minimum degree at least $d_{\min} = 850/3249$. Write
+\[
+  \mH := \frac{5673634810561351}{2^{53}} = \frac{5673634810561351}{9007199254740992} \approx 0.6299
+\]
+(the exact binary64 rational nearest to $0.6299$; it satisfies $6299/10000 < \mH < 63/100$).
+
+We first dispose of the sparse range $m \le 8\cext$ directly.
+
+\begin{lemma}[Sparse regime]\label{lem:sparse}
+No weighted $K_4$-free graph with $m \le m_{\mathrm{sp}} = 8\cext = 1700/3249$ fails strictly at $\cext$.
+\end{lemma}
+
+\begin{proof}
+The constant balanced split $\chi \equiv 1/2$ has $e_W(1/2) = e_W(1 - 1/2) = e_G(\frac{1}{2} w) = \frac{1}{4} e_G(w) = \frac{m}{8} \le \cext$.
+\end{proof}
+
+For $m > 8\cext$, we split the density range $[m_{\mathrm{sp}}, 2/3]$ into three top-level intervals:
+\begin{enumerate}[label=(\arabic*)]
+  \item \textbf{Low-density regime} $m \in [1700/3249,\, 131/250]$ (Theorem~L, Section~\ref{sec:thmL}), using the minimum-degree condition $d(v) \ge 4\cext$.
+  \item \textbf{High-density regime} $m \in [\mH,\, 2/3]$ (Theorem~H, Section~\ref{sec:highcheck}), using no minimum-degree condition.
+  \item \textbf{Middle-density slab} $(m, \lambda) \in [131/250,\, \mH] \times [0, 1]$, also proved with no minimum-degree condition.
+\end{enumerate}
+
+For any rationals $m_0, m_1, \lambda_0, \lambda_1$, let $\mathrm{Rect}(m_0, m_1, \lambda_0, \lambda_1)$ denote the statement that no weighted $K_4$-free graph failing strictly at $\cext$ satisfies $m \in [m_0, m_1]$ and $\lambda \in [\lambda_0, \lambda_1]$. Clearly $\mathrm{Rect}$ is closed under guillotine joins along $m$ (merging $[m_0, m]$ and $[m, m_1]$) and along $\lambda$ (merging $[\lambda_0, \lambda]$ and $[\lambda, \lambda_1]$), as well as shrinking to sub-rectangles.
+
+The middle-density slab $\mathrm{Rect}(131/250,\, \mH,\, 0,\, 1)$ is covered by four horizontal bands along $\lambda$, summarized in Table~\ref{tab:partition}:
+\begin{itemize}
+  \item \textbf{Extreme ends (\texttt{E0Ends}):} $\lambda \in [0, 175/1024]$ and $\lambda \in [983/1024, 1]$ across the full density slab $[131/250, \mH]$, closed by the same dual-polynomial engine as Theorem~H.
+  \item \textbf{Weighted profile band (\texttt{PROFILE}):} $\lambda \in [175/1024, 257/500]$ across $[131/250, \mH]$, plus six flanking side rectangles inside $\lambda \in [257/500, 31/50]$ that carve out the sparse and dense margins around \texttt{COVER}:
+  \begin{itemize}[nosep]
+    \item \texttt{sparse\_a\_rect}: $[131/250, 11/20] \times [257/500, 66/125]$,
+    \item \texttt{sparse\_b\_rect}: $[11/20, 57/100] \times [257/500, 519/1000]$,
+    \item \texttt{sparse\_c\_rect}: $[131/250, 27/50] \times [66/125, 271/500]$,
+    \item \texttt{sparse\_d\_rect}: $[131/250, 107/200] \times [271/500, 277/500]$,
+    \item \texttt{dense\_a\_rect}: $[383/625, \mH] \times [257/500, 277/500]$,
+    \item \texttt{dense\_b\_rect}: $[6103/10000, \mH] \times [297/500, 31/50]$.
+  \end{itemize}
+  \item \textbf{Central cover band (\texttt{COVER} + \texttt{H0Region}):} six rectangular boxes (\texttt{CoverBox1}--\texttt{CoverBox6}) spanning $\lambda \in [257/500, 31/50]$ (i.e.\ $[0.514, 0.620]$), containing the extremal point $(m(H_0), \lambda(H_0)) = (1850/3249, 32/57)$ inside \texttt{CoverBox5}.
+  \item \textbf{High-$\lambda$ shoulder (\texttt{SHOULDER}):} $\lambda \in [31/50, 24/25]$ across $[131/250, \mH]$. Note that this band overlaps the upper extreme end $[983/1024, 1]$ on $[983/1024, 24/25]$ (since $983/1024 = 0.9599609375 < 24/25 = 0.96$); in \texttt{FinalJoin.lean}, \texttt{e0\_top} is shrunk to $[24/25, 1]$ before joining with \texttt{hShoulder}.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{Complete covering of the parameter space $(m, \lambda) \in [0, 2/3] \times [0, 1]$ with exact rational endpoints. Every boundary is shared exactly (with a benign overlap on $[983/1024, 24/25]$), leaving zero gaps.}
+\label{tab:partition}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Regime & Density $m$ & Low mass $\lambda$ & Method / Engine \\
+\midrule
+Sparse & $[0,\, 1700/3249]$ & $[0,\, 1]$ & Uniform split $\chi \equiv 1/2$ (Lemma~\ref{lem:sparse}) \\
+Low density & $[1700/3249,\, 131/250]$ & $[0,\, 1]$ & Theorem~L + $B^\#$ sweep (Sec.~\ref{sec:thmL}) \\
+Extreme low $\lambda$ & $[131/250,\, \mH]$ & $[0,\, 175/1024]$ & \texttt{HighCheck}, 58 cells (Sec.~\ref{sec:highcheck}) \\
+Profile band & $[131/250,\, \mH]$ & $[175/1024,\, 257/500]$ & \texttt{PROFILE} $\Phi \le 0$ trees (Sec.~\ref{sec:profile}) \\
+\texttt{CoverBox1} + sides & $[57/100,\, 383/625]$ (+ sides) & $[257/500,\, 519/1000]$ & \texttt{COVER} + \texttt{PROFILE} sides (Sec.~\ref{sec:cover}) \\
+\texttt{CoverBox2} + sides & $[11/20,\, 383/625]$ (+ sides) & $[519/1000,\, 66/125]$ & \texttt{COVER} + \texttt{PROFILE} sides (Sec.~\ref{sec:cover}) \\
+\texttt{CoverBox3} + sides & $[27/50,\, 383/625]$ (+ sides) & $[66/125,\, 271/500]$ & \texttt{COVER} + \texttt{PROFILE} sides (Sec.~\ref{sec:cover}) \\
+\texttt{CoverBox4} + sides & $[107/200,\, 383/625]$ (+ sides) & $[271/500,\, 277/500]$ & \texttt{COVER} + \texttt{PROFILE} sides (Sec.~\ref{sec:cover}) \\
+\texttt{CoverBox5} (has $H_0$) & $[131/250,\, \mH]$ & $[277/500,\, 297/500]$ & \texttt{COVER} + \texttt{H0Region} (Sec.~\ref{sec:cover}) \\
+\texttt{CoverBox6} + side & $[131/250,\, 6103/10000]$ (+ side) & $[297/500,\, 31/50]$ & \texttt{COVER} + \texttt{PROFILE} side (Sec.~\ref{sec:cover}) \\
+Shoulder & $[131/250,\, \mH]$ & $[31/50,\, 24/25]$ & Root cap + 19 strips (Sec.~\ref{sec:shoulder}) \\
+Extreme high $\lambda$ & $[131/250,\, \mH]$ & $[983/1024,\, 1]$ & \texttt{HighCheck}, 1 cell (Sec.~\ref{sec:highcheck}) \\
+High density & $[\mH,\, 2/3]$ & $[0,\, 1]$ & Theorem~H, 513 cells (Sec.~\ref{sec:highcheck}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{The Inequalities Behind Each Checker}\label{sec:engines}
+
+We now state and prove the core mathematical lemmas underlying each of the five computational engines, and describe what their verified certificates contain.
+
+\subsection{Dual-polynomial checker: Theorem~H and extreme $\lambda$}\label{sec:highcheck}
+
+Both Theorem~H ($m \in [\mH, 2/3]$) and the extreme-$\lambda$ bands ($\lambda \in [0, 175/1024]$ and $[983/1024, 1]$) rely on pointwise upper bounds on the neighborhood degree sum $S(y) = \sum_{u \sim y} w_u d(u)$ combined with a linear-programming duality contradiction over $(L, H)$.
+
+\begin{lemma}[Four vertex caps on $S(y)$]\label{lem:vertex-caps}
+Let $W = (G, w)$ be a weighted $K_4$-free graph failing strictly at $\cext$, and let $y \in [k]$ have degree $d = d(y)$.
+\begin{enumerate}[label=(\roman*)]
+  \item \emph{(Cap~1)} $S(y) \le d - d^2/2$.
+  \item \emph{(Cap~2)} $S(y) \le m/2 + d^2/4$.
+  \item \emph{(Cap~3)} If $d \ge 1/2$, then $S(y) \le d \left(m - \frac{151}{25992}\right)$.
+  \item \emph{(Cap~4)} If $\frac{49}{100} \le d < \frac{1}{2}$, then $S(y) \le \frac{m}{2} + \frac{d^2}{4} - \frac{850}{3249}(1 - d)^2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $c_y := \mathbf{1}_{N(y)} w$ be the neighborhood profile of $y$ (mass $d$) and $r_y := w - c_y$ its complement (mass $1 - d$). Since $G$ is $K_4$-free, $c_y$ has triangle-free support, so $e_G(c_y) \le d^2/4$ by Lemma~\ref{lem:mantel-turan}(i).
+
+For (i), $S(y) - 2 e_G(c_y) = \mathrm{cr}_G(c_y, r_y) \le d(1 - d)$, so $S(y) \le d(1 - d) + 2(d^2/4) = d - d^2/2$.
+
+For (ii), expanding $e_G(r_y) = e_G(w - c_y) = m/2 + e_G(c_y) - S(y) \ge 0$ yields $S(y) \le m/2 + e_G(c_y) \le m/2 + d^2/4$.
+
+For (iii), assume $d \ge 1/2$ and consider the balanced profile $x := \frac{1}{2d} c_y$ (total mass $1/2$). By Mantel's bound, $e_G(x) = \frac{1}{4d^2} e_G(c_y) \le \frac{1}{16} < \cext$. Since $W$ fails strictly at $\cext$, the complement $w - x$ must satisfy
+\[
+  \cext < e_G(w - x) = \frac{m}{2} + e_G(x) - \frac{1}{2d} S(y) \le \frac{m}{2} + \frac{1}{16} - \frac{1}{2d} S(y).
+\]
+Rearranging and multiplying by $2d$ yields $S(y) \le d(m + 1/8 - 2\cext) = d(m - 151/25992)$.
+
+For (iv), assume $49/100 \le d < 1/2$, set $g := (1/2 - d)/(1 - d) \in (0, 1)$, and consider the balanced profile $x := c_y + g r_y$ (complement $(1 - g) r_y$). Using $e_G(c_y) \le d^2/4$, $e_G(r_y) \le (1 - d)^2/2$, and $\mathrm{cr}_G(c_y, r_y) \le d(1 - d)$, we obtain
+\[
+  e_G(x) \le \frac{d^2}{4} + g d(1 - d) + g^2 \frac{(1 - d)^2}{2} = \frac{d^2}{4} + \left(\frac{1}{2} - d\right)d + \frac{(1/2 - d)^2}{2} = \frac{1}{8} - \frac{d^2}{4}.
+\]
+For $d \ge 49/100$, $\frac{1}{8} - \frac{d^2}{4} \le \frac{1}{8} - \frac{2401}{40000} = 0.064975 < \cext$. Hence strict failure forces $\cext < e_G((1 - g) r_y) = (1 - g)^2 e_G(r_y) = \frac{1}{4(1 - d)^2} e_G(r_y)$. Substituting $e_G(r_y) = m/2 + e_G(c_y) - S(y) \le m/2 + d^2/4 - S(y)$ gives $S(y) \le m/2 + d^2/4 - 4\cext (1 - d)^2$.
+\end{proof}
+
+\begin{lemma}[Weak duality over $(L, H)$]\label{lem:dual-poly}
+For any weighted $K_4$-free graph $W$ and any real multipliers $y_3, \alpha, \beta \in \R$ and $\gamma, \kappa \ge 0$, define on $L$ and $H$ the dual functions
+\begin{align*}
+  \Theta_L(v) &:= (d(v) - m) - y_3 d_H(v) - \alpha d_H(v) d(v) - \beta(d_L(v) d(v) - S(v)) + \gamma \frac{d_H(v)^2}{4}, \\
+  \Theta_H(v) &:= (d(v) - m) + y_3 d_L(v) - \alpha(d_H(v) d(v) - S(v)) - \beta d_L(v) d(v) \\
+              &\qquad - \gamma d_H(v)\Bigl(d_L(v) - \frac{\lambda}{2}\Bigr) - \kappa d_H(v)\Bigl(\frac{3}{4} d_H(v) - \frac{\eta}{2}\Bigr).
+\end{align*}
+Then $\sum_{v \in L} w_v \Theta_L(v) + \sum_{v \in H} w_v \Theta_H(v) \ge 0$.
+\end{lemma}
+
+\begin{proof}
+We have four exact double-counting identities: $\sum_v w_v(d(v) - m) = 0$, $\sum_{v \in H} w_v d_L(v) = \sum_{v \in L} w_v d_H(v)$, $\sum_{v \in H} w_v S(v) = \sum_v w_v d(v) d_H(v)$, and $\sum_{v \in L} w_v S(v) = \sum_v w_v d(v) d_L(v)$. Thus the linear, $y_3$, $\alpha$, and $\beta$ terms cancel identically in the sum.
+
+For the $\gamma$ and $\kappa$ terms, fix any vertex $y \in [k]$ and let $n_H(y) := \mathbf{1}_{N(y) \cap H} w$ (mass $d_H(y)$). Since $n_H(y)$ is triangle-free, $e_G(n_H(y)) \le d_H(y)^2/4$ by Lemma~\ref{lem:mantel-turan}(i). Nonnegativity of $e_G(\mathbf{1}_H w - n_H(y))$ expands to
+\[
+  \sum_{u \in N(y) \cap H} w_u d_H(u) \le e_G(\mathbf{1}_H w) + e_G(n_H(y)) \le \frac{1}{2} \sum_{v \in H} w_v d_H(v) + \frac{d_H(y)^2}{4}.
+\]
+Summing this inequality weighted by $w_y$ over $y \in L$ (and swapping sums on the left) gives $\sum_{v \in H} w_v d_H(v)(d_L(v) - \lambda/2) \le \sum_{v \in L} w_v d_H(v)^2/4$; summing over $y \in H$ gives $\sum_{v \in H} w_v d_H(v)(\frac{3}{4} d_H(v) - \eta/2) \le 0$. Since $\gamma, \kappa \ge 0$, the combined sum is nonnegative.
+\end{proof}
+
+\noindent\textbf{Certificates (\texttt{HighCheck}).}
+If there exist $y_0, y_1 \in \R$ with $y_0 \lambda + y_1 \eta > 0$ such that $\Theta_L(v) \le -y_0$ for all $v \in L$ and $\Theta_H(v) \le -y_1$ for all $v \in H$, then $\sum_L w_v \Theta_L + \sum_H w_v \Theta_H \le -(y_0 \lambda + y_1 \eta) < 0$, contradicting Lemma~\ref{lem:dual-poly}. On each rectangle $[m_0, m_1] \times [\lambda_0, \lambda_1]$, a certificate supplies integer-scaled multipliers $(y_0, y_1, y_3, \alpha, \beta, \gamma, \kappa)$ (with $\alpha, \beta, \gamma, \kappa \ge 0$) and two binary triangle-subdivision trees covering the feasible $(d_L, d_H)$ triangles ($d_L + d_H \le 1/2$ on $L$, $d_L + d_H \le 1$ on $H$). On each leaf triangle, $S(v)$ is replaced by a nonnegative integer combination of the applicable caps from Lemma~\ref{lem:vertex-caps} plus nonnegative multiples of the linear domain constraints ($\lambda - d_L \ge 0$, $\eta - d_H \ge 0$, and $d_L + d_H - 1/2 \ge 0$ on $H$). The resulting expression is quadratic in $(d_L, d_H)$ and affine in $(m, \lambda)$, so checking that its six homogenized Bernstein polar coefficients are $\le 0$ at all four corners of $[m_0, m_1] \times [\lambda_0, \lambda_1]$ proves nonpositivity on the entire triangle and cell. Theorem~H is certified by $513$ such cells tiling $[\mH, 2/3] \times [0, 1]$; \texttt{e0\_low} uses $58$ cells ($1{,}008$ leaves) and \texttt{e0\_top} uses $1$ cell ($11$ leaves).
+
+\subsection{Low-density neighborhood-sweep checker: Theorem~L}\label{sec:thmL}
+
+On $m \in [1700/3249, 131/250]$, the dual polynomial of Lemma~\ref{lem:dual-poly} with $\gamma = \kappa = 0$ is combined with sharper piecewise-linear vertex caps $S(y) \le d(y) \mu(d(y))$ on $d(y) \in [d_{\min}, 1]$. Theorem~L splits $[1700/3249, 131/250]$ into two density slices at $1309/2500$, each carrying a table of $29$ intervals on $L$ and $17$ intervals on $H$ ($92$ pieces total). Checking that the induced quadratics in $d$ are strictly negative on every interval (\texttt{LowCheck.lean}) reduces Theorem~L to proving that no vertex of positive weight can violate its table cap. Fourteen pieces follow directly from Caps~1 and~3 of Lemma~\ref{lem:vertex-caps}; the remaining $78$ pieces are closed by a continuous neighborhood-edge sweep (\texttt{BSharpSound.lean}), which we call the \emph{reduced Theorem~$B^\#$ sweep}.
+
+To state it cleanly, fix a vertex $y \in [k]$ with $0 < d_y := d(y) < 1$. Let $c_y := \mathbf{1}_{N(y)} w$ be the neighborhood profile (mass $d_y$), $r_y := w - c_y$ its complement (mass $h_y := 1 - d_y > 0$), $e_C := e_G(c_y)$, and $e_Z := e_G(r_y) = m/2 + e_C - S(y)$. For any profile $U : [k] \to \R_{\ge 0}$, define its missing cross-mass against $r_y$ by $\mathrm{mis}_y(U) := (\sum_u U_u) h_y - \mathrm{cr}_G(U, r_y) \ge 0$; for $U = c_y$ this is
+\[
+  D_y := \mathrm{mis}_y(c_y) = d_y h_y - S(y) + 2 e_C.
+\]
+Define the auxiliary polynomials
+\begin{align*}
+  \uu(h, E_0, p) &:= \cext - \frac{p h}{2} + p^2(h^2 - E_0), \\
+  \ttfun(h, E_0, D_0, p) &:= \cext - p(1 - p)(h - h^2 + E_0 - D_0), \\
+  \mt(h, p) &:= \frac{1}{4}\Bigl(\frac{1}{2} - (1 - p) h\Bigr)^2,
+\end{align*}
+and call $p \in \R$ \emph{admissible} for $h$ (written $\Win(h, p)$) if $0 \le p \le 1$, $\frac{1}{2} - ph \ge 0$, and $\frac{1}{2} - (1 - p)h \ge 0$. For parameters $(h, E_0, D_0, e_C, \kappa_0, \ell)$, define the two polynomial refutation conditions:
+\begin{align*}
+  &\mathrm{CondA}(h, E_0, D_0, \kappa_0, p, \theta) :\iff \\
+  &\qquad (1 - \theta)\uu(h, E_0, p) + \theta\bigl(\uu(h, E_0, 1 - p) + (1 - p) D_0\bigr) - \theta(1 - \theta)\kappa_0 \ge 0 \\
+  &\qquad \lor\; p(1 - \theta)\kappa_0 \le \ttfun(h, E_0, D_0, p) \\
+  &\qquad \lor\; (1 - \theta)(1 - p)\theta \kappa_0 + (p - \theta)\mt(h, p) \le (1 - \theta)\ttfun(h, E_0, D_0, p), \\
+  &\mathrm{CondB}(h, E_0, D_0, e_C, \ell, p) :\iff \\
+  &\qquad \uu(h, E_0, p) \ge 0
+    \;\lor\; p\,\mt(h, p) \le \ttfun(h, E_0, D_0, p) \\
+  &\qquad \lor\; \mt(h, p) \le \uu(h, E_0, 1 - p)
+    \;\lor\; p\bigl(e_C - \ell(\tfrac{1}{2} - p h)\bigr) \le \ttfun(h, E_0, D_0, p).
+\end{align*}
+
+\begin{lemma}[Neighborhood-edge sweep, reduced Theorem~$B^\#$]\label{lem:bsharp}
+Let $W$ fail strictly at $\cext$ and fix $y \in [k]$ with $0 < d_y < 1$.
+\begin{enumerate}[label=(\roman*)]
+  \item \emph{(Bad point along a path)} For any decomposition $c_y = A + R + B$ into nonnegative profiles, define the continuous monotone path $U(\tau) := \mathrm{wt}_0(\tau) A + \mathrm{wt}_1(\tau) R + \mathrm{wt}_2(\tau) B$ ($\tau \in [0, 3]$), where $\mathrm{wt}_i(\tau) := \max(0, \min(1, \tau - i))$, with complement $U'(\tau) := c_y - U(\tau)$, mass $\sigma(\tau) := \sum_u U(\tau)_u$, and continuously normalized $r_y$-weight
+  \[
+    p(\tau) := \frac{1/2 - \sigma(\tau)}{h_y} \qquad \text{(so that } \sigma(\tau) + p(\tau) h_y = 1/2\text{)}.
+  \]
+  Then there exists $\tau^* \in [0, 3]$ such that $p^* := p(\tau^*)$ satisfies $\Win(h_y, p^*)$ and \emph{both} sides of the balanced split $\bigl(U(\tau^*) + p^* r_y,\; U'(\tau^*) + (1 - p^*) r_y\bigr)$ strictly exceed $\cext$.
+  \item \emph{(Polynomial refutation)} Suppose $E_0 \ge e_Z$, $D_0 \le D_y$, $\kappa_0 \in \R$ is an upper bound on every $K \in \R$ satisfying both $d_y^2 K \le 2 e_C d_y^2 - 8 e_C^2$ and $d_y^4 K \le e_C d_y^4 - 8 e_C^3$, and $\ell \ge 0$ satisfies $2\ell \le d_y$ and either $\ell = 0$ or $\ell(d_y - \ell) \le e_C - \kappa_0$. If $\mathrm{CondA}(h_y, E_0, D_0, \kappa_0, p, \theta)$ holds for all $p, \theta$ with $\Win(h_y, p)$ and $0 \le \theta \le p$, and $\mathrm{CondB}(h_y, E_0, D_0, e_C, \ell, p)$ holds for all $p$ with $\Win(h_y, p)$, then a contradiction follows.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Part~(i).} The mass $\sigma(\tau)$ is continuous and nondecreasing on $[0, 3]$ with $\sigma(0) = 0$ and $\sigma(3) = d_y$. By definition of $p(\tau)$, $\sigma(\tau) + p(\tau) h_y = 1/2$, and $\Win(h_y, p(\tau))$ holds whenever $d_y - 1/2 \le \sigma(\tau) \le 1/2$ (together with $0 \le \sigma(\tau) \le d_y$, which holds for all $\tau \in [0, 3]$). Let
+\[
+  f_A(\tau) := e_G\bigl(U(\tau) + p(\tau) r_y\bigr), \qquad
+  f_B(\tau) := e_G\bigl(U'(\tau) + (1 - p(\tau)) r_y\bigr),
+\]
+both continuous on $[0, 3]$. Whenever $\Win(h_y, p(\tau))$ holds, strict failure of $W$ at $\cext$ gives $\max(f_A(\tau), f_B(\tau)) > \cext$. We find two points $\tau_1, \tau_2 \in [0, 3]$ in the admissible window $d_y - 1/2 \le \sigma(\tau) \le 1/2$ with $f_A(\tau_1) - f_B(\tau_1) \ge 0$ and $f_A(\tau_2) - f_B(\tau_2) \le 0$:
+\begin{itemize}
+  \item \emph{Case 1: $d_y \ge 1/2$.} Since $0 \le d_y - 1/2 \le 1/2 \le d_y$, the intermediate value theorem applied to $\sigma$ yields $\tau_1, \tau_2 \in [0, 3]$ with $\sigma(\tau_1) = d_y - 1/2$ (hence $p(\tau_1) = 1$) and $\sigma(\tau_2) = 1/2$ (hence $p(\tau_2) = 0$). At $\tau_1$, side~B is $U'(\tau_1) \le c_y$ of mass $1/2$, so Lemma~\ref{lem:mantel-turan}(i) gives $f_B(\tau_1) \le (1/2)^2 / 4 = 1/16 < \cext$; since $\max(f_A(\tau_1), f_B(\tau_1)) > \cext$, we get $f_A(\tau_1) > \cext > f_B(\tau_1)$. Symmetrically at $\tau_2$, side~A is $U(\tau_2) \le c_y$ of mass $1/2$, so $f_A(\tau_2) \le 1/16 < \cext < f_B(\tau_2)$.
+  \item \emph{Case 2: $d_y < 1/2$.} Here $d_y - 1/2 < 0 \le \sigma(\tau) \le d_y < 1/2$ for every $\tau \in [0, 3]$, so the entire interval $[0, 3]$ lies in the admissible window. At the endpoints, $U(0) = 0 = U'(3)$, $U'(0) = c_y = U(3)$, and
+  \[
+    p(3) = \frac{1/2 - d_y}{1 - d_y} = 1 - \frac{1/2}{1 - d_y} = 1 - p(0).
+  \]
+  Consequently $f_B(0) = f_A(3)$ and $f_B(3) = f_A(0)$, so $f_A(3) - f_B(3) = -(f_A(0) - f_B(0))$. Thus $\{0, 3\}$ contains $\tau_1$ with $f_A(\tau_1) - f_B(\tau_1) \ge 0$ and $\tau_2$ with $f_A(\tau_2) - f_B(\tau_2) \le 0$.
+\end{itemize}
+In both cases, applying the intermediate value theorem to the continuous function $f_A - f_B$ between $\tau_1$ and $\tau_2$ yields $\tau^*$ between $\tau_1$ and $\tau_2$ with $f_A(\tau^*) = f_B(\tau^*)$. Monotonicity of $\sigma$ keeps $\tau^*$ inside the admissible window, so $\Win(h_y, p(\tau^*))$ holds and $f_A(\tau^*) = f_B(\tau^*) = \max(f_A(\tau^*), f_B(\tau^*)) > \cext$.
+
+\medskip
+\emph{Part~(ii).} If $e_C = 0$, take $A = c_y$, $R = B = 0$ (then $\kappa_0 \ge 0$ and $\ell = 0$). If $e_C > 0$, choose an edge $uv$ in the support of $c_y$ maximizing $m_{uv} := \mathrm{cr}_G(\mathbf{1}_{N(u)} c_y, \mathbf{1}_{N(v)} c_y)$. Set $A := \mathbf{1}_{N(u)} c_y$, $B := \mathbf{1}_{N(v)} c_y$, and $R := c_y - A - B$. Because $c_y$ is triangle-free, $A$ and $B$ have disjoint supports and are independent ($e_G(A) = e_G(B) = 0$), so $R \ge 0$. Moreover, averaging $m_{ab}$ over edges $ab$ of $c_y$ and applying the $3$-walk and $4$-cycle lower bounds (\texttt{BSharpCap/Walks.lean}, \texttt{walk3} and \texttt{cycle4}) shows that $K := e_C - m_{uv} = \mathrm{cr}_G(A, R) + \mathrm{cr}_G(R, B) + e_G(R)$ satisfies $d_y^2 K \le 2 e_C d_y^2 - 8 e_C^2$ and $d_y^4 K \le e_C d_y^4 - 8 e_C^3$ (\texttt{BSharpSound.lean}, \texttt{exists\_edge}), whence $K \le \kappa_0$. Also, if $\ell > 0$, then $V_A := \mathrm{cr}_G(A, R) + \mathrm{cr}_G(A, B) \ge e_C - K \ge e_C - \kappa_0 \ge \ell(d_y - \ell)$; since $V_A \le |A|_1 (d_y - |A|_1)$ and $2\ell \le d_y$, if $|A|_1 > d_y - \ell$ then $(|A|_1 - \ell)(|A|_1 - (d_y - \ell)) > 0$ would contradict $\ell(d_y - \ell) \le |A|_1(d_y - |A|_1)$, so $|A|_1 \le d_y - \ell$ and hence $\ell |A|_1 \le \ell(d_y - \ell) \le V_A$ (and symmetrically $\ell |B|_1 \le \mathrm{cr}_G(R, B) + \mathrm{cr}_G(A, B)$).
+
+Now apply part~(i) to $(A, R, B)$ to obtain $\tau^* \in [0, 3]$ and $p := p(\tau^*)$ with $\Win(h_y, p)$, $f_A(\tau^*) > \cext$, and $f_B(\tau^*) > \cext$. Write $x := \mathrm{mis}_y(U(\tau^*)) \ge 0$, $x' := \mathrm{mis}_y(U'(\tau^*)) \ge 0$ (so $x + x' = D_y \ge D_0$), $s_A := e_G(U(\tau^*))$, and $s_B := e_G(U'(\tau^*))$. Expanding $f_A(\tau^*) = s_A + p((\frac{1}{2} - p h_y) h_y - x) + p^2 e_Z > \cext$ and using $e_Z \le E_0$ gives
+\begin{equation}\label{eq:bsharp-sides}
+  \uu(h_y, E_0, p) + p x < s_A, \qquad
+  \uu(h_y, E_0, 1 - p) + (1 - p)(D_y - x) < s_B.
+\end{equation}
+Taking $(1 - p)$ times the first plus $p$ times the second cancels $x$ and, via $D_0 \le D_y$, yields
+\begin{equation}\label{eq:bsharp-tt}
+  \ttfun(h_y, E_0, D_0, p) < (1 - p) s_A + p s_B.
+\end{equation}
+By Mantel's bound, $s_B \le \mt(h_y, p)$ and $s_A \le \mt(h_y, 1 - p)$. We split according to which segment $\tau^*$ lies in:
+\begin{itemize}
+  \item \emph{First segment ($\tau^* \in [0, 1]$) or third segment ($\tau^* \in [2, 3]$):} By symmetry of $(A, B, p, U, x)$ with $(B, A, 1 - p, U', x')$, assume $\tau^* \in [0, 1]$, so $U(\tau^*) = \alpha A$ with $\alpha \in [0, 1]$. Then $s_A = 0$ (as $A$ is independent), and $s_B = e_C - \alpha V_A \le e_C - \alpha \ell |A|_1 = e_C - \ell(\frac{1}{2} - p h_y)$. Substituting $s_A = 0$ into~\eqref{eq:bsharp-sides}--\eqref{eq:bsharp-tt} gives $\uu(h_y, E_0, p) + p x < 0$, $\uu(h_y, E_0, 1 - p) + (1 - p)(D_y - x) < s_B \le \mt(h_y, p)$, and $\ttfun(h_y, E_0, D_0, p) < p s_B$. Each of the four disjuncts of $\mathrm{CondB}(h_y, E_0, D_0, e_C, \ell, p)$ contradicts one of these inequalities.
+  \item \emph{Middle segment ($\tau^* \in [1, 2]$):} Here $U(\tau^*) = A + \theta R$ with $\theta = \mathrm{wt}_1(\tau^*) \in [0, 1]$. By the same symmetry (replacing $\theta$ by $1 - \theta$ and $p$ by $1 - p$ if $\theta > p$), assume $\theta \le p$. Setting $P_0 := \mathrm{cr}_G(A, R) \ge 0$, $Q_0 := \mathrm{cr}_G(R, B) \ge 0$, $r_0 := e_G(R) \ge 0$, we have $P_0 + Q_0 + r_0 = K \le \kappa_0$, $s_A = \theta P_0 + \theta^2 r_0$, and $s_B = (1 - \theta) Q_0 + (1 - \theta)^2 r_0$. Then:
+  \begin{enumerate}[label=(\alph*)]
+    \item $(1 - \theta) s_A + \theta s_B = \theta(1 - \theta)(P_0 + Q_0 + r_0) \le \theta(1 - \theta)\kappa_0$, whereas the $(1 - \theta, \theta)$ combination of~\eqref{eq:bsharp-sides} has $x$-coefficient $(p - \theta) \ge 0$, contradicting the first disjunct of $\mathrm{CondA}$;
+    \item $(1 - p) s_A + p s_B \le p(1 - \theta)(P_0 + Q_0 + r_0) \le p(1 - \theta)\kappa_0$ (using $\theta \le p$), contradicting the second disjunct of $\mathrm{CondA}$ via~\eqref{eq:bsharp-tt};
+    \item $(1 - \theta)((1 - p) s_A + p s_B) = (1 - \theta)(1 - p)\theta(P_0 + Q_0 + r_0) + (p - \theta) s_B \le (1 - \theta)(1 - p)\theta \kappa_0 + (p - \theta)\mt(h_y, p)$, contradicting the third disjunct of $\mathrm{CondA}$ via~\eqref{eq:bsharp-tt} (if $\theta = 1$ then $p = 1$ and $s_B = 0$, contradicting $\uu(h_y, E_0, 0) = \cext < s_B$).
+  \end{enumerate}
+\end{itemize}
+In every case we reach a contradiction.
+\end{proof}
+
+\noindent\textbf{Certificates (\texttt{BSharpCap}).}
+For each of the $78$ open table pieces, an interval-arithmetic certificate (\texttt{CapCertCheck.lean}, \texttt{LowB0}--\texttt{LowB5}) verifies that any vertex violating its cap satisfies $\mathrm{CondA}$ and $\mathrm{CondB}$ on all admissible $(p, \theta)$ (with no flag-algebra input), yielding a contradiction by Lemma~\ref{lem:bsharp}.
+
+\subsection{Weighted high-profile checker: \texttt{PROFILE}}\label{sec:profile}
+
+On $\lambda \in [175/1024, 257/500]$ (and on the six flanking rectangles around \texttt{COVER}), we construct a fractional sub-profile $P$ supported on $H$ that weights each high vertex by its excess degree:
+\[
+  \theta(v) := \frac{d(v) - 1/2}{d_H(v) + \lambda - 1/2} \in [0, 1], \qquad
+  P(v) := \theta(v) w_v \quad (v \in H), \qquad P(v) := 0 \quad (v \in L)
+\]
+(taking $\theta(v) := 0$ when $d_H(v) + \lambda - 1/2 = 0$, in which case $d(v) = 1/2$). Since $d(v) = d_H(v) + d_L(v) \le d_H(v) + \lambda$, we indeed have $0 \le \theta(v) \le 1$, and summing $P(v)(d_H(v) + \lambda - 1/2) = w_v(d(v) - 1/2)$ over $H$ gives the exact moment identity
+\[
+  I := \sum_{v \in H} P(v) d_H(v) = Z - \Bigl(\lambda - \frac{1}{2}\Bigr) p = \varepsilon_0 + G_{\mathrm{def}} - \Bigl(\lambda - \frac{1}{2}\Bigr) p,
+\]
+where $p := \sum_{v \in H} P(v) \in [0, \eta]$.
+
+\begin{lemma}[Shifted Tur\'an bound on $P$]\label{lem:profile-upper}
+Let $w_0 \le w_H$. For every $z \in \{0\} \cup [1, \infty)$,
+\[
+  e_G(P) \le U_{\mathrm{prof}}(p, z, w_0) := \frac{p^2}{3} + z\Bigl(I - \frac{2}{3}\eta p\Bigr) + z^2\Bigl(\frac{\eta^2}{3} - w_0\Bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+For $z = 0$, this is Lemma~\ref{lem:mantel-turan}(iii). For $z \ge 1$, the profile $R_z := z \mathbf{1}_H w - P$ is nonnegative because $P \le \mathbf{1}_H w$, has total mass $z\eta - p$, and satisfies $e_G(R_z) = z^2 w_H + e_G(P) - z I$. Applying Lemma~\ref{lem:mantel-turan}(iii) to $R_z$ gives $z^2 w_H + e_G(P) - z I \le (z\eta - p)^2/3$; rearranging and using $w_0 \le w_H$ yields the inequality.
+\end{proof}
+
+\begin{lemma}[The $\Phi \le 0$ profile inequality]\label{lem:phi}
+Let $W$ fail strictly at $\cext$, and let $r \in (0, 1/2)$, $\xi \in [0, 1]$, $s \in \R$ with $s + \lambda - 1/2 \ge 0$, $z \in \{0\} \cup [1, \infty)$, $A_{\mathrm{p}} \in \R$, $B_{\mathrm{p}}, V_{\mathrm{p}} \ge 0$, and $w_0 \le w_H$. Define $K(\varepsilon_0, r) := \varepsilon_0/2 - \nuZero(1 - r)^2$ and $J_{\mathrm{prof}} := 2\xi(s + \lambda - 1/2) + \xi^2 p/3$. If every vertex $v \in H$ satisfies the pointwise bound
+\begin{align*}
+  (1 - \xi\theta(v)) T(v) &\le (1 - \theta(v))\bigl(K(\varepsilon_0, r) + G_{\mathrm{def}}(A_{\mathrm{p}} - B_{\mathrm{p}} d_H(v)) + V_{\mathrm{p}}\bigr) \\
+  &\quad + (1 - \xi)\theta(v)\Bigl(K(\varepsilon_0, r) + G_{\mathrm{def}} \frac{r - d_H(v)}{\lambda}\Bigr)
+  + \theta(v)\Bigl(d_H(v) - s - \frac{\xi}{2} \mathrm{nb}_G(P, v)\Bigr)^2,
+\end{align*}
+then $\Phi(r, \xi, s, z, A_{\mathrm{p}}, B_{\mathrm{p}}, V_{\mathrm{p}}, w_0; \lambda, \varepsilon_0, G_{\mathrm{def}}, p) \le 0$, where
+\begin{align*}
+  \Phi &:= (2s + \lambda - \tfrac{1}{2}) I - s^2 p - J_{\mathrm{prof}} \, U_{\mathrm{prof}}(p, z, w_0)
+        - (\eta - p)(K(\varepsilon_0, r) + G_{\mathrm{def}} A_{\mathrm{p}} + V_{\mathrm{p}}) \\
+       &\qquad + G_{\mathrm{def}} B_{\mathrm{p}}(2 w_0 - I) - (1 - \xi)\Bigl(p K(\varepsilon_0, r) + G_{\mathrm{def}} \frac{p r - I}{\lambda}\Bigr).
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+Multiplying the pointwise bound by $w_v$ and summing over $v \in H$ gives an upper bound on $\Sigma := \sum_{v \in H} w_v (1 - \xi\theta(v)) T(v)$ in terms of $p, I, w_H$, and the nonnegative quadratic sum $Q_0 := \sum_{v \in H} P(v)(d_H(v) - s - \frac{\xi}{2} \mathrm{nb}_G(P, v))^2$. On the other hand, since $T(v) = \mathrm{nb}_G(\mathbf{1}_H w \cdot (d - 1/2), v)$, symmetry of the adjacency form (\texttt{swap\_T}) rewrites $\Sigma$ as
+\begin{align*}
+  \Sigma &= \sum_{v \in H} P(v)(d_H(v) + \lambda - \tfrac{1}{2})(d_H(v) - \xi\,\mathrm{nb}_G(P, v)) \\
+         &= (2s + \lambda - \tfrac{1}{2}) I - s^2 p - 2\xi(s + \lambda - \tfrac{1}{2}) e_G(P) - \frac{\xi^2}{4} \sum_{v \in H} P(v)\,\mathrm{nb}_G(P, v)^2 + Q_0.
+\end{align*}
+The $Q_0$ terms cancel from both sides. Applying Lemma~\ref{lem:mantel-turan}(ii) ($\sum P_v \mathrm{nb}_G(P, v)^2 \le \frac{4}{3} p e_G(P)$), Lemma~\ref{lem:profile-upper} ($e_G(P) \le U_{\mathrm{prof}}(p, z, w_0)$ with $J_{\mathrm{prof}} \ge 0$), and $w_0 \le w_H$ (with $G_{\mathrm{def}} B_{\mathrm{p}} \ge 0$) yields $\Phi \le 0$.
+\end{proof}
+
+The pointwise hypothesis of Lemma~\ref{lem:phi} is discharged from the scaled-half neighborhood bounds on $T(v)$ (Appendix~\ref{app:scaled}, Lemma~\ref{lem:tbounds}), the four lower bounds on $w_H$ from scaled splits of $L$ and $H$ (Appendix~\ref{app:profile-support}, Lemma~\ref{lem:high-cost-lower}), and a small-deficit exclusion (Appendix~\ref{app:profile-support}, Lemma~\ref{lem:small-deficit}).
+
+\noindent\textbf{Certificates (\texttt{PROFILE}).}
+Integer-scaled decision trees over $(\lambda, \varepsilon_0, G_{\mathrm{def}}, p)$ (\texttt{CheckInt.lean}, \texttt{CheckSound.lean}) branch until each leaf supplies rational parameters $(r, \xi, s, z, A_{\mathrm{p}}, B_{\mathrm{p}}, V_{\mathrm{p}})$ for which the scalar side conditions hold and $\Phi > 0$ on the leaf box, contradicting Lemma~\ref{lem:phi}. Thirty-five band modules (\texttt{Band00}--\texttt{Band34}, joined in \texttt{BandRect.lean} and \texttt{BandTop.lean}) certify the entire band $\lambda \in [175/1024, 257/500]$ and the six flanking rectangles around \texttt{COVER}.
+
+\subsection{Cover, rounding, walk, sign, and $H_0$-stability checker: \texttt{COVER}}\label{sec:cover}
+
+Across the central band $\lambda \in [257/500, 31/50]$, which contains the extremal point $H_0$ at $(\lambda, m) = (32/57, 1850/3249)$, the global $(m, \lambda)$ parameters alone no longer separate failing graphs from $H_0$. We work in the four-dimensional chart $(\lambda, \varepsilon_0, Q, W_{\mathrm{coord}})$ and introduce the minimum weighted vertex cover size $\tau$ of $G[L]$:
+\[
+  \tau := \inf\Bigl\{\sum_{v \in \Gamma} w_v : \Gamma \subseteq L \text{ covers every edge of } G[L]\Bigr\}
+\]
+(formalized via the predicate \texttt{TauGe W k0}, asserting that every vertex cover $\Gamma \subseteq L$ has weight at least $k_0$). A low-side vertex cover of small weight implies a large independent set in $L$, which interacts directly with balanced splits.
+
+We combine six families of inequalities and leaf refutations inside a single unified checker (\texttt{CovDefs.lean}--\texttt{CovSound.lean}): the first two are proved completely in Lemma~\ref{lem:cover-edge} below, the next three (together with the price test) are stated in full in Appendix~\ref{app:cover}---with complete proofs for Propositions~\ref{prop:price-test} and~\ref{prop:sign-leaf} and Lean-only proofs for Propositions~\ref{prop:rounded}--\ref{prop:saving-shorten}---and the sixth (the $H_0$-stability core) is summarized in~(d) below.
+
+\begin{lemma}[Edge test and cover-price bound]\label{lem:cover-edge}
+Let $W$ fail strictly at $\cext$ with $\lambda > 1/2$, and recall $a_0 = \lambda - 1/2 > 0$.
+\begin{enumerate}[label=(\roman*)]
+  \item (\emph{Edge test}, \texttt{Edge.lean}) If every edge $xy$ inside $L$ satisfies $\delta(x) + \delta(y) \ge r > 0$, then
+  \[
+    u \le \frac{a_0 \Dcross}{r} + \Dcross.
+  \]
+  (This bound holds for every weighted graph with $\lambda \ge 1/2$ and needs neither $K_4$-freeness nor strict failure.)
+  \item (\emph{Cover price}, \texttt{CoverPrice.lean}) For every profile $P$ supported on $L$ with $0 \le P \le \mathbf{1}_L w$ and mass $m_P := \sum_v P(v)$, we have
+  \[
+    u - e_G(\mathbf{1}_L w - P) \le \max(a_0, m_P)\, W_{\mathrm{coord}},
+  \]
+  and if $m_P \ge a_0$ then
+  \[
+    \sum_{v \in L} P(v) d_L(v) - \frac{a_0}{m_P} e_G(P) \le m_P W_{\mathrm{coord}}.
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Part~(i).} For each $v \in L$, define $f(v) := \min(1, \delta(v)/r) \in [0, 1]$. For every edge $xy$ of $G[L]$, we have $f(x) + f(y) \ge 1$: indeed, if $\delta(x) \ge r$ or $\delta(y) \ge r$ then $f(x) = 1$ or $f(y) = 1$; otherwise $f(x) + f(y) = (\delta(x) + \delta(y))/r \ge 1$. Multiplying by $w_x w_y \ge 0$, summing over all ordered edges of $G[L]$, and using symmetry of adjacency gives
+\[
+  u = \frac{1}{2} \sum_{x \in L} \sum_{y \in L,\, y \sim x} w_x w_y
+  \le \frac{1}{2} \sum_{x \in L} \sum_{y \in L,\, y \sim x} w_x w_y \bigl(f(x) + f(y)\bigr)
+  = \sum_{v \in L} w_v f(v) d_L(v).
+\]
+For every $v \in L$, $d_L(v) = d(v) - d_H(v) < 1/2 - (\eta - \delta(v)) = a_0 + \delta(v)$. Since $a_0 \ge 0$, $0 \le f(v) \le \delta(v)/r$, and $f(v) \le 1$, we obtain
+\[
+  f(v) d_L(v) \le a_0 f(v) + f(v)\delta(v) \le \frac{a_0 \delta(v)}{r} + \delta(v).
+\]
+Multiplying by $w_v$ and summing over $v \in L$, using $\sum_{v \in L} w_v \delta(v) = \Dcross$ from~\eqref{eq:u-coord}, yields $u \le a_0 \Dcross / r + \Dcross$.
+
+\medskip
+\emph{Part~(ii).} Note first that $Q \le \cext$: since $Z = \varepsilon_0 + G_{\mathrm{def}} \ge 0$ and $G_{\mathrm{def}} \ge 0$, we have $\varepsilon_0/2 + G_{\mathrm{def}} = (Z + G_{\mathrm{def}})/2 \ge 0$, so $Q = \cext - \varepsilon_0/2 - G_{\mathrm{def}} \le \cext$. Also $a_0 W_{\mathrm{coord}} = a_0/2 + w_H - \cext$ and $u = a_0 W_{\mathrm{coord}} + Q$ by~\eqref{eq:u-coord}.
+
+Suppose first that $m_P \ge a_0$, and set $y := a_0 / m_P \in (0, 1]$, so $y m_P = a_0$. Consider the balanced profile $x := \mathbf{1}_H w + y P$ (mass $\eta + a_0 = 1/2$), whose complement is $w - x = \mathbf{1}_L w - y P$. Because $W$ fails strictly at $\cext$, we have $\max\{e_G(x), e_G(w - x)\} > \cext$.
+\begin{itemize}
+  \item If $e_G(x) > \cext$, then expanding $e_G(\mathbf{1}_H w + y P)$ and using $d_H(v) < 1/2 - d_L(v)$ for every $v \in L$ gives
+  \[
+    \cext < w_H + y \sum_{v \in L} P(v) d_H(v) + y^2 e_G(P)
+    \le w_H + y\Bigl(\frac{m_P}{2} - \sum_{v \in L} P(v) d_L(v)\Bigr) + y^2 e_G(P).
+  \]
+  Using $y m_P = a_0$ and $w_H + a_0/2 - \cext = a_0 W_{\mathrm{coord}} = y m_P W_{\mathrm{coord}}$, rearranging and dividing by $y > 0$ yields $\sum_{v \in L} P(v) d_L(v) - y e_G(P) < m_P W_{\mathrm{coord}}$.
+  \item If $e_G(w - x) > \cext$, then expanding $e_G(\mathbf{1}_L w - y P)$ and substituting $u = a_0 W_{\mathrm{coord}} + Q \le a_0 W_{\mathrm{coord}} + \cext$ gives
+  \[
+    \cext < u - y \sum_{v \in L} P(v) d_L(v) + y^2 e_G(P)
+    \le a_0 W_{\mathrm{coord}} + \cext - y\Bigl(\sum_{v \in L} P(v) d_L(v) - y e_G(P)\Bigr).
+  \]
+  Cancelling $\cext$ and dividing by $y > 0$ yields the exact same bound $\sum_{v \in L} P(v) d_L(v) - y e_G(P) < m_P W_{\mathrm{coord}}$.
+\end{itemize}
+This proves the second inequality of~(ii). Moreover, when $m_P \ge a_0$, $y = a_0/m_P \le 1$ and $e_G(P) \ge 0$, so
+\[
+  u - e_G(\mathbf{1}_L w - P) = \sum_{v \in L} P(v) d_L(v) - e_G(P)
+  \le \sum_{v \in L} P(v) d_L(v) - \frac{a_0}{m_P} e_G(P)
+  \le m_P W_{\mathrm{coord}}.
+\]
+Finally, suppose $m_P < a_0$ (so $m_P < a_0 < \lambda$). Enlarge $P$ inside $L$ to mass $a_0$ by setting
+\[
+  y' := \frac{a_0 - m_P}{\lambda - m_P} \in [0, 1], \qquad
+  P' := P + y'(\mathbf{1}_L w - P).
+\]
+Then $0 \le P' \le \mathbf{1}_L w$, $\sum_v P'(v) = m_P + y'(\lambda - m_P) = a_0$, and $\mathbf{1}_L w - P' = (1 - y')(\mathbf{1}_L w - P)$. Applying the $m_{P'} = a_0$ case to $P'$ gives
+\[
+  u - (1 - y')^2 e_G(\mathbf{1}_L w - P) = u - e_G(\mathbf{1}_L w - P') \le a_0 W_{\mathrm{coord}}.
+\]
+Since $(1 - y')^2 \le 1$ and $e_G(\mathbf{1}_L w - P) \ge 0$, we conclude $u - e_G(\mathbf{1}_L w - P) \le a_0 W_{\mathrm{coord}} = \max(a_0, m_P) W_{\mathrm{coord}}$.
+\end{proof}
+
+In addition to Lemma~\ref{lem:cover-edge} (and its consequence, the \emph{price test}, Proposition~\ref{prop:price-test} in Appendix~\ref{app:cover}), the \texttt{COVER} checker deploys four further leaf refutations, stated in full in Appendix~\ref{app:cover}:
+\begin{enumerate}[label=(\alph*)]
+  \item \textbf{Threshold rounding (\texttt{Rounded.lean}, Proposition~\ref{prop:rounded}):} if $\tau \ge k_{\mathrm{lo}} > 0$ and the truncated miss integral $\sum_{v \in H} w_v \min(1, M(v)/k_{\mathrm{lo}}) \le B_0 \le 0.183$, rounding high vertices into a balanced split with $L$ contradicts strict failure under explicit quadratic inequalities.
+  \item \textbf{Continuous walk test (\texttt{Walk.lean}, Proposition~\ref{prop:walk}):} if $G[L]$ admits a vertex cover of weight $\le k_{\mathrm{cap}}$ and the heavy-miss integral $b_H := \sum_{v \in H,\, M(v) \ge \lambda/3} w_v M(v) \le b_{\mathrm{hi}}$, a continuous balanced-split path through the large independent set $L \setminus \Gamma$ refutes strict failure.
+  \item \textbf{Shortened high-side sign test (\texttt{Saving.lean}, \texttt{Shorten.lean}, \texttt{Dual.lean}, Propositions~\ref{prop:saving-shorten}--\ref{prop:sign-leaf}):} scaling $N(v) \cap L$ by $f \in [0, 1]$ improves Mantel's bound in $N(v)$ via the local cover weight $\sigma_v$, yielding a sharper rational upper bound $T(v) \le T^*(v)$; integrating a dual multiplier over $H$ refutes any cell where the integrand is pointwise positive.
+  \item \textbf{$H_0$-neighborhood stability core (\texttt{H0RegionMain.lean}):} in the immediate vicinity of $H_0$ (where $u$ and $\Dcross$ are both tiny), a dedicated stability theorem (\texttt{h0\_region}) proves $163$ exact rational slabs $(\lambda_0, \lambda_1, D_{\max}, u_{\max})$ such that any weighted $K_4$-free graph with $\lambda \in [\lambda_0, \lambda_1]$, $\Dcross \le D_{\max}$, and $u \le u_{\max}$ admits a balanced split at $\cext$ regardless of density, verified by a self-contained flag-and-cell checker in \texttt{H0Region/}. These $163$ slabs are wired directly as a leaf rule into \texttt{CovSound.lean}.
+\end{enumerate}
+
+\noindent\textbf{Certificates (\texttt{COVER}).}
+The six cover boxes \texttt{CoverBox1}--\texttt{CoverBox6} in Table~\ref{tab:partition} are tiled by verified one-chart decision trees (plus hybrid hole tiles in \texttt{CoverBox2}, \texttt{CovHyb.lean}) and joined by exact cutting plans (\texttt{cov\_sound}). Across the six boxes, this comprises $963$ Lean modules and $146{,}630$ leaves (\texttt{Box1Join}--\texttt{Box6Join}).
+
+\subsection{High-$\lambda$ shoulder checker: \texttt{SHOULDER}}\label{sec:shoulder}
+
+For $\lambda \in [31/50, 24/25]$ ($0.62 \le \lambda \le 0.96$), the high side $H$ has small mass $\eta = 1 - \lambda \in [0.04, 0.38]$. A single analytic argument closes most of the upper-right region of the shoulder with no certificate at all.
+
+\begin{lemma}[Analytic root cap and root curve]\label{lem:root-cap}
+Let $W$ fail strictly at $\cext$ with $1/2 < \lambda < 1$ and $\varepsilon_0 > 2\nuZero$. Let $Y_{\max} := \max_{v \in H} (d(v) - 1/2)$. Then $Y_{\max} > 0$, $\varepsilon_0 + G_{\mathrm{def}} \le \eta Y_{\max}$, and
+\begin{equation}\label{eq:root-cap}
+  Y_{\max} + \frac{\varepsilon_0/2 + \nuZero/4}{Y_{\max}} \le \frac{1}{2} - \frac{G_{\mathrm{def}}}{\lambda}.
+\end{equation}
+In particular, if $\varepsilon_0 \ge \eta/4$ and $\frac{\varepsilon_0}{\eta}\left(\frac{1}{2} - \frac{\varepsilon_0}{\eta}\right) < \frac{\varepsilon_0}{2} + \frac{\nuZero}{4}$, then no such $W$ exists.
+\end{lemma}
+
+\begin{proof}
+Since $Z = \varepsilon_0 + G_{\mathrm{def}} > 0$ and $Z = \sum_{v \in H} w_v(d(v) - 1/2) \le \eta Y_{\max}$, we have $Y_{\max} \ge (\varepsilon_0 + G_{\mathrm{def}})/\eta \ge \varepsilon_0/\eta > 0$. Let $y \in H$ attain $d(y) - 1/2 = Y_{\max}$, so $d(y) \ge 1/2$. Because $d_H(y) \le \eta = 1 - \lambda < 1/2$, we have $d_L(y) = d(y) - d_H(y) > 0$. Set $f := (1/2 - d_H(y))/d_L(y) \in (0, 1]$ (since $d_H(y) + d_L(y) = d(y) \ge 1/2$), so that $d_H(y) + f d_L(y) = 1/2$ and $f = 1 - Y_{\max}/d_L(y)$.
+
+Choose $r := 1/2 - \nuZero / (16 \varepsilon_0)$; since $\varepsilon_0 > 2\nuZero > 0$, we have $0 < r < 1/2$ and $(\varepsilon_0/2 - \nuZero)(1 - 2r) = \frac{\nuZero}{16} - \frac{\nuZero^2}{8\varepsilon_0} < \nuZero r^2$ (as $r > 1/4$ implies $r^2 > 1/16$). Applying Lemma~\ref{lem:highT-le} (Appendix~\ref{app:scaled}) at $y$ with parameters $(r, f)$ gives
+\[
+  T(y) \le \frac{\varepsilon_0}{2} - \frac{\nuZero}{4} + f G_{\mathrm{def}}
+  = \frac{\varepsilon_0}{2} - \frac{\nuZero}{4} + \Bigl(1 - \frac{Y_{\max}}{d_L(y)}\Bigr) G_{\mathrm{def}}.
+\]
+On the other hand, every high vertex not adjacent to $y$ has excess at most $Y_{\max}$, so
+\[
+  \varepsilon_0 + G_{\mathrm{def}} - T(y) = Z - T(y)
+  = \sum_{u \in H,\, u \not\sim y} w_u\Bigl(d(u) - \frac{1}{2}\Bigr)
+  \le (\eta - d_H(y)) Y_{\max}.
+\]
+Note that $\eta - d_H(y) = 1 - \lambda - (d(y) - d_L(y)) \le 1 - d(y) = 1/2 - Y_{\max}$ (using $d_L(y) \le \lambda$), and $Y_{\max}/d_L(y) \ge Y_{\max}/\lambda$. Combining the two bounds gives
+\[
+  \varepsilon_0 + G_{\mathrm{def}} \le \Bigl(\frac{1}{2} - Y_{\max}\Bigr) Y_{\max} + \frac{\varepsilon_0}{2} - \frac{\nuZero}{4} + \Bigl(1 - \frac{Y_{\max}}{\lambda}\Bigr) G_{\mathrm{def}}.
+\]
+Rearranging yields $\varepsilon_0/2 + \nuZero/4 \le (1/2 - G_{\mathrm{def}}/\lambda - Y_{\max}) Y_{\max}$, and dividing by $Y_{\max} > 0$ gives~\eqref{eq:root-cap}.
+
+Now assume $\varepsilon_0/\eta \ge 1/4$ and $(\varepsilon_0/\eta)(1/2 - \varepsilon_0/\eta) < \varepsilon_0/2 + \nuZero/4$. Since $G_{\mathrm{def}}/\lambda \ge 0$, \eqref{eq:root-cap} gives $Y_{\max}(1/2 - Y_{\max}) \ge \varepsilon_0/2 + \nuZero/4$. On $[1/4, \infty)$ the function $q \mapsto q(1/2 - q)$ is decreasing; since $Y_{\max} \ge \varepsilon_0/\eta \ge 1/4$, we obtain
+\[
+  \frac{\varepsilon_0}{2} + \frac{\nuZero}{4} \le Y_{\max}\Bigl(\frac{1}{2} - Y_{\max}\Bigr) \le \frac{\varepsilon_0}{\eta}\Bigl(\frac{1}{2} - \frac{\varepsilon_0}{\eta}\Bigr) < \frac{\varepsilon_0}{2} + \frac{\nuZero}{4},
+\]
+a contradiction.
+\end{proof}
+
+By monotonicity in $m$ and $\lambda$, verifying the rational corner inequality of Lemma~\ref{lem:root-cap} at a single corner $(m_0, \lambda_0)$ closes the entire rectangle $[m_0, m_1] \times [\lambda_0, \lambda_1]$ (\texttt{rect\_of\_corner} in \texttt{RectCap.lean}). In \texttt{RectCap.lean}, a single check closes $[123/200, \mH] \times [31/50, 24/25]$ (\texttt{rect\_top}), and a $91$-step staircase (\texttt{stair}) closes the entire upper-right region above the root curve.
+
+\noindent\textbf{Certificates (\texttt{SHOULDER}).}
+Below \texttt{rect\_top} (which starts at $123/200 = 0.615$), the density range $m \in [131/250, 123/200]$ (i.e.\ $[0.524, 0.615]$) is partitioned into $19$ vertical density strips: eighteen strips \texttt{Strip\_24000}--\texttt{Strip\_109000} of width $5/1000$ covering $[524/1000, 614/1000]$, and a nineteenth strip \texttt{Strip\_114000} of width $1/1000$ covering $[614/1000, 615/1000] = [307/500, 123/200]$. Each strip combines \texttt{rect\_of\_corner} on its upper $\lambda$-range with a hierarchy of verified decision-tree checkers (\texttt{Sound.lean} through \texttt{Sound7.lean}) over $(\varepsilon_0, \lambda, G_{\mathrm{def}}, w_H)$ on the lower $\lambda$-range. The supporting shoulder tools---the vertex-cover floors (\texttt{CoverFloor.lean}), low-side deficit bound (\texttt{LowDeficit.lean}), third missed-mass floor (\texttt{DegCap.lean} / \texttt{m3OK\_sound} in \texttt{Sound7.lean}), and Bernstein-verified joint-sign polynomials (\texttt{JointSign.lean})---are stated and proved in Appendix~\ref{app:shoulder}. Joining the $19$ strips with \texttt{rect\_top} yields \texttt{hShoulder : Rect (131/250) mThmHLoQ (31/50) (24/25)} (\texttt{HShoulder.lean}).
+
+\subsection{Assembly of the main theorem}\label{sec:assembly}
+
+In \texttt{DHK4/FinalJoin.lean}, the six \texttt{COVER} boxes are combined with the six \texttt{PROFILE} side rectangles via \texttt{Rect.joinM} and \texttt{Rect.joinL} to form $\mathrm{Rect}(131/250, \mH, 257/500, 31/50)$. Joining this with \texttt{PROFILE}'s \texttt{profile\_band}, \texttt{hShoulder}, and \texttt{E0Ends}'s \texttt{e0\_low} and \texttt{e0\_top} (shrunk to $[24/25, 1]$) produces $\mathrm{Rect}(131/250, \mH, 0, 1)$, which implies \texttt{SlabExcluded (131/250) mThmHLo}. Combining this with Theorem~L (\texttt{theorem\_L\_closed}, covering $[1700/3249, 131/250]$), Lemma~\ref{lem:sparse} (\texttt{piece0\_sparse}), and Theorem~H (\texttt{theorem\_H}) yields \texttt{Exclusion}, and Lemma~\ref{lem:min-deg} (\texttt{k4\_free\_balanced\_\allowbreak bipartition\_of\_exclusion}) yields Theorem~\ref{thm:main} (\texttt{DHK4/Main.lean} and \texttt{Solution.lean}).
+
+\section{The Lean~4 Formalization and Verification Audit}\label{sec:lean}
+
+The entire proof of Theorem~\ref{thm:main} has been formalized and kernel-verified in Lean~4~\cite{deMouraUllrich2021} using Mathlib~\cite{Mathlib2020}, targeting the pinned conjecture statement from the \texttt{formal-conjectures} repository~\cite{FormalConjectures2025}. Table~\ref{tab:verification} summarizes the exact verification parameters and cryptographic hashes recorded in the clean-rebuild receipt.
+
+\begin{table}[t]
+\centering
+\caption{Verification metadata and SHA-256 digests from the clean cold rebuild (completed 2026-12-29 13:39:14~UTC).}
+\label{tab:verification}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{0.34\textwidth}p{0.62\textwidth}@{}}
+\toprule
+Item & Value / SHA-256 digest \\
+\midrule
+Lean toolchain & \texttt{leanprover/lean4:v4.34.1} (commit \texttt{5045d0056413266e...}) \\
+Pinned \texttt{formal-conjectures} & \texttt{cf95275ab9c511809aadb90ee53855a2c9054188} \\
+Target declaration & \texttt{Arxiv.\guillemotleft 2611.07082\guillemotright.\allowbreak k4\_free\_balanced\_bipartition} \\
+Transitive modules built & $2{,}864$ (wall time $18{,}029.3$\,s, $26$ parallel workers) \\
+Axioms used & \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} only \\
+Forbidden-token scan & $0$ hits (\texttt{sorry}, \texttt{axiom}, \texttt{native\_decide}, \texttt{elab}, \texttt{macro}, \texttt{unsafe}) \\
+\texttt{Reference.pp} \& \texttt{Solution.pp} & \texttt{c05803cdf2b825a1c5651e53fcd7e41e\allowbreak ea528d733958d1528c8401317aeb6bb4} \\
+\texttt{innerEdges} (\texttt{Def0.txt}) & \texttt{034b95e0ad8d48a927842c6b180d1124\allowbreak 23c1bdd5a782320d8d29f7d172dbc7a2} \\
+\texttt{Solution.lean} & \texttt{127221ec97498359355343edb3057bb2\allowbreak c28aabb33d723ae592ea617c30dc59b7} \\
+\texttt{Solution.olean} & \texttt{c869b44fa7e0cd6741adbc70493264d1\allowbreak d517bb5904a51bb902bec425f3e680f8} \\
+\texttt{DHK4/Main.lean} & \texttt{81851f4f6331d42c599f6ed21c32d374\allowbreak 32422a0c28c75aad73e5d1f35b84c64a} \\
+\texttt{DHK4/Main.olean} & \texttt{984e536b3bae633b9b6dcb4b0c1a7b40\allowbreak 9b5bfbbfa662efc764c89c5ab4366b9f} \\
+\texttt{DHK4/FinalJoin.lean} & \texttt{7c11ef029389a94fb49d7987035af661\allowbreak 5a099c19dab6780e6dfa8dce64512aec} \\
+\texttt{DHK4/FinalJoin.olean} & \texttt{c5f5ea4efd700655b960702ac4fb09b4\allowbreak 7cb664760691ba314a5c0ba826deb6a0} \\
+Source archive (\texttt{.tar.zst}) & \texttt{02b2fab86c433f06b34f5d9b99f1b54d\allowbreak 8ee20352170dc5ac419c4c2ea107adc3} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Statement fidelity and kernel hygiene}
+
+The proof is audited against the pinned upstream statement of
+\begin{center}
+  \texttt{Arxiv.\guillemotleft 2611.07082\guillemotright.k4\_free\_balanced\_bipartition}
+\end{center}
+from \texttt{formal-conjectures}~\cite{FormalConjectures2025} (commit \texttt{cf95275ab9c511809aadb90ee53855a2c9054188}). Pretty-printing both the reference declaration and the proved declaration with \texttt{pp.all = true} yields byte-identical outputs (\texttt{SHA-256 = c05803cd...}), and the definition of \texttt{innerEdges} is verified identical (\texttt{SHA-256 = 034b95e0...}).
+
+Every computational certificate is checked inside the Lean~4 kernel via \texttt{decide +kernel} (never \texttt{native\_decide}). A static scan over all $2{,}864$ transitive source files confirms zero occurrences of \texttt{sorry}, \texttt{axiom}, \texttt{native\_decide}, \texttt{elab}, \texttt{macro}, \texttt{unsafe}, or \texttt{run\_cmd}, and Lean's \texttt{\#print axioms} check confirms that the final theorem depends only on \texttt{[propext, Classical.choice, Quot.sound]}.
+
+\subsection{Clean rebuild and secondary checker scope}
+
+All $2{,}864$ transitive modules were cold-compiled from zero \texttt{.olean} files by Lean~4.34.1 inside network-isolated sandboxes (\texttt{bwrap -{}-unshare-net}) with \texttt{-DwarningAsError=true}, completing in $18{,}029.3$\,s ($\approx 5.01$\,hours) using $26$ parallel workers.
+
+Following the clean rebuild, the standalone kernel re-checker \texttt{leanchecker} was run on:
+\begin{itemize}
+  \item \texttt{Solution} ($12.081$\,s, exit~$0$),
+  \item \texttt{DHK4.Main} ($13.781$\,s, exit~$0$), and
+  \item a parallel batch of $546$ non-leaf engine, lemma, and joiner modules ($287.448$\,s, $0$ failures).
+\end{itemize}
+We also completed an independent secondary verification pass on Lean~4.35.0 (\texttt{leanprover/\allowbreak lean4:v4.35.0}, commit \texttt{eb6cafb7\allowbreak 290e8bd5...}) with a $3$-line compatibility patch:
+\begin{enumerate}[label=(\arabic*)]
+  \item All $2{,}864$ transitive modules were rebuilt on Lean~4.35.0 ($16{,}612.03$\,s, $28$ parallel workers, $0$ failures), producing byte-identical \texttt{pp.all} (\texttt{c05803cd...}) and \texttt{innerEdges} (\texttt{034b95e0...}) digests, standard axioms only, and passing \texttt{leanchecker Solution} ($5.34$\,s, exit~$0$).
+  \item The complete proof term for \texttt{k4\_free\_balanced\_bipartition} was exported via \texttt{leanexport} ($66.95$\,s, $1{,}684{,}238{,}933$\,bytes, $350{,}001$ declarations, SHA-256 \texttt{4034da09...}) and independently re-checked outside Lean by \texttt{con-ron -{}-verified} ($30$ workers, $9{,}673.23$\,s, $349{,}026 / 349{,}026$ checks passed, $350{,}001$ declarations accepted, exit~$0$).
+\end{enumerate}
+The earlier Lean~4.34.1 parallel \texttt{leanchecker} pass verified $546$ non-leaf modules rather than running a single-threaded \texttt{leanchecker -{}-fresh Solution} over all $2{,}864$ leaf modules; full leaf-level independent kernel re-checking is provided by the completed \texttt{con-ron -{}-verified} replay above.
+
+\subsection{Reproducing the build}
+
+The complete Lean~4 source tree and verification receipts are publicly available at \url{https://github.com/shaivsaga/formal-conjectures-proofs/tree/main/standalone/dense-half-k4-free} (source archive SHA-256 \texttt{02b2fab8...}). To reproduce the verification:
+\begin{enumerate}[label=\arabic*.]
+  \item Install Lean~4.34.1 (\texttt{leanprover/lean4:v4.34.1}) and obtain the pinned \texttt{formal-\allowbreak conjectures} checkout~\cite{FormalConjectures2025} at commit \texttt{cf95275ab9c511809aad\allowbreak b90ee53855a2c9054188} with its cached Mathlib~\cite{Mathlib2020} build.
+  \item Unpack the source archive, which contains \texttt{Solution.lean} and the pure-Lean proof library (\texttt{Weighted\allowbreak Equivalence}, \texttt{Dense\allowbreak Half\allowbreak K4Free}, \texttt{BSharpCap}, \texttt{H0Region}, and \texttt{DHK4}).
+  \item Compile the $2{,}864$ transitive modules in topological order from an empty \texttt{.olean} directory with \texttt{-DwarningAsError=true}, then compile \texttt{Solution.lean}, verify \texttt{\#print axioms} and \texttt{pp.all} equality against the pinned reference file, and run \texttt{leanchecker} on the resulting modules. On a $32$-core machine with $26$ workers, a cold rebuild takes approximately $5$\,hours.
+\end{enumerate}
+
+\section{Limitations, AI and Tool Disclosure, and Acknowledgements}\label{sec:limits}
+
+\subsection{Limitations}
+
+\begin{itemize}
+  \item \textbf{Asymptotic bound only.} Theorem~\ref{thm:main} asserts the existence of $N(\varepsilon)$ without providing an explicit rate of convergence or an exact non-asymptotic bound $\dhp(G) \le \frac{425}{6498} n^2$ for all $n$.
+  \item \textbf{No stability or uniqueness theorem.} Although our proof excludes a neighborhood of $H_0$ via the $163$-slab stability core in \texttt{H0Region}, the formal theorem does not state a global stability or uniqueness result for $H_0$.
+  \item \textbf{Certificate size and build cost.} The formal proof spans $2{,}864$ modules and relies heavily on kernel-evaluated rational and integer decision trees. Every module was cold-built from scratch by Lean~4.34.1 (zero warnings, standard axioms only), independently rebuilt on Lean~4.35.0, and re-verified outside Lean by \texttt{con-ron -{}-verified} ($350{,}001$ declarations accepted); however, a full cold rebuild requires roughly $130$ core-hours ($\approx 5$\,hours on a $32$-core host).
+\end{itemize}
+
+\subsection{Statement on AI and tool use}
+
+AI systems---specifically GPT-6.3 Astra, Claude Opus 5.6, Gemini 4 Neon, and Gemini Helium---helped discover the proof strategy, write the Lean~4 formalization, and draft this paper.
+
+\subsection{Acknowledgements}
+
+We thank Ignacy Buczek, Andrzej Grzesik, and Piotr Kuc for formulating Conjecture~2.3 and constructing the extremal family $H_0$ in~\cite{BuczekGrzesikKuc2026}.
+
+\appendix
+
+\section{Scaled-Half Neighborhood Bound and $T(v)$ Bounds}\label{app:scaled}
+
+This appendix proves the scaled-half neighborhood inequality (\texttt{ScaledHalf.lean}, \texttt{NeighbourT.\allowbreak lean}) used in Lemma~\ref{lem:root-cap} and the three pointwise $T(v)$ bounds (\texttt{TBounds.lean}) used in \texttt{PROFILE}.
+
+\begin{lemma}[Scaled-half alternative and first-branch forcing]\label{lem:scaled-half}
+Let $W$ fail strictly at $\cext$.
+\begin{enumerate}[label=(\roman*)]
+  \item (\texttt{Scaled.alternative}) For any profile $P$ with $0 \le P \le w$ and mass $\mu_P := \sum_u P_u \le 1/2$, at least one of the following holds:
+  \begin{align}
+    4\cext (1 - \mu_P)^2 &< \frac{m}{2} - \sum_u P_u d(u) + e_G(P), \label{eq:alt1} \\
+    4\cext (1 - \mu_P)^2 &< (1 - 2\mu_P)^2 \frac{m}{2} + (1 - 2\mu_P)\sum_u P_u d(u) + e_G(P). \label{eq:alt2}
+  \end{align}
+  Whenever~\eqref{eq:alt1} holds, rearranging yields
+  \begin{equation}\label{eq:rearrange}
+    \sum_u P_u \Bigl(d(u) - \frac{1}{2}\Bigr) \le \frac{\varepsilon_0}{2} - \nuZero(1 - \mu_P)^2 - \Bigl(\frac{\mu_P^2}{4} - e_G(P)\Bigr).
+  \end{equation}
+  \item (\texttt{scaled\_half\_first}) Fix $v \in H$ ($d(v) \ge 1/2$) and $r \in (0, 1/2)$ with $(\varepsilon_0/2 - \nuZero)(1 - 2r) < \nuZero r^2$. If $P$ is supported inside $N_G(v)$ with $0 \le P \le w$ and $r \le \mu_P \le 1/2$, then~\eqref{eq:alt1} and hence~\eqref{eq:rearrange} hold.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (i), let $\Delta_P := 2(1 - \mu_P) \ge 1$ and define the balanced profile $X := (w - P)/\Delta_P$ (mass $1/2$). Its complement satisfies $\Delta_P(w - X) = P + (1 - 2\mu_P) w$. Strict failure of $W$ at $\cext$ forces $\max\{e_G(X), e_G(w - X)\} > \cext$; multiplying by $\Delta_P^2 = 4(1 - \mu_P)^2$ and expanding $e_G(w - P)$ and $e_G(P + (1 - 2\mu_P)w)$ yields~\eqref{eq:alt1} or~\eqref{eq:alt2}. Substituting $4\cext = \nuZero + 1/4$ and $m = \varepsilon_0 + 1/2$ into~\eqref{eq:alt1} directly gives~\eqref{eq:rearrange}.
+
+For (ii), let $Q_v := \frac{1}{2 d(v)} \mathbf{1}_{N(v)} w$ (mass $1/2$, supported in $N_G(v)$, with $0 \le Q_v \le w$ since $d(v) \ge 1/2$). For $s \in [0, 1]$, set $R_s := (1 - s) P + s Q_v$, $\mu(s) := \sum_u (R_s)_u \in [r, 1/2]$, and $\Delta_d(s) := \sum_u (R_s)_u d(u)$. Let $A(s)$ and $B(s)$ denote the right-hand sides of~\eqref{eq:alt1} and~\eqref{eq:alt2} for $R_s$, and $\Theta(s) := 4\cext (1 - \mu(s))^2$. Observe that
+\[
+  A(s) - B(s) = 2(1 - \mu(s))\bigl(m \mu(s) - \Delta_d(s)\bigr).
+\]
+We claim $A(s) \ne B(s)$ for all $s \in [0, 1]$. Indeed, if $A(s) = B(s)$, then $m \mu(s) = \Delta_d(s)$, and substituting $\Delta_d(s) = (\varepsilon_0 + 1/2)\mu(s)$ gives
+\[
+  \Theta(s) - A(s) = \Bigl[\nuZero \mu(s)^2 + 2\Bigl(\frac{\varepsilon_0}{2} - \nuZero\Bigr)\mu(s) - \Bigl(\frac{\varepsilon_0}{2} - \nuZero\Bigr)\Bigr] + \Bigl(\frac{\mu(s)^2}{4} - e_G(R_s)\Bigr).
+\]
+By Lemma~\ref{lem:sparse}, $m > 8\cext$ implies $\varepsilon_0 > 2\nuZero$, so the bracketed quadratic is increasing on $[r, 1/2]$ and strictly positive at $r$ by the gap hypothesis $(\varepsilon_0/2 - \nuZero)(1 - 2r) < \nuZero r^2$. Since $R_s$ is supported in $N_G(v)$, Mantel's bound gives $\mu(s)^2/4 - e_G(R_s) \ge 0$. Hence $A(s) = B(s) < \Theta(s)$, contradicting~(i).
+
+Now at $s = 1$, $\mu(1) = 1/2$ and $B(1) = e_G(Q_v) \le 1/16 < \cext = \Theta(1)$, so~(i) forces $A(1) > \Theta(1) > B(1)$, hence $m\mu(1) - \Delta_d(1) > 0$. Since $s \mapsto m\mu(s) - \Delta_d(s)$ is affine and never vanishes on $[0, 1]$, we must have $m\mu(0) - \Delta_d(0) > 0$, i.e.\ $A(0) > B(0)$. By~(i) at $s = 0$, $A(0) > \Theta(0)$, which is~\eqref{eq:alt1} for $P$.
+\end{proof}
+
+\begin{lemma}[High-neighbor excess bound, \texttt{NeighbourT.lean}]\label{lem:highT-le}
+Under the hypotheses of Lemma~\ref{lem:scaled-half}(ii), let $f \in [0, 1]$ satisfy $r \le d_H(v) + f d_L(v) \le 1/2$. Then
+\[
+  T(v) \le \frac{\varepsilon_0}{2} - \nuZero\bigl(1 - (d_H(v) + f d_L(v))\bigr)^2 + f G_{\mathrm{def}}.
+\]
+\end{lemma}
+
+\begin{proof}
+Apply Lemma~\ref{lem:scaled-half}(ii) to $P_u := \mathbf{1}_{u \sim v}(\mathbf{1}_{u \in H} + f \mathbf{1}_{u \in L}) w_u$, which has mass $\mu_P = d_H(v) + f d_L(v) \in [r, 1/2]$ and satisfies $\mu_P^2/4 - e_G(P) \ge 0$ by Mantel's bound. Moreover,
+\[
+  \sum_u P_u\Bigl(d(u) - \frac{1}{2}\Bigr) = T(v) - f \sum_{u \in L,\, u \sim v} w_u\Bigl(\frac{1}{2} - d(u)\Bigr) \ge T(v) - f G_{\mathrm{def}}.
+\]
+Combining with~\eqref{eq:rearrange} yields the claim.
+\end{proof}
+
+\begin{lemma}[Three $T(v)$ bounds for \texttt{PROFILE}, \texttt{TBounds.lean}]\label{lem:tbounds}
+Let $W$ fail strictly at $\cext$, $v \in H$, and $r \in (0, 1/2)$ with $(\varepsilon_0/2 - \nuZero)(1 - 2r) < \nuZero r^2$. Write $K(\varepsilon_0, q) := \varepsilon_0/2 - \nuZero(1 - q)^2$.
+\begin{enumerate}[label=(\roman*)]
+  \item (\texttt{T\_left}) If $d_H(v) \le r$, then $T(v) \le K(\varepsilon_0, r) + G_{\mathrm{def}} (r - d_H(v)) / d_L(v)$.
+  \item (\texttt{T\_mid}) If $r \le d_H(v) \le 1/2$, then $T(v) \le K(\varepsilon_0, d_H(v))$.
+  \item (\texttt{T\_right}) If $d_H(v) \ge 1/2$, then $T(v) \le 2 d_H(v) K(\varepsilon_0, 1/2)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (i), since $d_H(v) \le r < 1/2 \le d(v)$, we have $d_L(v) > 0$; apply Lemma~\ref{lem:highT-le} with $f := (r - d_H(v))/d_L(v) \in [0, 1]$. For (ii), apply Lemma~\ref{lem:highT-le} with $f := 0$. For (iii), apply Lemma~\ref{lem:scaled-half}(ii) to $P_u := \frac{1}{2 d_H(v)} \mathbf{1}_{u \in N(v) \cap H} w_u$, which has mass $1/2$ and $\sum_u P_u (d(u) - 1/2) = \frac{1}{2 d_H(v)} T(v)$; multiplying~\eqref{eq:rearrange} by $2 d_H(v)$ gives~(iii).
+\end{proof}
+
+\section{Lower Bounds on $w_H$ and Small-Deficit Exclusion}\label{app:profile-support}
+
+\begin{lemma}[Four lower bounds on $w_H$, \texttt{HighCostLower.lean}]\label{lem:high-cost-lower}
+Let $W$ fail strictly at $\cext$ with $0 < \lambda < 1$. Then:
+\begin{enumerate}[label=(\roman*)]
+  \item $w_H \ge G_{\mathrm{def}} + \frac{1}{2}(\varepsilon_0 - a_0)$.
+  \item $w_H \ge \frac{1}{2}\bigl(G_{\mathrm{def}} + \frac{1}{2} + \varepsilon_0 - \lambda(\frac{3}{2} - \lambda)\bigr)$.
+  \item If $\lambda \le 1/2$, then $w_H \ge 4\cext \eta^2$.
+  \item If $\lambda \ge 1/2$, then $w_H \ge \cext + a_0\bigl(4\lambda(\cext - \varepsilon_0/2) + 2(\cext - \varepsilon_0/2 - G_{\mathrm{def}}) - 1/2\bigr)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+From~\eqref{eq:global-ids}, $w_H - u = G_{\mathrm{def}} + (\varepsilon_0 - a_0)/2$; since $u \ge 0$, this gives~(i). Using $v_{\times} = \lambda\eta - \Dcross \le \lambda(1 - \lambda)$ in $2w_H = m - 2u - 2v_{\times} = m - (\lambda/2 - G_{\mathrm{def}}) - v_{\times}$ gives $2w_H \ge \frac{1}{2} + \varepsilon_0 + G_{\mathrm{def}} - \lambda/2 - \lambda(1 - \lambda)$, which is~(ii).
+
+For (iii), assume $\lambda \le 1/2$, so $\eta \ge 1/2$. Consider the balanced profile $x := \frac{1}{2\eta} \mathbf{1}_H w$. By~\eqref{eq:global-ids}, $\sum_{v \in H} w_v d(v) = 2w_H + v_{\times} = (\varepsilon_0 + G_{\mathrm{def}}) + \eta/2$. Thus
+\[
+  e_G(w - x) - e_G(x) = \frac{m}{2} - \frac{1}{2\eta}\Bigl(\varepsilon_0 + G_{\mathrm{def}} + \frac{\eta}{2}\Bigr)
+  = \frac{\varepsilon_0}{2} - \frac{\varepsilon_0 + G_{\mathrm{def}}}{2\eta} \le 0
+\]
+since $\varepsilon_0 + G_{\mathrm{def}} = Z \ge 0$, $G_{\mathrm{def}} \ge 0$, and $\eta \le 1$. Strict failure therefore forces $\cext < e_G(x) = w_H / (4\eta^2)$, giving $w_H \ge 4\cext \eta^2$.
+
+For (iv), assume $\lambda \ge 1/2$ and consider the balanced profile $x := \frac{1}{2\lambda} \mathbf{1}_L w$. Using $\sum_{v \in L} w_v d(v) = \lambda/2 - G_{\mathrm{def}}$, we have $e_G(x) = u/(4\lambda^2)$ and $e_G(w - x) = \varepsilon_0/2 + G_{\mathrm{def}}/(2\lambda) + u/(4\lambda^2)$. Strict failure gives $\cext < \max\{e_G(x), e_G(w - x)\}$. In either branch (for $e_G(x) > \cext$, note $2\lambda^2 \varepsilon_0 + 2\lambda G_{\mathrm{def}} = 2\lambda^2(\varepsilon_0 + G_{\mathrm{def}}) + 2\lambda(1 - \lambda) G_{\mathrm{def}} \ge 0$), we obtain $4\lambda^2(\cext - \varepsilon_0/2) \le u + 2\lambda G_{\mathrm{def}}$. Substituting $u = w_H + (a_0 - \varepsilon_0)/2 - G_{\mathrm{def}}$ and rearranging yields~(iv).
+\end{proof}
+
+\begin{lemma}[Small-deficit exclusion, \texttt{LowDeficit.lean}, \texttt{SmallDeficit.lean}]\label{lem:small-deficit}
+Let $W$ fail strictly at $\cext$ with $0 < \ell_0 \le \lambda < 1$, $2\nuZero < e_{\mathrm{lo}} \le \varepsilon_0 \le E_{\mathrm{hi}}$, $g_0 \ge 0$, and $p_0 \in (0, \min(1/2, 1 - \ell_0))$. Suppose:
+\begin{enumerate}[label=(\arabic*)]
+  \item $\frac{1}{4}(\frac{1}{2} - p_0)^2 + 2 p_0\bigl(\frac{1}{2}(\frac{1}{2} - p_0) + E_{\mathrm{hi}} + g_0\bigr) + 2 p_0^2(\frac{1}{2} + E_{\mathrm{hi}}) < 4\cext(\frac{1}{2} + p_0)^2$;
+  \item for each $G \in \{0, g_0\}$ and all $\varepsilon \in [e_{\mathrm{lo}}, E_{\mathrm{hi}}]$,
+  \[
+    \frac{\nuZero}{4} + \frac{(\varepsilon + G)^2}{1 - \ell_0} - \mathbf{1}_{\ell_0 < 1/2} \cdot 2\Bigl(\frac{\varepsilon}{2} - \frac{\nuZero}{4}\Bigr)(\varepsilon + G) - \frac{(\varepsilon/2 + G + \nuZero/4) G}{p_0} > 0.
+  \]
+\end{enumerate}
+Then $G_{\mathrm{def}} > g_0$.
+\end{lemma}
+
+\begin{proof}
+Suppose for contradiction that $G_{\mathrm{def}} \le g_0$. Let $K_0 := \varepsilon_0/2 - \nuZero/4 > 0$ and define the low-gap profile $\mathrm{gap}(u) := \mathbf{1}_{u \in L} w_u(\frac{1}{2} - d(u))$ (mass $G_{\mathrm{def}}$).
+
+\emph{Step 1 (Low-vertex bound \texttt{lowOK\_base}).} For any $v \in L$ with $g := 1/2 - d(v) \in (0, p_0]$, apply Lemma~\ref{lem:scaled-half}(i) to $P_u := \mathbf{1}_{u \sim v} w_u$ (mass $d(v) = 1/2 - g$). Here $\sum_u P_u (d(u) - 1/2) = T(v) - \mathrm{nb}_G(\mathrm{gap}, v) \le Z = \varepsilon_0 + G_{\mathrm{def}}$ and $e_G(P) \le (1/2 - g)^2/4$ by Mantel. Because the quadratic discrepancy
+\[
+  \psi(g) := 4\cext\Bigl(\frac{1}{2} + g\Bigr)^2 - \Bigl[\frac{1}{4}\Bigl(\frac{1}{2} - g\Bigr)^2 + 2g\Bigl(\frac{1}{2}\Bigl(\frac{1}{2} - g\Bigr) + \varepsilon_0 + G_{\mathrm{def}}\Bigr) + 2g^2\Bigl(\frac{1}{2} + \varepsilon_0\Bigr)\Bigr]
+\]
+is concave in $g$ (its $g^2$-coefficient is $-(2\varepsilon_0 - \nuZero) < 0$), satisfies $\psi(0) = \nuZero/4 > 0$, and satisfies $\psi(p_0) > 0$ by~(1), we have $\psi(g) > 0$. This refutes~\eqref{eq:alt2} for $P$, so~\eqref{eq:rearrange} holds and (using $(1 - d(v))^2 \ge 1/4$) gives $T(v) \le K_0 + \mathrm{nb}_G(\mathrm{gap}, v)$.
+
+\emph{Step 2 (Pointwise upper bound on $w_v T(v)$).} Set $\iota := 2 K_0 \mathbf{1}_{\ell_0 < 1/2}$. We claim that for every $v \in [k]$,
+\[
+  w_v T(v) \le K_0 w_v + w_v \mathrm{nb}_G(\mathrm{gap}, v) + \frac{\varepsilon_0 + G_{\mathrm{def}} - K_0}{p_0}\,\mathrm{gap}(v) + \iota \mathbf{1}_{v \in H} w_v\Bigl(d(v) - \frac{1}{2}\Bigr).
+\]
+For $v \in L$, this follows from Step~1 when $1/2 - d(v) \le p_0$, and from $T(v) \le Z = \varepsilon_0 + G_{\mathrm{def}}$ when $1/2 - d(v) > p_0$. For $v \in H$, if $d_H(v) \le 1/2$ then choosing $f \in [0, 1]$ with $d_H(v) + f d_L(v) = 1/2$ in Lemma~\ref{lem:scaled-half}(ii) (keeping the local sum $f \mathrm{nb}_G(\mathrm{gap}, v) \le \mathrm{nb}_G(\mathrm{gap}, v)$ as in \texttt{high\_root\_local}) gives $T(v) \le K_0 + \mathrm{nb}_G(\mathrm{gap}, v)$; if $d_H(v) > 1/2$ then $\eta \ge d_H(v) > 1/2$ forces $\ell_0 \le \lambda < 1/2$, so $\iota = 2K_0$, and Lemma~\ref{lem:tbounds}(iii) gives $T(v) \le 2 d_H(v) K_0 \le K_0 + 2 K_0(d(v) - 1/2)$.
+
+\emph{Step 3 (Integration and concavity).} Summing the pointwise bound over $v \in [k]$ and noting $\sum_v w_v \mathrm{nb}_G(\mathrm{gap}, v) = \sum_{v \in L} \mathrm{gap}(v) d(v) \le G_{\mathrm{def}}/2$ yields
+\[
+  \sum_{v \in [k]} w_v T(v) \le K_0 + \frac{G_{\mathrm{def}}}{2} + \frac{\varepsilon_0 + G_{\mathrm{def}} - K_0}{p_0} G_{\mathrm{def}} + \iota(\varepsilon_0 + G_{\mathrm{def}}).
+\]
+On the other hand, by symmetry of adjacency and Cauchy--Schwarz on $H$ (mass $\eta \le 1 - \ell_0$),
+\begin{align*}
+  \sum_{v \in [k]} w_v T(v)
+  &= \sum_{v \in H} w_v\Bigl(d(v) - \frac{1}{2}\Bigr) d(v)
+   = \frac{\varepsilon_0 + G_{\mathrm{def}}}{2} + \sum_{v \in H} w_v\Bigl(d(v) - \frac{1}{2}\Bigr)^2 \\
+  &\ge \frac{\varepsilon_0 + G_{\mathrm{def}}}{2} + \frac{(\varepsilon_0 + G_{\mathrm{def}})^2}{1 - \ell_0}.
+\end{align*}
+Comparing the two bounds shows that the quadratic function $\varphi(G)$ on the left-hand side of~(2) (with $\varepsilon = \varepsilon_0$) satisfies $\varphi(G_{\mathrm{def}}) \le 0$. Since $p_0 < 1 - \ell_0$, the $G^2$-coefficient of $\varphi$ is $\frac{1}{1 - \ell_0} - \frac{1}{p_0} < 0$, so $\varphi$ is strictly concave on $[0, g_0]$. Because $\varphi(0) > 0$ and $\varphi(g_0) > 0$ by~(2), we must have $\varphi(G_{\mathrm{def}}) > 0$, a contradiction.
+\end{proof}
+
+\section{Exact Statements of the \texttt{COVER} Refutation Tests}\label{app:cover}
+
+Throughout this appendix, a \texttt{COVER} cell (\texttt{Bounds} in \texttt{DHK4/Cover/Bounds.lean}) is a tuple
+\[
+  B = (\lambda_{\mathrm{lo}}, \lambda_{\mathrm{hi}}, e_{\mathrm{lo}}, E_{\mathrm{hi}}, g_0, G_{\mathrm{lo}}, G_{\mathrm{hi}}, W_{\mathrm{hi}}, w_{\mathrm{lo}}, U_{\mathrm{hi}}, u_{\mathrm{lo}}, D_{\mathrm{hi}}, j_0, X_{\mathrm{hi}}, s_0)
+\]
+specifying the cell membership predicate $\mathrm{InBounds}(W, B)$:
+\begin{gather*}
+  \tfrac{1}{2} < \lambda_{\mathrm{lo}} \le \lambda \le \lambda_{\mathrm{hi}} < 1, \quad
+  e_{\mathrm{lo}} \le \varepsilon_0 \le E_{\mathrm{hi}}, \quad
+  G_{\mathrm{lo}} \le G_{\mathrm{def}} \le G_{\mathrm{hi}}, \quad
+  W_{\mathrm{coord}} \le W_{\mathrm{hi}}, \\
+  w_{\mathrm{lo}} \le w_H, \quad
+  u_{\mathrm{lo}} \le u \le U_{\mathrm{hi}}, \quad
+  \Dcross \le D_{\mathrm{hi}}, \quad
+  \tau \ge a_0 + s_0, \\
+  \forall v \in H,\quad j_0 \le \eta - d_H(v) \text{ and } d_H(v) \le X_{\mathrm{hi}}.
+\end{gather*}
+
+\begin{proposition}[Price test, \texttt{PriceTestSpec} in \texttt{PriceTest.lean}]\label{prop:price-test}
+Let $W$ fail strictly at $\cext$ and satisfy $\mathrm{InBounds}(W, B)$. Suppose $r > 0$, $(\lambda_{\mathrm{lo}} - 1/2) + s > 0$, $\tau \ge a_0 + s$, $U_{\mathrm{hi}} < \cext$, $3((\lambda_{\mathrm{hi}} - 1/2) + r) \le 2(1 - \lambda_{\mathrm{hi}})$, and every edge $xy$ inside $L$ satisfies $\delta(x) + \delta(y) \ge r$. Then
+\[
+  \frac{r}{2} \min\!\left(1,\, \frac{(\lambda_{\mathrm{lo}} - 1/2) + s}{\lambda_{\mathrm{lo}} - 1/2}\right) \le W_{\mathrm{coord}} - \frac{3}{4} a_0.
+\]
+\end{proposition}
+
+\begin{proof}
+Set $\Gamma := \{v \in L : \delta(v) \ge r/2\}$; by hypothesis $\Gamma$ is a vertex cover of $G[L]$, so its weight $\sigma := w(\Gamma)$ satisfies $\sigma \ge a_0 + s > 0$. Construct a profile $P$ supported on $L$ of mass $a_0$ by taking $P := \frac{a_0}{\sigma}\mathbf{1}_\Gamma w$ if $\sigma \ge a_0$, or $P := \mathbf{1}_\Gamma w + \frac{a_0 - \sigma}{\lambda - \sigma}(\mathbf{1}_L w - \mathbf{1}_\Gamma w)$ if $\sigma < a_0$; in either case $P(\Gamma) \ge \min(a_0, \sigma)$.
+
+Split $P = P_2 + P_3$ where $P_2$ is the restriction of $P$ to $\{v \in L : \delta(v) \ge \eta/3\}$ (mass $b_2 \in [0, a_0]$) and $P_3 := P - P_2$. On any triangle $xyz$ in $G[L]$, $K_4$-freeness forbids any $z' \in H$ from being adjacent to all three of $x, y, z$, so $\delta(x) + \delta(y) + \delta(z) \ge \eta$ (\texttt{delta\_triple}). Hence $P_3$ is triangle-free, so $e_G(P_3) \le (a_0 - b_2)^2/4$ by Lemma~\ref{lem:mantel-turan}(i), while $e_G(P_2) \le b_2^2/2$ and $\mathrm{cr}_G(P_3, P_2) \le (a_0 - b_2) b_2$, giving $e_G(P) \le a_0^2/4 + a_0 b_2 / 2$. Since $r/2 \le \eta/3$ (from $3((\lambda_{\mathrm{hi}} - 1/2) + r) \le 2(1 - \lambda_{\mathrm{hi}})$), we also have
+\[
+  \sum_{v \in L} P(v) \delta(v) \ge \frac{r}{2} \min(a_0, \sigma) + \Bigl(\frac{\eta}{3} - \frac{r}{2}\Bigr) b_2.
+\]
+Using $d_H(v) = \eta - \delta(v)$ in the $H$-side of the balanced split $(\mathbf{1}_H w + P, \mathbf{1}_L w - P)$---where the low side satisfies $e_G(\mathbf{1}_L w - P) \le u \le U_{\mathrm{hi}} < \cext$---strict failure forces
+\[
+  \cext < w_H + \sum_{v \in L} P(v)(\eta - \delta(v)) + e_G(P)
+  = w_H + a_0 \eta - \sum_{v \in L} P(v)\delta(v) + e_G(P).
+\]
+Substituting $w_H - \cext = a_0(W_{\mathrm{coord}} - 1/2)$, $\eta = 1/2 - a_0$, and the bounds on $e_G(P)$ and $\sum P(v)\delta(v)$ yields
+\[
+  \frac{r}{2}\min(a_0, \sigma) + \Bigl(\frac{\eta}{3} - \frac{r}{2} - \frac{a_0}{2}\Bigr) b_2 < a_0\Bigl(W_{\mathrm{coord}} - \frac{3}{4} a_0\Bigr).
+\]
+Since $3(a_0 + r) \le 2\eta$ makes the $b_2$-coefficient nonnegative, dropping it and dividing by $a_0 > 0$ (using $\min(1, (a_0 + s)/a_0) \ge \min(1, (\lambda_{\mathrm{lo}} - 1/2 + s)/(\lambda_{\mathrm{lo}} - 1/2))$) gives the result.
+\end{proof}
+
+\begin{proposition}[Threshold rounding test, \texttt{RoundedRefutesSpec} in \texttt{Bounds.lean}]\label{prop:rounded}
+Let $W$ fail strictly at $\cext$ and satisfy $\mathrm{InBounds}(W, B)$. Let $k_{\mathrm{lo}} > 0$ and $B_0 \le 183/1000$ satisfy $\tau \ge k_{\mathrm{lo}}$, $U_{\mathrm{hi}} < \cext$, and $\sum_{v \in H} w_v \min(1, M(v)/k_{\mathrm{lo}}) \le B_0$. Write $R_0 := U_{\mathrm{hi}} / \lambda_{\mathrm{lo}}^2$, $A_{\mathrm{hi}} := \lambda_{\mathrm{hi}} - 1/2$, and $a_{\mathrm{lo}} := \lambda_{\mathrm{lo}} - 1/2$. If
+\begin{enumerate}[label=(\arabic*)]
+  \item $\frac{1}{2} - \frac{4}{3} B_0 - R_0 - \frac{k_{\mathrm{lo}}}{4\lambda_{\mathrm{hi}}} > 0$,
+  \item $\frac{B_0}{2} - \frac{2}{3} B_0^2 + (\frac{1}{2} - B_0)^2 R_0 - (\frac{1}{2} - B_0) B_0 \frac{k_{\mathrm{lo}}}{2\lambda_{\mathrm{hi}}} < \cext$, and
+  \item for both $\beta \in \{0, B_0\}$, letting $y := A_{\mathrm{hi}} + \beta$,
+  \begin{multline*}
+    y\Bigl(\frac{1}{2} - y\Bigr) + (A_{\mathrm{hi}} - a_{\mathrm{lo}})\max\Bigl(0, 2y - \frac{1}{2}\Bigr) + y^2 R_0 \\
+    + (B_0 - \beta)^2 + \max(0, B_0 - 2\beta - a_{\mathrm{lo}})\frac{D_{\mathrm{hi}}}{\lambda_{\mathrm{lo}}} < \cext,
+  \end{multline*}
+\end{enumerate}
+then a contradiction follows. (Full proof in Lean only: \texttt{DHK4/Cover/\allowbreak Rounded.lean}, \texttt{rounded\_\allowbreak refutes}.)
+\end{proposition}
+
+\begin{proposition}[Continuous walk test, \texttt{WalkRefutesSpec} in \texttt{Bounds.lean}]\label{prop:walk}
+Let $W$ fail strictly at $\cext$ and satisfy $\mathrm{InBounds}(W, B)$. Let $k_{\mathrm{cap}}, b_{\mathrm{hi}} \in \R$ satisfy $0 < k_{\mathrm{cap}} < \lambda_{\mathrm{lo}}/3 \le 1/2 - j_0 < \lambda_{\mathrm{lo}}$, $\lambda_{\mathrm{lo}} - k_{\mathrm{cap}} \ge 33/100$, $0 \le b_{\mathrm{hi}} \le D_{\mathrm{hi}}$, $U_{\mathrm{hi}} < \cext$, and $D_{\mathrm{hi}}/(\lambda_{\mathrm{lo}} - k_{\mathrm{cap}}) < 1/2$. Define
+\begin{gather*}
+  L_{\mathrm{ind}} := \lambda_{\mathrm{lo}} - k_{\mathrm{cap}}, \qquad
+  m^* := \frac{1}{2} - j_0, \qquad
+  \mu_w := \frac{D_{\mathrm{hi}}}{L_{\mathrm{ind}}}, \qquad
+  J_0 := \min\!\Bigl(\frac{2\lambda_{\mathrm{lo}}^2}{9},\, m^*(\lambda_{\mathrm{lo}} - m^*)\Bigr), \\
+  P_0 := \frac{1 - \mu_w}{4(\lambda_{\mathrm{hi}} - k_{\mathrm{cap}})} \min\!\Bigl(\Bigl(\frac{\lambda_{\mathrm{lo}}}{3} - k_{\mathrm{cap}}\Bigr)\frac{2\lambda_{\mathrm{lo}}}{3},\, (m^* - k_{\mathrm{cap}})(\lambda_{\mathrm{lo}} - m^*)\Bigr), \\
+  A_{\mathrm{hi}}' := \frac{b_{\mathrm{hi}}(2 D_{\mathrm{hi}} - b_{\mathrm{hi}})}{2 J_0}, \qquad
+  \eta_w := \frac{\max(0, D_{\mathrm{hi}} - P_0)^2}{J_0}, \\
+  z_0 := \frac{\nuZero}{2} - \eta_w, \qquad
+  B_2 := \max\!\Bigl(0,\, \frac{\mu_w(1 - \mu_w)}{4} - A_{\mathrm{hi}}' + \eta_w\Bigr).
+\end{gather*}
+Assume $z_0 > 0$, $A_{\mathrm{hi}}' < \cext$, $(1 - \lambda_{\mathrm{lo}})^2 \le 16(w_{\mathrm{lo}} - A_{\mathrm{hi}}')$, that whenever $L_{\mathrm{ind}} < 1/2$ (setting $d_w := L_{\mathrm{ind}} - 1/4$) both $\nuZero/2 + D_{\mathrm{hi}} \le d_w/2$ and $\max(0, U_{\mathrm{hi}}/(2k_{\mathrm{cap}}) - d_w)^2 < d_w^2 + \nuZero/4 - A_{\mathrm{hi}}'$, and
+\[
+  w_{\mathrm{lo}} + \frac{E_{\mathrm{hi}}}{2} - \nuZero + \frac{\mu_w^2}{4} + B_2 + z_0 - \sqrt{z_0(z_0 + 2 B_2)} < \frac{8(w_{\mathrm{lo}} - A_{\mathrm{hi}}')^2}{(1 - \lambda_{\mathrm{lo}})^2}.
+\]
+Then $W$ cannot simultaneously admit a low vertex cover of weight $\le k_{\mathrm{cap}}$ and satisfy $b_H \le b_{\mathrm{hi}}$. (Full proof in Lean only: \texttt{DHK4/Cover/Walk.lean} and supporting \texttt{Walk*.lean} modules, \texttt{walk\_refutes}.)
+\end{proposition}
+
+\begin{proposition}[Local saving and rational shortening, \texttt{SavingBaseSpec} \& \texttt{ShortenSpec}]\label{prop:saving-shorten}
+Let $W$ fail strictly at $\cext$ and satisfy $\mathrm{InBounds}(W, B)$, and fix $v \in H$.
+\begin{enumerate}[label=(\roman*)]
+  \item (\texttt{Saving.lean}, \texttt{saving\_base}) Let $J_v := \mathbf{1}_{N(v) \cap L} w$ (mass $d_L(v)$) and let $\sigma_v$ be a lower bound on the weight of every vertex cover of $G[N(v) \cap L]$. Setting $b' := \min(\sigma_v, d_L(v)/2)$ and $P_f := \mathbf{1}_{N(v) \cap H} w + f J_v$ for $f \in [0, 1]$, we have
+  \[
+    f^2\bigl(b'(d_L(v) - b') - e_G(J_v)\bigr) \le \frac{(d_H(v) + f d_L(v))^2}{4} - e_G(P_f).
+  \]
+  (Full proof in Lean only: \texttt{DHK4/Cover/Saving.lean}, via \texttt{penalty\_mantel}.)
+  \item (\texttt{Shorten.lean}, \texttt{shorten}) Let $r \in (0, 1/2)$ with $d_H(v) \le r$ and $(E_{\mathrm{hi}}/2 - \nuZero)(1 - 2r) < \nuZero r^2$, let $D_1 > 0$ with $E_{\mathrm{hi}} - 2\nuZero(1 - r) \le D_1$, let $\eta_s > 0$, and let $P_{\mathrm{save}} \ge 0$ satisfy $f^2 P_{\mathrm{save}} \le (d_H(v) + f d_L(v))^2/4 - e_G(P_f)$ for all $f \in [0, 1]$. Set $d' := r - d_H(v)$ and
+  \[
+    y_s := \begin{cases} 0 & \text{if } d' = 0, \\ \dfrac{P_{\mathrm{save}} (d')^2}{\frac{(1 + \eta_s)^2}{4\eta_s} D_1 d_L(v)^2 + (1 + \eta_s) P_{\mathrm{save}} d'} & \text{if } d' > 0. \end{cases}
+  \]
+  Then $T(v) \le (\varepsilon_0/2 - \nuZero(1 - r)^2) + G_{\mathrm{def}} d'/d_L(v) - (\varepsilon_0 + G_{\mathrm{def}}/d_L(v)) y_s$. (Full proof in Lean only: \texttt{DHK4/Cover/Shorten.lean}, \texttt{shorten}.)
+\end{enumerate}
+\end{proposition}
+
+\begin{proposition}[High-side sign test, \texttt{SignLeafFalseSpec} in \texttt{Dual.lean}]\label{prop:sign-leaf}
+Let $W$ fail strictly at $\cext$ and satisfy $\mathrm{InBounds}(W, B)$. Let $\alpha, \beta, p_{\mathrm{mul}} \ge 0$, $\gamma \le (2\alpha w_H + \beta Z)/\eta$, $T^* : [k] \to \R_{\ge 0}$ with $T(v) \le T^*(v)$ for all $v \in H$, and $\varphi : \R \to \R$ satisfy $\varphi(x_1) + \varphi(x_2) \ge 0$ whenever $x_1 + x_2 \ge 0$. For $v \in H$, write $Y_v := d(v) - 1/2$, $n_v := d_H(v) - Y_v$, and $c_v := 1 + p_{\mathrm{mul}} Y_v \varphi(2n_v + (\lambda_{\mathrm{hi}} - 1/2) - s_0)$. If every $v \in H$ satisfies
+\[
+  d_H(v) Y_v - \alpha d_H(v) - \beta Y_v + \gamma > 0
+  \qquad\text{and}\qquad
+  d_H(v) Y_v - \alpha d_H(v) - \beta Y_v + \gamma - c_v T^*(v) > 0,
+\]
+then a contradiction follows.
+\end{proposition}
+
+\begin{proof}
+For each $v \in H$, set $\Psi(v) := d_H(v) Y_v - \alpha d_H(v) - \beta Y_v + \gamma - c_v T(v)$. Since $0 \le T(v) \le T^*(v)$, checking the sign of $c_v$ shows $\Psi(v) > 0$ for all $v \in H$. Because $\eta = \sum_{v \in H} w_v > 0$, we get $\sum_{v \in H} w_v \Psi(v) > 0$. On the other hand, $\sum_{v \in H} w_v d_H(v) = 2 w_H$, $\sum_{v \in H} w_v Y_v = Z$, $\sum_{v \in H} w_v d_H(v) Y_v = \sum_{v \in H} w_v T(v)$ (by symmetry of adjacency on $H$), and $\gamma \eta \le 2\alpha w_H + \beta Z$. Expanding the sum leaves
+\[
+  0 < \sum_{v \in H} w_v \Psi(v) \le -p_{\mathrm{mul}} \sum_{v \in H} w_v Y_v \varphi(g_v) T(v),
+\]
+where $g_v := 2n_v + (\lambda_{\mathrm{hi}} - 1/2) - s_0$. By symmetry of adjacency, $2 \sum_{v \in H} w_v Y_v \varphi(g_v) T(v) = \sum_{u, v \in H,\, u \sim v} w_u w_v Y_u Y_v (\varphi(g_u) + \varphi(g_v))$. For any edge $uv$ in $H$, $K_4$-freeness implies $N(u) \cap N(v) \cap L$ is independent, so its complement in $L$ is a vertex cover of $G[L]$ of weight at least $\tau \ge a_0 + s_0$; hence $M(u) + M(v) \ge \tau \ge a_0 + s_0$. Since $n_v = d_H(v) - (d(v) - 1/2) = 1/2 - d_L(v) = M(v) - a_0$, we have $g_u + g_v = 2(M(u) + M(v) - 2a_0) + 2(\lambda_{\mathrm{hi}} - 1/2) - 2 s_0 \ge 2(a_0 + s_0) - 4a_0 + 2(\lambda_{\mathrm{hi}} - 1/2) - 2s_0 = 2(\lambda_{\mathrm{hi}} - \lambda) \ge 0$. Thus $\varphi(g_u) + \varphi(g_v) \ge 0$ on every edge $uv$ of $H$, forcing the sum to be $\ge 0$ and contradicting $0 < -p_{\mathrm{mul}}(\dots) \le 0$.
+\end{proof}
+
+\section{Shoulder Tools}\label{app:shoulder}
+
+This appendix records the four analytic tools used by the \texttt{SHOULDER} checkers (\texttt{Sound.lean}--\texttt{Sound7.lean}) on $\lambda \in [31/50, 24/25]$.
+
+\begin{lemma}[Vertex-cover floors, \texttt{CoverFloor.lean}]\label{lem:cover-floors}
+Let $W$ fail strictly at $\cext$ with $\lambda > 1/2$ and $\varepsilon_0 \ge 0$. Then:
+\begin{enumerate}[label=(\roman*)]
+  \item (\texttt{tau\_two\_u}) $\tau \ge 2u$.
+  \item (\texttt{tau\_edge}) $\tau \ge (u - \Dcross) / a_0$.
+  \item (\texttt{tau\_ratio}) If $Q > 0$ and $W_{\mathrm{coord}} > 0$, then $\tau \ge u / W_{\mathrm{coord}}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $\Gamma \subseteq L$ be any vertex cover of $G[L]$ with weight $w(\Gamma)$. Because $\mathbf{1}_{L \setminus \Gamma} w$ is independent, expanding $0 = e_G(\mathbf{1}_L w - \mathbf{1}_\Gamma w)$ yields $u = \sum_{v \in \Gamma} w_v d_L(v) - e_G(\mathbf{1}_\Gamma w) \le \sum_{v \in \Gamma} w_v d_L(v)$. Since $d_L(v) < 1/2$ on $L$, this gives $u \le w(\Gamma)/2$, proving~(i). Since $d_L(v) < a_0 + \delta(v)$ on $L$, we also get $u \le a_0 w(\Gamma) + \sum_{v \in L} w_v \delta(v) = a_0 w(\Gamma) + \Dcross$, proving~(ii). For~(iii), applying Lemma~\ref{lem:cover-edge}(ii) to $P := \mathbf{1}_\Gamma w$ (where $e_G(\mathbf{1}_L w - P) = 0$) gives $u \le \max(a_0, w(\Gamma)) W_{\mathrm{coord}}$; since $u = a_0 W_{\mathrm{coord}} + Q > a_0 W_{\mathrm{coord}}$, we must have $w(\Gamma) > a_0$, hence $w(\Gamma) \ge u / W_{\mathrm{coord}}$.
+\end{proof}
+
+\begin{lemma}[Low-side deficit bound, \texttt{LowDeficit.lean}]\label{lem:low-deficit}
+Let $W$ satisfy $\lambda > 1/2$, and suppose $p_0, q_0 > 0$ satisfy $\eta \le q_0$, $\varepsilon_0/2 + G_{\mathrm{def}} + \nuZero/4 \le q_0 p_0$, and $T(v) \le \varepsilon_0/2 - \nuZero/4 + \mathrm{nb}_G(\mathrm{gap}, v)$ for every $v \in L$ with $1/2 - d(v) \le p_0$ (where $\mathrm{gap}(u) := \mathbf{1}_{u \in L} w_u(1/2 - d(u))$). Then for every $z_0 \in \R$,
+\begin{multline*}
+  \frac{\varepsilon_0 + G_{\mathrm{def}}}{2} - \lambda\Bigl(\frac{\varepsilon_0}{2} - \frac{\nuZero}{4}\Bigr) - a_0 G_{\mathrm{def}} - p_0 \Dcross - q_0 G_{\mathrm{def}} + 2 z_0 G_{\mathrm{def}} - z_0^2 \lambda \\
+  \le \sum_{v \in H} w_v \bigl(d_H(v) - (d(v) - \tfrac{1}{2})\bigr)\bigl(d(v) - \tfrac{1}{2}\bigr).
+\end{multline*}
+\end{lemma}
+
+\begin{proof}
+By symmetry of adjacency,
+\[
+  \sum_{v \in L} w_v T(v) = \sum_{v \in H} w_v\Bigl(d(v) - \frac{1}{2}\Bigr) d_L(v)
+  = \frac{\varepsilon_0 + G_{\mathrm{def}}}{2} - \sum_{v \in H} w_v\Bigl(d_H(v) - \bigl(d(v) - \tfrac{1}{2}\bigr)\Bigr)\Bigl(d(v) - \frac{1}{2}\Bigr),
+\]
+and $\sum_{v \in L} w_v \mathrm{nb}_G(\mathrm{gap}, v) = \sum_{v \in L} \mathrm{gap}(v) d_L(v)$. For each $v \in L$, write $g_v := 1/2 - d(v) > 0$; then $d_L(v) = a_0 + \delta(v) - g_v$, and $g_v^2 \ge 2 z_0 g_v - z_0^2$. Checking the two cases $g_v \le p_0$ (using the hypothesis on $T(v)$ and $g_v \delta(v) \le p_0 \delta(v)$) and $g_v > p_0$ (using $T(v) \le Z = \varepsilon_0 + G_{\mathrm{def}}$, $\delta(v) \le \eta \le q_0$, and $\varepsilon_0/2 + G_{\mathrm{def}} + \nuZero/4 \le q_0 p_0 < q_0 g_v$) gives
+\[
+  T(v) \le \Bigl(\frac{\varepsilon_0}{2} - \frac{\nuZero}{4}\Bigr) + \mathrm{nb}_G(\mathrm{gap}, v) - g_v d_L(v) + a_0 g_v + p_0 \delta(v) + q_0 g_v - (2 z_0 g_v - z_0^2).
+\]
+Multiplying by $w_v$ and summing over $v \in L$, the two terms $\sum_{v \in L} w_v \mathrm{nb}_G(\mathrm{gap}, v)$ and $\sum_{v \in L} \mathrm{gap}(v) d_L(v)$ cancel, yielding the claimed inequality.
+\end{proof}
+
+\begin{lemma}[Degree cap for missed-mass floor, \texttt{DegCap.lean}]\label{lem:deg-cap}
+Let $W$ fail strictly at $\cext$ with $\lambda > 1/2$ and $\varepsilon_0 \ge 0$, and define $\omega(v) := 1/2 - d_H(v) = a_0 + \delta(v)$.
+\begin{enumerate}[label=(\roman*)]
+  \item (\texttt{indF\_of}) For any independent profile $I$ supported on $L$ ($0 \le I \le \mathbf{1}_L w$, $e_G(I) = 0$) of mass $\mu_I := \sum_v I_v$, the integral $F_I := \sum_v I_v \omega(v)$ satisfies the predicate $\mathrm{IndF}(W, \mu_I, F_I)$:
+  \begin{itemize}
+    \item $F_I \le \mu_I / 2$;
+    \item if $\mu_I \le a_0$, then $F_I \le u + 2(\lambda - \mu_I) G_{\mathrm{def}} - 4(\cext - \varepsilon_0/2)(\lambda - \mu_I)^2$;
+    \item if $\mu_I \ge a_0$, then $F_I \le \mu_I W_{\mathrm{coord}}$.
+  \end{itemize}
+  \item (\texttt{deg\_cap}) Let $\tau \ge \tau_0$, $\alpha_0 \ge 0$, $\beta_0, A_1 \in \R$. If every triple $(d_{\mathrm{in}}, \omega_0, F_0)$ with $0 \le d_{\mathrm{in}} \le \min(\lambda - \tau_0, \omega_0)$, $a_0 \le \omega_0 \le 1/2$, and $\mathrm{IndF}(W, d_{\mathrm{in}}, F_0)$ satisfies
+  \[
+    d_{\mathrm{in}} + \alpha_0(\omega_0 - a_0) + \beta_0 F_0 \le A_1 + \beta_0 \omega_0 d_{\mathrm{in}},
+  \]
+  then for every vertex $y \in [k]$ (writing $J_y := \mathbf{1}_{N(y) \cap L} w$),
+  \[
+    2 e_G(J_y) = \sum_{u \in [k]} J_y(u)\,\mathrm{nb}_G(J_y, u) \le A_1 d_L(y) - \alpha_0\bigl(\Dcross - \eta M(y)\bigr).
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (i), $F_I \le \mu_I/2$ holds since $d_H \ge 0$. If $\mu_I \le a_0$, then $b_I := \lambda - \mu_I \ge 1/2$; set $G_I := \sum_v I_v(1/2 - d(v)) \ge 0$, so $F_I = \sum_v I_v d_L(v) + G_I$. For the low profile $X := \frac{1}{2 b_I}(\mathbf{1}_L w - I)$ of mass $1/2$, strict failure with $\varepsilon_0 \ge 0$ forces the complement $w - X$ to exceed $\cext$ (\texttt{low\_half}). Expanding $e_G(w - X) = \varepsilon_0/2 + e_G(X) + \sum_v X_v(1/2 - d(v)) > \cext$ with $e_G(\mathbf{1}_L w - I) = u - \sum_v I_v d_L(v)$ and multiplying by $4 b_I^2$ gives $u - \sum_v I_v d_L(v) + 2 b_I(G_{\mathrm{def}} - G_I) > 4(\cext - \varepsilon_0/2) b_I^2$; since $2 b_I \ge 1$ and $G_I \ge 0$, $G_I \le 2 b_I G_I$, which yields the second bound. If $\mu_I \ge a_0$, applying the $\mu_I \le a_0$ bound to $\frac{a_0}{\mu_I} I$ (mass $a_0$) and substituting $u = a_0 W_{\mathrm{coord}} + Q$ yields $F_I \le \mu_I W_{\mathrm{coord}}$.
+
+For (ii), for every $u \in N(y) \cap L$, the common neighborhood profile $I_u := \mathbf{1}_{N(u)} J_y$ is independent by $K_4$-freeness, has mass $d_{\mathrm{in}}(u) := \mathrm{nb}_G(J_y, u) \le \min(\lambda - \tau_0, \omega(u))$, and satisfies $\mathrm{IndF}(W, d_{\mathrm{in}}(u), \mathrm{nb}_G(J_y \cdot \omega, u))$ by~(i). Multiplying the pointwise hypothesis by $J_y(u)$ and summing over $u$ cancels the $\beta_0$ terms by symmetry of adjacency, leaving
+\[
+  2 e_G(J_y) + \alpha_0 \sum_u J_y(u)\delta(u) \le A_1 d_L(y).
+\]
+Finally, $\sum_u J_y(u)\delta(u) = \Dcross - \sum_u (\mathbf{1}_L w(u) - J_y(u))\delta(u) \ge \Dcross - \eta M(y)$ since $\delta(u) \le \eta$; combining gives~(ii).
+\end{proof}
+
+\noindent\textbf{Third missed-mass floor (\texttt{Sound7.lean}, \texttt{m3OK\_sound}).}
+Inside a shoulder cell $C$, \texttt{Cell.m3OK} checks rational quadratic certificates that discharge the pointwise hypothesis of Lemma~\ref{lem:deg-cap}(ii) and derive a uniform lower bound $M(v) \ge m_3 \ge 0$ for all $v \in [k]$; the full algebraic verification is in Lean (\texttt{DHK4/Shoulder/Sound7.lean}, \texttt{m3OK\_sound}).
+
+\begin{lemma}[Joint-sign inequality, \texttt{JointSign.lean}]\label{lem:joint-sign}
+Let $W$ satisfy $\lambda < 1$, let $\alpha, \beta \in \R$, $p_{\mathrm{mul}} \ge 0$, $J_s \in \R$ with $\tau \ge 2a_0 - J_s$, and let $E_{\mathrm{ext}}, T^* : [k] \to \R$ satisfy $\sum_{v \in H} w_v E_{\mathrm{ext}}(v) \le 0$ and $T(v) \le T^*(v)$ for all $v \in H$. For $v \in H$, write $Y_v := d(v) - 1/2$ and
+\[
+  q_v := d_H(v) Y_v - \alpha d_H(v) - \beta Y_v + \frac{2\alpha w_H + \beta(\varepsilon_0 + G_{\mathrm{def}})}{\eta} + E_{\mathrm{ext}}(v).
+\]
+If every $v \in H$ satisfies $q_v > 0$ and $q_v - \bigl(1 + p_{\mathrm{mul}} Y_v (2(d_H(v) - Y_v) + J_s)\bigr) T^*(v) > 0$, then a contradiction follows.
+\end{lemma}
+
+\begin{proof}
+The proof is identical to Proposition~\ref{prop:sign-leaf} with $\varphi = \mathrm{id}$, $\gamma = (2\alpha w_H + \beta Z)/\eta$, and the extra term $E_{\mathrm{ext}}$ of nonpositive high-side integral: on every edge $uv$ of $H$, $M(u) + M(v) \ge \tau \ge 2a_0 - J_s$ gives $\bigl(2(d_H(u) - Y_u) + J_s\bigr) + \bigl(2(d_H(v) - Y_v) + J_s\bigr) = 2(M(u) + M(v) - 2a_0 + J_s) \ge 0$, so the $p_{\mathrm{mul}}$-weighted sum is nonnegative while the remaining terms sum to $\le 0$, contradicting strict positivity on $H$.
+\end{proof}
+
+\bibliographystyle{plain}
+\bibliography{refs}
+
+\bigskip
+\noindent\textsc{Markus Pattung}\\
+Independent Researcher\\
+\textit{Email address:} \texttt{markuspattung@gmail.com}
+
+\end{document}

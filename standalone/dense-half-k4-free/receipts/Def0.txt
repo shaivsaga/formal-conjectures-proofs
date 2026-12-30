@@ -1,0 +1,52 @@
+{n : Nat} → (G : SimpleGraph.{0} (Fin n)) → (A : Finset.{0} (Fin n)) → Nat
+fun {n : Nat} (G : SimpleGraph.{0} (Fin n)) (A : Finset.{0} (Fin n)) =>
+  @Finset.card.{0} (Sym2.{0} (Fin n))
+    (@Finset.filter.{0} (Sym2.{0} (Fin n))
+      (fun (e : Sym2.{0} (Fin n)) =>
+        ∀ (v : Fin n),
+          @Membership.mem.{0, 0} (Fin n) (Sym2.{0} (Fin n))
+              (@SetLike.instMembership.{0, 0} (Sym2.{0} (Fin n)) (Fin n)
+                (@Sym2.instSetLike.{0} (Fin n)))
+              e v →
+            @Membership.mem.{0, 0} (Fin n) (Finset.{0} (Fin n))
+              (@SetLike.instMembership.{0, 0} (Finset.{0} (Fin n)) (Fin n)
+                (@Finset.instSetLike.{0} (Fin n)))
+              A v)
+      (fun (a : Sym2.{0} (Fin n)) =>
+        @Nat.decidableForallFin n
+          (fun (v : Fin n) =>
+            @Membership.mem.{0, 0} (Fin n) (Sym2.{0} (Fin n))
+                (@SetLike.instMembership.{0, 0} (Sym2.{0} (Fin n)) (Fin n)
+                  (@Sym2.instSetLike.{0} (Fin n)))
+                a v →
+              @Membership.mem.{0, 0} (Fin n) (Finset.{0} (Fin n))
+                (@SetLike.instMembership.{0, 0} (Finset.{0} (Fin n)) (Fin n)
+                  (@Finset.instSetLike.{0} (Fin n)))
+                A v)
+          fun (a_1 : Fin n) =>
+          @forall_prop_decidable
+            (@Membership.mem.{0, 0} (Fin n) (Sym2.{0} (Fin n))
+              (@SetLike.instMembership.{0, 0} (Sym2.{0} (Fin n)) (Fin n)
+                (@Sym2.instSetLike.{0} (Fin n)))
+              a a_1)
+            (fun
+                (a :
+                  @Membership.mem.{0, 0} (Fin n) (Sym2.{0} (Fin n))
+                    (@SetLike.instMembership.{0, 0} (Sym2.{0} (Fin n)) (Fin n)
+                      (@Sym2.instSetLike.{0} (Fin n)))
+                    a a_1) =>
+              @Membership.mem.{0, 0} (Fin n) (Finset.{0} (Fin n))
+                (@SetLike.instMembership.{0, 0} (Finset.{0} (Fin n)) (Fin n)
+                  (@Finset.instSetLike.{0} (Fin n)))
+                A a_1)
+            (@Sym2.Mem.decidable.{0} (Fin n) (instDecidableEqFin n) a_1 a)
+            fun
+              (h :
+                @Membership.mem.{0, 0} (Fin n) (Sym2.{0} (Fin n))
+                  (@SetLike.instMembership.{0, 0} (Sym2.{0} (Fin n)) (Fin n)
+                    (@Sym2.instSetLike.{0} (Fin n)))
+                  a a_1) =>
+            (fun (a : Fin n) => @Finset.decidableMem.{0} (Fin n) (instDecidableEqFin n) a A) a_1)
+      (@SimpleGraph.edgeFinset.{0} (Fin n) G
+        (@SimpleGraph.fintypeEdgeSet.{0} (Fin n) G (@Sym2.instFintype.{0} (Fin n) (Fin.fintype n))
+          fun (a b : Fin n) => Classical.propDecidable (@SimpleGraph.Adj.{0} (Fin n) G a b))))
