@@ -1,8 +1,12 @@
-import DHK4.Cover.WalkHalf
-import DHK4.Cover.WalkContinuity
-import DHK4.Cover.WalkP4
+module
+
+public import DHK4.Cover.WalkHalf
+public import DHK4.Cover.WalkContinuity
+public import DHK4.Cover.WalkP4
 
 /-! # The continuous two-half walk and the crossing inequality (23) -/
+
+@[expose] public section
 
 namespace DHK4.Cover.Walk
 open DenseHalfK4Free

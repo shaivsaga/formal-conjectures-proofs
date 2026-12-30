@@ -1,5 +1,9 @@
-import DHK4.Shoulder.RootCap
-import DHK4.GlobalBlueprint
+module
+
+public import DHK4.Shoulder.RootCap
+public import DHK4.GlobalBlueprint
+
+@[expose] public section
 
 namespace DHK4.Shoulder
 

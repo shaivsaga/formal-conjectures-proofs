@@ -1,6 +1,10 @@
-import DHK4.Shoulder.CoverFloor
-import DHK4.Cover.Dual
-import DHK4.Cover.Moment2
+module
+
+public import DHK4.Shoulder.CoverFloor
+public import DHK4.Cover.Dual
+public import DHK4.Cover.Moment2
+
+@[expose] public section
 
 namespace DHK4.Shoulder
 

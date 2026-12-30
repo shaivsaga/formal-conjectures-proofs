@@ -1,7 +1,11 @@
-import DHK4.Cover.WalkScalar
-import DHK4.Cover.WalkAverage
+module
+
+public import DHK4.Cover.WalkScalar
+public import DHK4.Cover.WalkAverage
 
 /-! # One side of the two-half walk, and the crossing (23) -/
+
+@[expose] public section
 
 namespace DHK4.Cover.Walk
 open DenseHalfK4Free

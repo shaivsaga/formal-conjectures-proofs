@@ -1,6 +1,10 @@
-import DHK4.Cover.WalkMass
+module
+
+public import DHK4.Cover.WalkMass
 
 /-! # Ordered tail sums and the averaged choice of a pivot -/
+
+@[expose] public section
 
 namespace DHK4.Cover.Walk
 open DenseHalfK4Free

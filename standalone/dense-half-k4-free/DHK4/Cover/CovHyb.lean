@@ -1,9 +1,13 @@
-import DHK4.Cover.CovSound
+module
+
+public import DHK4.Cover.CovSound
 
 /-! # COVER tiles whose lower bound for `G` is raised by a PROFILE tree
 
 At `lam` near `.52`, density near `.555`, no sign leaf exists just above the small deficit bound `g`. A short PROFILE
 tree excludes `G ∈ [g, g₁]`, and the COVER tree starts from `G ≥ g₁`. -/
+
+@[expose] public section
 
 namespace DHK4.Cover.Cov
 open DenseHalfK4Free DHK4.Cover DHK4.Profile

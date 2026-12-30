@@ -1,4 +1,8 @@
-import DHK4.Profile.CheckJoin
+module
+
+public import DHK4.Profile.CheckJoin
+
+@[expose] public section
 
 set_option maxRecDepth 100000
 

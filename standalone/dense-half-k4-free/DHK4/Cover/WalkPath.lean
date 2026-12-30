@@ -1,5 +1,9 @@
-import DHK4.Cover.WalkRetained
-import Mathlib.Topology.Order.IntermediateValue
+module
+
+public import DHK4.Cover.WalkRetained
+public import Mathlib.Topology.Order.IntermediateValue
+
+@[expose] public section
 
 namespace DHK4.Cover.Walk
 

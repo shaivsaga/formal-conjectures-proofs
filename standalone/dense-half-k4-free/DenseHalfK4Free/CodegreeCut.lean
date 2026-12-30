@@ -1,4 +1,6 @@
-import DenseHalfK4Free.Core
+module
+
+public import DenseHalfK4Free.Core
 
 /-!
 # The codegree half cut, live version (`opus_phase2/CODEGREE_CUT_PROOF.md`, sha256 `d06c401f...`)
@@ -7,6 +9,8 @@ Everything is proved from the graph: `L` is an arbitrary vertex subset with `|L|
 largest mass in `L` of a common neighbourhood of an edge inside `H = Lᶜ`, and the only hypothesis on the weighting
 is `FailsAt c`. Steps 1-6 are lemmas, not assumptions.
 -/
+
+@[expose] public section
 
 namespace DenseHalfK4Free
 namespace CodegreeCut

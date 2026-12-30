@@ -1,11 +1,15 @@
-import Mathlib.Combinatorics.SimpleGraph.Clique
-import Mathlib.Data.Finset.Card
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.Clique
+public import Mathlib.Data.Finset.Card
 
 /-!
 # DHK4 canonical `innerEdges` definition (disjoint namespace from `Arxiv.«2611.07082»`)
 
 Proven definitionally equal (`rfl`) to `Arxiv.«2611.07082».innerEdges` in `DHK4/FidelityCheck.lean`.
 -/
+
+@[expose] public section
 
 namespace DHK4
 

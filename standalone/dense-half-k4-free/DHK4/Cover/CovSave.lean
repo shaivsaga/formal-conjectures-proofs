@@ -1,9 +1,13 @@
-import DHK4.Cover.CovSignP
-import DHK4.Cover.CovLeaf
-import DHK4.Cover.Shorten
-import DHK4.Cover.SavingCoeff
+module
+
+public import DHK4.Cover.CovSignP
+public import DHK4.Cover.CovLeaf
+public import DHK4.Cover.Shorten
+public import DHK4.Cover.SavingCoeff
 
 /-! # Sign leaves: savings and the shortened root -/
+
+@[expose] public section
 
 namespace DHK4.Cover.Cov
 open DenseHalfK4Free DHK4.Cover DHK4.Cover.Parts DHK4.Shoulder DHK4.Profile.Ck

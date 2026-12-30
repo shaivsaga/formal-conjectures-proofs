@@ -1,6 +1,10 @@
-import DHK4.Shoulder.Inner
+module
+
+public import DHK4.Shoulder.Inner
 
 /-! Affine bound for the degree integral of an independent low profile, and the floor `r₀`. -/
+
+@[expose] public section
 
 namespace DHK4.Shoulder
 

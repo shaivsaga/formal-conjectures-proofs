@@ -1,6 +1,10 @@
-import DHK4.Cover.Moment2
-import DHK4.Cover.Bounds
-import DHK4.Cover.Edge
+module
+
+public import DHK4.Cover.Moment2
+public import DHK4.Cover.Bounds
+public import DHK4.Cover.Edge
+
+@[expose] public section
 
 namespace DHK4.Profile
 

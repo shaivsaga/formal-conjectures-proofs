@@ -1,7 +1,11 @@
-import DHK4.Shoulder.IndFloor
-import DHK4.Shoulder.SignPoint
+module
+
+public import DHK4.Shoulder.IndFloor
+public import DHK4.Shoulder.SignPoint
 
 /-! Low halves, the degree inside a high neighbourhood, and the missed-mass floor. -/
+
+@[expose] public section
 
 namespace DHK4.Shoulder
 

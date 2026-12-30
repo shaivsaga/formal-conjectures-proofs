@@ -1,8 +1,12 @@
-import DHK4.Shoulder.Sound5
+module
+
+public import DHK4.Shoulder.Sound5
 
 /-! Version 6 = version 5 plus cover kind 6: no independent low set `I` has a mass `i ≤ a` with
 `u + 2 (lam - i) G - 4 C (lam - i)² < a i` (paper section 4, after (11)). On `I` the low degree plus the
 gap is at least `a`, so removing `I` from `L` would leave a low half cheaper than `C`. -/
+
+@[expose] public section
 
 namespace DHK4.Shoulder
 

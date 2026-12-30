@@ -1,6 +1,8 @@
-import BSharpCap.Walks
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Topology.Instances.Real.Lemmas
+module
+
+public import BSharpCap.Walks
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Topology.Instances.Real.Lemmas
 
 /-!
 # Theorem B#, in reduced form, for finite weighted K4-free graphs
@@ -14,6 +16,8 @@ At such a point the missing mass `x` between `S` and `Z` is eliminated by two li
 weights `(1-θ, θ)` give `F ≥ 0`, weights `(1-p, p)` cancel `x` and also `S(y)`. This is `CondA`, `CondB`: polynomial conditions in
 `(d, z, p, θ)`, without `x`, without square roots, and **without the flag algebra input T1**.
 -/
+
+@[expose] public section
 
 namespace DenseHalfK4Free
 namespace Cap

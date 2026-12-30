@@ -1,9 +1,13 @@
-import DHK4.Shoulder.Sound4
+module
+
+public import DHK4.Shoulder.Sound4
 
 /-! Version 5 = version 4 plus leaves with
 * cover kind 5, valid on both sides of `G = c - e/2`. Kind 2 needs `G < c - e/2` on the whole cell and
   kind 4 needs `G ≥ c - e/2`, so a cell that meets the surface has neither, however small it is;
 * a second floor for the missed mass, `M ≥ lam - (r0 + 4 G) / (8 C)` (paper section 4). -/
+
+@[expose] public section
 
 namespace DHK4.Shoulder
 

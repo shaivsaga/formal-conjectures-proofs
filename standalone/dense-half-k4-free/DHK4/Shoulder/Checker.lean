@@ -1,6 +1,10 @@
-import DHK4.Shoulder.PolyPos
+module
+
+public import DHK4.Shoulder.PolyPos
 
 /-! The certificate format and its checker. Computation only, no graph. -/
+
+@[expose] public section
 
 namespace DHK4.Shoulder
 

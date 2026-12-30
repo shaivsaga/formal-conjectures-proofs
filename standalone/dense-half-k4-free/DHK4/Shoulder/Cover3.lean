@@ -1,6 +1,10 @@
-import DHK4.Shoulder.Saving
+module
+
+public import DHK4.Shoulder.Saving
 
 /-! The cover number of the low neighbourhood of a high vertex (paper (19), (20)). -/
+
+@[expose] public section
 
 namespace DHK4.Shoulder
 

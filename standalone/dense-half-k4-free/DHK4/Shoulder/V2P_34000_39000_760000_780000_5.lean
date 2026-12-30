@@ -1,4 +1,8 @@
-import DHK4.Shoulder.Sound2B
+module
+
+public import DHK4.Shoulder.Sound2B
+
+@[expose] public section
 
 set_option maxRecDepth 100000
 

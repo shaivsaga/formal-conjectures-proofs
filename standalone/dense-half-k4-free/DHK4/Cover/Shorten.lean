@@ -1,9 +1,13 @@
-import DHK4.Shoulder.LowDeficit
-import DHK4.Cover.Saving
-import DHK4.Profile.PhiNonpos
-import Mathlib.Topology.Order.IntermediateValue
+module
+
+public import DHK4.Shoulder.LowDeficit
+public import DHK4.Cover.Saving
+public import DHK4.Profile.PhiNonpos
+public import Mathlib.Topology.Order.IntermediateValue
 
 /-! # Rational shortening of a neighbourhood half, UPPER_PROOF (8) -/
+
+@[expose] public section
 
 namespace DHK4.Cover
 open DenseHalfK4Free DHK4.Cover.Parts DHK4.Shoulder DHK4.Cover.Walk

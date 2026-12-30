@@ -1,4 +1,6 @@
-import DenseHalfK4Free.Core
+module
+
+public import DenseHalfK4Free.Core
 
 /-!
 # GlobalBlueprint (C0 Frozen — Complete Proof, `-DwarningAsError=true` clean)
@@ -6,6 +8,8 @@ import DenseHalfK4Free.Core
 Guillotine rectangle exclusion over `(density, lam)` with NO `HasMinDeg` hypothesis in `Rect`.
 Every engine (`E0 HighCheck`, `E1 PROFILE`, `E2 COVER`, `E3 SHOULDER`) proves `Rect m0 m1 h0 h1`.
 -/
+
+@[expose] public section
 
 namespace DHK4
 

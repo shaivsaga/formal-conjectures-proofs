@@ -1,6 +1,10 @@
-import H0Region.CellSound
+module
+
+public import H0Region.CellSound
 
 /-! # From an accepted split tree to the exclusion of real graphs -/
+
+@[expose] public section
 
 namespace DenseHalfK4Free.H0R.Cell
 

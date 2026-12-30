@@ -1,7 +1,11 @@
-import DHK4.Shoulder.Checker3
-import DHK4.Shoulder.Save3
+module
+
+public import DHK4.Shoulder.Checker3
+public import DHK4.Shoulder.Save3
 
 /-! The leaf for small `w` (paper, section 9). -/
+
+@[expose] public section
 
 namespace DHK4.Shoulder
 

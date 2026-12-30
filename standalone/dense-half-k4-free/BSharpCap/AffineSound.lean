@@ -1,8 +1,12 @@
-import BSharpCap.CapCertCheck
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic
+module
+
+public import BSharpCap.CapCertCheck
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Tactic
 
 /-! # Soundness of the integer affine forms and of the scaled building blocks of the checker -/
+
+@[expose] public section
 
 namespace DenseHalfK4Free
 namespace Cap

@@ -1,7 +1,11 @@
-import DHK4.Shoulder.CoverFloor
-import DHK4.Cover.HalfAvg
+module
+
+public import DHK4.Shoulder.CoverFloor
+public import DHK4.Cover.HalfAvg
 
 /-! # Upper bounds for the high degree at a high root, UPPER_PROOF section 1 -/
+
+@[expose] public section
 
 namespace DHK4.Cover
 open DenseHalfK4Free DHK4.Cover.Parts DHK4.Shoulder

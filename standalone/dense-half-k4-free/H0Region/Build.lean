@@ -1,6 +1,10 @@
-import H0Region.Part
+module
+
+public import H0Region.Part
 
 /-! # Every weighted K4-free graph gives a `State` -/
+
+@[expose] public section
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedVariables false

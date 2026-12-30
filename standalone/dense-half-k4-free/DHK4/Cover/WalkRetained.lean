@@ -1,4 +1,8 @@
-import DHK4.Cover.WalkMass
+module
+
+public import DHK4.Cover.WalkMass
+
+@[expose] public section
 
 namespace DHK4.Cover.Walk
 

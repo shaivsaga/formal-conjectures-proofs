@@ -1,0 +1,107 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Dense Half in K4-Free Graphs (425/6498)"
+  description: >-
+    A pure-kernel Lean 4 formal proof of Conjecture 2.3 of Ignacy Buczek,
+    Andrzej Grzesik, and Piotr Kuc (arXiv:2611.07082), establishing that every
+    K4-free simple graph on n vertices admits a balanced bipartition in which
+    both parts contain at most (425/6498 + o(1)) n^2 internal edges.
+  authors:
+    - "Markus Pattung"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Markus Pattung"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C35"]
+
+sources:
+  - title: "Seeking the dense half in K_4-free graphs"
+    authors:
+      - "Ignacy Buczek"
+      - "Andrzej Grzesik"
+      - "Piotr Kuc"
+    id: "arXiv:2611.07082"
+    type: "paper"
+    location: "https://arxiv.org/abs/2611.07082"
+    relationship: "independently-proves"
+    note: >-
+      Proves Conjecture 2.3 of Buczek, Grzesik, and Kuc (arXiv:2611.07082),
+      which conjectured the optimal constant 425/6498 matching their lower-bound
+      construction.
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/cf95275ab9c511809aadb90ee53855a2c9054188/FormalConjectures/Arxiv/2611.07082/DenseHalfK4Free.lean"
+    relationship: "adapts"
+    note: >-
+      Challenge.lean reproduces the theorem statement and innerEdges definition
+      verbatim from google-deepmind/formal-conjectures (Apache-2.0), which
+      formalized the open conjecture statement without a proof.
+
+status:
+  scope: >-
+    Complete unconditional proof of Conjecture 2.3 (k4_free_balanced_bipartition)
+    with the exact conjectured constant 425/6498. No extra hypotheses, no
+    weakened quantifiers, no sorry, and no native_decide.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "GPT-6.3 Astra"
+        - "Claude Opus 5.6"
+        - "Gemini 4 Neon"
+        - "Gemini Helium"
+      framework: "AI-assisted Lean 4 proof search and formalization workflow"
+      tool_setup: >-
+        Human-directed AI-assisted proof search and formalization combining Lean 4
+        proof engineering with offline Python search and certificate-emission scripts.
+        Neither AI models nor offline Python scripts are in the trusted computing
+        base; every certificate tree is checked inside Lean's kernel.
+      cost:
+        wall_time: "multi-day research and ~5h cold rebuild on 32 cores"
+        spend_usd: "not tracked"
+        hardware: "Linux workstation + 32-core cloud build VM"
+      prompting_notes: "Iterative human-directed mathematical decomposition and kernel verification"
+  spend_usd: "not tracked"
+  notes: >-
+    Human author directed problem selection, verification invariants (pure-kernel
+    proof, standard axioms only, exact upstream statement match, full cold
+    rebuild), compute management, and release review. AI agents assisted with
+    proof discovery, weighted-graph reduction, certificate search, and Lean 4
+    formalization.
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Markus Pattung"
+  notes: >-
+    Statement checked by exact pp.all match against google-deepmind/formal-conjectures
+    and by lake comparator against Challenge.lean; axioms checked to be only
+    [propext, Classical.choice, Quot.sound]; full cold rebuild from zero .olean
+    files and independent kernel replay performed.
+
+alignment:
+  namespace: "Arxiv.«2611.07082»"
+  statements:
+    - source: "Conjecture 2.3 of arXiv:2611.07082"
+      lean: "Arxiv.«2611.07082».k4_free_balanced_bipartition"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        Exact match to FormalConjectures/Arxiv/2611.07082/DenseHalfK4Free.lean
+        (commit cf95275ab9c511809aadb90ee53855a2c9054188).
+
+acknowledgements: >-
+  Lean 4, Mathlib, google-deepmind/formal-conjectures (Apache-2.0 statement),
+  and Buczek, Grzesik, and Kuc for posing Conjecture 2.3.

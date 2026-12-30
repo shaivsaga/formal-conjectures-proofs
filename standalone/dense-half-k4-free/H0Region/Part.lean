@@ -1,7 +1,11 @@
-import H0Region.Choice
-import H0Region.T1b
+module
+
+public import H0Region.Choice
+public import H0Region.T1b
 
 /-! # The partition of a weighted K4-free graph and its bookkeeping -/
+
+@[expose] public section
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedVariables false

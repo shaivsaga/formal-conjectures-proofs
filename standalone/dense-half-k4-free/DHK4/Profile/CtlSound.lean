@@ -1,7 +1,11 @@
-import DHK4.Profile.CheckInt
-import DHK4.Profile.PhiCheck
+module
+
+public import DHK4.Profile.CheckInt
+public import DHK4.Profile.PhiCheck
 
 /-! # The integer controls are positive multiples of `Ctl` -/
+
+@[expose] public section
 
 namespace DHK4.Profile.Ck
 open DHK4.Cover DenseHalfK4Free

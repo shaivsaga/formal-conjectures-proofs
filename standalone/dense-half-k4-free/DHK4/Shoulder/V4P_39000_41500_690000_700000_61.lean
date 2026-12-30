@@ -1,4 +1,8 @@
-import DHK4.Shoulder.Sound7
+module
+
+public import DHK4.Shoulder.Sound7
+
+@[expose] public section
 
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0

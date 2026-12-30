@@ -1,8 +1,12 @@
-import DHK4.Shoulder.Checker
-import DHK4.Shoulder.LowDeficit
-import DHK4.Shoulder.IndFloor
+module
+
+public import DHK4.Shoulder.Checker
+public import DHK4.Shoulder.LowDeficit
+public import DHK4.Shoulder.IndFloor
 
 /-! Soundness of the scalar parts of the checker. -/
+
+@[expose] public section
 
 namespace DHK4.Shoulder
 

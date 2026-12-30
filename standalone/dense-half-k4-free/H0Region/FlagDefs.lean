@@ -1,5 +1,10 @@
+module
+
 /-! # Order-6 flag certificate: checker (core Lean only)
 A graph on 6 labelled vertices is a number `c < 2^15`; the pair `j < i` is bit `i (i-1) / 2 + j`. -/
+
+@[expose] public section
+
 namespace DenseHalfK4Free.H0R.Flag
 
 def pos (i j : Nat) : Nat := if i < j then j * (j - 1) / 2 + i else i * (i - 1) / 2 + j

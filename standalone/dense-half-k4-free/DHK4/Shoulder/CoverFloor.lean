@@ -1,5 +1,9 @@
-import DHK4.Shoulder.RootCap
-import DHK4.Cover.Coords
+module
+
+public import DHK4.Shoulder.RootCap
+public import DHK4.Cover.Coords
+
+@[expose] public section
 
 namespace DHK4.Shoulder
 

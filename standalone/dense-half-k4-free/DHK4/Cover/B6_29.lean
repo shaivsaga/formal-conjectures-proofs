@@ -1,20 +1,25 @@
-import DHK4.Cover.B6_29_R
-import DHK4.Cover.B6_29_S0
-import DHK4.Cover.B6_29_S1
-import DHK4.Cover.B6_29_S2
-import DHK4.Cover.B6_29_S3
-import DHK4.Cover.B6_29_S4
-import DHK4.Cover.B6_29_S5
-import DHK4.Cover.B6_29_S6
-import DHK4.Cover.B6_29_S7
-import DHK4.Cover.B6_29_S8
-import DHK4.Cover.B6_29_S9
-import DHK4.Cover.B6_29_S10
-import DHK4.Cover.B6_29_S11
-import DHK4.Cover.B6_29_S12
-import DHK4.Cover.B6_29_S13
-import DHK4.Cover.B6_29_S14
-import DHK4.Cover.B6_29_S15
+module
+
+public import DHK4.Cover.B6_29_R
+public import DHK4.Cover.B6_29_S0
+public import DHK4.Cover.B6_29_S1
+public import DHK4.Cover.B6_29_S2
+public import DHK4.Cover.B6_29_S3
+public import DHK4.Cover.B6_29_S4
+public import DHK4.Cover.B6_29_S5
+public import DHK4.Cover.B6_29_S6
+public import DHK4.Cover.B6_29_S7
+public import DHK4.Cover.B6_29_S8
+public import DHK4.Cover.B6_29_S9
+public import DHK4.Cover.B6_29_S10
+public import DHK4.Cover.B6_29_S11
+public import DHK4.Cover.B6_29_S12
+public import DHK4.Cover.B6_29_S13
+public import DHK4.Cover.B6_29_S14
+public import DHK4.Cover.B6_29_S15
+
+@[expose] public section
+
 set_option maxRecDepth 100000
 
 namespace DHK4.Cover.Cov.B6_29

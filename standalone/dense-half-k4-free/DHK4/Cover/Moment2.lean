@@ -1,4 +1,8 @@
-import DenseHalfK4Free.Core
+module
+
+public import DenseHalfK4Free.Core
+
+@[expose] public section
 
 namespace DHK4.Cover
 open DenseHalfK4Free

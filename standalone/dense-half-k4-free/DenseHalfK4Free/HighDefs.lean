@@ -1,4 +1,6 @@
 /- No imports beyond core Lean: the data shards need no Mathlib in memory. -/
+module
+
 /-!
 # Kernel checker for the cells of `high.cert` (definitions; soundness is in `HighCheck.lean`)
 
@@ -8,6 +10,8 @@ A cell is a rectangle in `(m, λ)` with the seven multipliers of the file. All n
 and `g_j ≥ 0` are the domain constraints `λ - a`, `1 - λ - b`, `a + b - 1/2`. The left side is quadratic in `(a, b)` and affine in
 `(m, λ)`, so it suffices that its six Bernstein coefficients on the triangle are `≤ 0` at the four corners.
 -/
+
+@[expose] public section
 
 namespace DenseHalfK4Free
 namespace High

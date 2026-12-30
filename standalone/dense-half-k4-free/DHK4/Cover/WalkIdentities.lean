@@ -1,5 +1,9 @@
-import DHK4.Cover.WalkRetained
-import DHK4.Cover.HighEdge
+module
+
+public import DHK4.Cover.WalkRetained
+public import DHK4.Cover.HighEdge
+
+@[expose] public section
 
 namespace DHK4.Cover
 open DenseHalfK4Free
@@ -31,7 +35,7 @@ theorem high_miss_mass_eq_DVal {k : ℕ} (W : WeightedK4Free k) :
     · have hnot : ¬ (2⁻¹ : ℝ) ≤ W.deg y := by norm_num; linarith
       simp [hnot]
     · have hhigh : (2⁻¹ : ℝ) ≤ W.deg y := by norm_num; linarith
-      simp only [hlowy]
+      simp [hhigh]
       apply Finset.sum_congr rfl
       intro x hx
       by_cases hadj : W.G.Adj y x

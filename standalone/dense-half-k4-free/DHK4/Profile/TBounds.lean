@@ -1,6 +1,10 @@
-import DHK4.Shoulder.RootCap
+module
+
+public import DHK4.Shoulder.RootCap
 
 /-! # PROFILE (3): the three bounds for the high-neighbour excess -/
+
+@[expose] public section
 
 namespace DHK4.Profile
 open DenseHalfK4Free DHK4.Cover DHK4.Shoulder

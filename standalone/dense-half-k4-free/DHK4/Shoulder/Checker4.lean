@@ -1,8 +1,12 @@
-import DHK4.Shoulder.Sound3
-import DHK4.Shoulder.Flo4
+module
+
+public import DHK4.Shoulder.Sound3
+public import DHK4.Shoulder.Flo4
 
 /-! Checker, version 4: version 3 plus the sharper floor `floOK4` and a sign leaf with multiplier
 terms for the exact floor `N ≥ 0` and the exact budget `Δ ≥ 0` (both multi-affine in the cell). -/
+
+@[expose] public section
 
 namespace DHK4.Shoulder
 

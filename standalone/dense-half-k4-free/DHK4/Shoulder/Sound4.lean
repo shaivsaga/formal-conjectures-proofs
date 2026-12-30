@@ -1,6 +1,10 @@
-import DHK4.Shoulder.Sign4
+module
+
+public import DHK4.Shoulder.Sign4
 
 /-! Checker version 4 is sound, and a checked certificate gives a `DHK4.Rect`. -/
+
+@[expose] public section
 
 namespace DHK4.Shoulder
 

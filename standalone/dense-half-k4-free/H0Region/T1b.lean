@@ -1,6 +1,10 @@
-import H0Region.T1
+module
+
+public import H0Region.T1
 
 /-! # Lemma 3: `⟨d, A d⟩ + I ≥ 8/125 t⁴ - (89/200)(2/5 t⁴ - 2 e t²)` for weighted triangle-free graphs -/
+
+@[expose] public section
 
 namespace DenseHalfK4Free
 namespace H0R

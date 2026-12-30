@@ -1,3 +1,5 @@
+module
+
 /-!
 # PROFILE checker on integers
 
@@ -5,6 +7,8 @@ Cells and witnesses are natural numbers in millionths. Inside `cub` everything i
 quarter points in `h` and the half points in `G` are integers. No `Rat`, no `Real`, no lists.
 This file has no imports. Soundness is in `CheckSound.lean`.
 -/
+
+@[expose] public section
 
 namespace DHK4.Profile.Ck
 

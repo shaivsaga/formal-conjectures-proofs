@@ -1,7 +1,11 @@
-import H0Region.CellDefs
-import H0Region.Master
+module
+
+public import H0Region.CellDefs
+public import H0Region.Master
 
 /-! # Soundness of the leaf test over `ℝ`: geometry and bridge penalty -/
+
+@[expose] public section
 
 namespace DenseHalfK4Free.H0R.Cell
 

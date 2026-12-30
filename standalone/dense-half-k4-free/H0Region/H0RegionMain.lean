@@ -1,6 +1,10 @@
-import H0Region.H0RegionTable
+module
+
+public import H0Region.H0RegionTable
 
 /-! # The H0-region theorem on real weighted K4-free graphs, with no hypotheses left -/
+
+@[expose] public section
 
 namespace DenseHalfK4Free
 

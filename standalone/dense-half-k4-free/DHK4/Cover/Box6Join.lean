@@ -1,38 +1,42 @@
-import DHK4.FinalJoin
-import DHK4.Cover.CovSound
-import DHK4.Cover.B6_00
-import DHK4.Cover.B6_01
-import DHK4.Cover.B6_02
-import DHK4.Cover.B6_03
-import DHK4.Cover.B6_04
-import DHK4.Cover.B6_05
-import DHK4.Cover.B6_06
-import DHK4.Cover.B6_07
-import DHK4.Cover.B6_08
-import DHK4.Cover.B6_09
-import DHK4.Cover.B6_10
-import DHK4.Cover.B6_11
-import DHK4.Cover.B6_12
-import DHK4.Cover.B6_13
-import DHK4.Cover.B6_14
-import DHK4.Cover.B6_15
-import DHK4.Cover.B6_16
-import DHK4.Cover.B6_17
-import DHK4.Cover.B6_18
-import DHK4.Cover.B6_19
-import DHK4.Cover.B6_20
-import DHK4.Cover.B6_21
-import DHK4.Cover.B6_22
-import DHK4.Cover.B6_23
-import DHK4.Cover.B6_24
-import DHK4.Cover.B6_25
-import DHK4.Cover.B6_26
-import DHK4.Cover.B6_27
-import DHK4.Cover.B6_28
-import DHK4.Cover.B6_29
-import DHK4.Cover.B6_30
+module
+
+public import DHK4.FinalJoin
+public import DHK4.Cover.CovSound
+public import DHK4.Cover.B6_00
+public import DHK4.Cover.B6_01
+public import DHK4.Cover.B6_02
+public import DHK4.Cover.B6_03
+public import DHK4.Cover.B6_04
+public import DHK4.Cover.B6_05
+public import DHK4.Cover.B6_06
+public import DHK4.Cover.B6_07
+public import DHK4.Cover.B6_08
+public import DHK4.Cover.B6_09
+public import DHK4.Cover.B6_10
+public import DHK4.Cover.B6_11
+public import DHK4.Cover.B6_12
+public import DHK4.Cover.B6_13
+public import DHK4.Cover.B6_14
+public import DHK4.Cover.B6_15
+public import DHK4.Cover.B6_16
+public import DHK4.Cover.B6_17
+public import DHK4.Cover.B6_18
+public import DHK4.Cover.B6_19
+public import DHK4.Cover.B6_20
+public import DHK4.Cover.B6_21
+public import DHK4.Cover.B6_22
+public import DHK4.Cover.B6_23
+public import DHK4.Cover.B6_24
+public import DHK4.Cover.B6_25
+public import DHK4.Cover.B6_26
+public import DHK4.Cover.B6_27
+public import DHK4.Cover.B6_28
+public import DHK4.Cover.B6_29
+public import DHK4.Cover.B6_30
 
 /-! Exact `DHK4.CoverBox6` from the 31 verified Box6 tiles via `CovSound.cov_sound`. -/
+
+@[expose] public section
 
 namespace DHK4.Cover.Cov
 

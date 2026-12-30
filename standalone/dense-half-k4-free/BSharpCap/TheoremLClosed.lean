@@ -1,11 +1,15 @@
-import BSharpCap.LowTable
-import DenseHalfK4Free.GlobalGlue
+module
+
+public import BSharpCap.LowTable
+public import DenseHalfK4Free.GlobalGlue
 
 /-!
 # Theorem L without open hypotheses
 
 `bSharp` is the statement `DenseHalfK4Free.BSharp` that `TheoremL.lean` left open, unchanged. No T1, no `B#` input is left.
 -/
+
+@[expose] public section
 
 namespace DenseHalfK4Free
 namespace Cap

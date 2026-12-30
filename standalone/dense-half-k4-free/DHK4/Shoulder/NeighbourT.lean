@@ -1,4 +1,8 @@
-import DHK4.Cover.ScaledHalf
+module
+
+public import DHK4.Cover.ScaledHalf
+
+@[expose] public section
 
 namespace DHK4.Shoulder
 open DenseHalfK4Free DHK4.Cover

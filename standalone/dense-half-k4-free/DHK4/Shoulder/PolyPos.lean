@@ -1,6 +1,10 @@
-import Mathlib.Tactic
+module
+
+public import Mathlib.Tactic
 
 /-! Positivity of a cubic on the unit square off a linear cut, checked with integers only. -/
+
+@[expose] public section
 
 namespace DHK4.Shoulder
 

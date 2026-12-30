@@ -1,35 +1,40 @@
-import DHK4.Cover.B3_46_R
-import DHK4.Cover.B3_46_S0
-import DHK4.Cover.B3_46_S1
-import DHK4.Cover.B3_46_S2
-import DHK4.Cover.B3_46_S3
-import DHK4.Cover.B3_46_S4
-import DHK4.Cover.B3_46_S5
-import DHK4.Cover.B3_46_S6
-import DHK4.Cover.B3_46_S7
-import DHK4.Cover.B3_46_S8
-import DHK4.Cover.B3_46_S9
-import DHK4.Cover.B3_46_S10
-import DHK4.Cover.B3_46_S11
-import DHK4.Cover.B3_46_S12
-import DHK4.Cover.B3_46_S13
-import DHK4.Cover.B3_46_S14
-import DHK4.Cover.B3_46_S15
-import DHK4.Cover.B3_46_S16
-import DHK4.Cover.B3_46_S17
-import DHK4.Cover.B3_46_S18
-import DHK4.Cover.B3_46_S19
-import DHK4.Cover.B3_46_S20
-import DHK4.Cover.B3_46_S21
-import DHK4.Cover.B3_46_S22
-import DHK4.Cover.B3_46_S23
-import DHK4.Cover.B3_46_S24
-import DHK4.Cover.B3_46_S25
-import DHK4.Cover.B3_46_S26
-import DHK4.Cover.B3_46_S27
-import DHK4.Cover.B3_46_S28
-import DHK4.Cover.B3_46_S29
-import DHK4.Cover.B3_46_S30
+module
+
+public import DHK4.Cover.B3_46_R
+public import DHK4.Cover.B3_46_S0
+public import DHK4.Cover.B3_46_S1
+public import DHK4.Cover.B3_46_S2
+public import DHK4.Cover.B3_46_S3
+public import DHK4.Cover.B3_46_S4
+public import DHK4.Cover.B3_46_S5
+public import DHK4.Cover.B3_46_S6
+public import DHK4.Cover.B3_46_S7
+public import DHK4.Cover.B3_46_S8
+public import DHK4.Cover.B3_46_S9
+public import DHK4.Cover.B3_46_S10
+public import DHK4.Cover.B3_46_S11
+public import DHK4.Cover.B3_46_S12
+public import DHK4.Cover.B3_46_S13
+public import DHK4.Cover.B3_46_S14
+public import DHK4.Cover.B3_46_S15
+public import DHK4.Cover.B3_46_S16
+public import DHK4.Cover.B3_46_S17
+public import DHK4.Cover.B3_46_S18
+public import DHK4.Cover.B3_46_S19
+public import DHK4.Cover.B3_46_S20
+public import DHK4.Cover.B3_46_S21
+public import DHK4.Cover.B3_46_S22
+public import DHK4.Cover.B3_46_S23
+public import DHK4.Cover.B3_46_S24
+public import DHK4.Cover.B3_46_S25
+public import DHK4.Cover.B3_46_S26
+public import DHK4.Cover.B3_46_S27
+public import DHK4.Cover.B3_46_S28
+public import DHK4.Cover.B3_46_S29
+public import DHK4.Cover.B3_46_S30
+
+@[expose] public section
+
 set_option maxRecDepth 100000
 
 namespace DHK4.Cover.Cov.B3_46

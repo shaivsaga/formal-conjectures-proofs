@@ -1,4 +1,6 @@
-import DenseHalfK4Free.Core
+module
+
+public import DenseHalfK4Free.Core
 
 /-!
 # COVER checker, definitions
@@ -7,6 +9,8 @@ One chart: `h = lam`, `ε`, `Q = C - G`, `W = 1/2 + (w - c)/a`. Then `w = c + a(
 `D = C + Q + a(2W - h)` with `a = h - 1/2`, `C = c - ε/2`. All tests are on `ℚ`.
 Soundness is in `CovCell.lean`, `CovLeaf.lean` and `CovSound.lean`.
 -/
+
+@[expose] public section
 
 namespace DHK4.Cover.Cov
 open DenseHalfK4Free

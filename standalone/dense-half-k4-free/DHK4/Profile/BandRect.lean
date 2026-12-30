@@ -1,42 +1,46 @@
-import DHK4.Cover.SmallDeficit
-import DHK4.Profile.CheckSound
-import DHK4.Profile.Band00
-import DHK4.Profile.Band01
-import DHK4.Profile.Band02
-import DHK4.Profile.Band03
-import DHK4.Profile.Band04
-import DHK4.Profile.Band05
-import DHK4.Profile.Band06
-import DHK4.Profile.Band07
-import DHK4.Profile.Band08
-import DHK4.Profile.Band09
-import DHK4.Profile.Band10
-import DHK4.Profile.Band11
-import DHK4.Profile.Band12
-import DHK4.Profile.Band13
-import DHK4.Profile.Band14
-import DHK4.Profile.Band15
-import DHK4.Profile.Band16
-import DHK4.Profile.Band17
-import DHK4.Profile.Band18
-import DHK4.Profile.Band19
-import DHK4.Profile.Band20
-import DHK4.Profile.Band21
-import DHK4.Profile.Band22
-import DHK4.Profile.Band23
-import DHK4.Profile.Band24
-import DHK4.Profile.Band25
-import DHK4.Profile.Band26
-import DHK4.Profile.Band27
-import DHK4.Profile.Band28
-import DHK4.Profile.Band29
-import DHK4.Profile.Band30
-import DHK4.Profile.Band31
-import DHK4.Profile.Band32
-import DHK4.Profile.Band33
-import DHK4.Profile.Band34
+module
+
+public import DHK4.Cover.SmallDeficit
+public import DHK4.Profile.CheckSound
+public import DHK4.Profile.Band00
+public import DHK4.Profile.Band01
+public import DHK4.Profile.Band02
+public import DHK4.Profile.Band03
+public import DHK4.Profile.Band04
+public import DHK4.Profile.Band05
+public import DHK4.Profile.Band06
+public import DHK4.Profile.Band07
+public import DHK4.Profile.Band08
+public import DHK4.Profile.Band09
+public import DHK4.Profile.Band10
+public import DHK4.Profile.Band11
+public import DHK4.Profile.Band12
+public import DHK4.Profile.Band13
+public import DHK4.Profile.Band14
+public import DHK4.Profile.Band15
+public import DHK4.Profile.Band16
+public import DHK4.Profile.Band17
+public import DHK4.Profile.Band18
+public import DHK4.Profile.Band19
+public import DHK4.Profile.Band20
+public import DHK4.Profile.Band21
+public import DHK4.Profile.Band22
+public import DHK4.Profile.Band23
+public import DHK4.Profile.Band24
+public import DHK4.Profile.Band25
+public import DHK4.Profile.Band26
+public import DHK4.Profile.Band27
+public import DHK4.Profile.Band28
+public import DHK4.Profile.Band29
+public import DHK4.Profile.Band30
+public import DHK4.Profile.Band31
+public import DHK4.Profile.Band32
+public import DHK4.Profile.Band33
+public import DHK4.Profile.Band34
 
 /-! # The PROFILE rectangles, with no hypotheses. Written by `gen_band.py`. -/
+
+@[expose] public section
 
 namespace DHK4.Profile
 open DHK4.Cover DenseHalfK4Free

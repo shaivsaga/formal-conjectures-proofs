@@ -1,4 +1,8 @@
-import DHK4.Profile.CheckInt
+module
+
+public import DHK4.Profile.CheckInt
+
+@[expose] public section
 
 namespace DHK4.Profile
 open Ck

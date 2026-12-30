@@ -1,4 +1,8 @@
-import DHK4.Shoulder.JointSign
+module
+
+public import DHK4.Shoulder.JointSign
+
+@[expose] public section
 
 namespace DHK4.Shoulder
 

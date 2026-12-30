@@ -1,6 +1,10 @@
-import DHK4.Shoulder.Sound2
+module
+
+public import DHK4.Shoulder.Sound2
 
 /-! Soundness of checker version 2: floors, tree, rectangle. -/
+
+@[expose] public section
 
 namespace DHK4.Shoulder
 
@@ -278,7 +282,6 @@ theorem root_inC (hF : W.FailsStrict (cExt : ℝ)) (e0 e1 h0 h1 : ℤ)
   · change _ ≤ (((1 - val h0) ^ 2 / 3 : ℚ) : ℝ)
     push_cast
     linarith [w_clique W, pow_le_pow_left₀ ht.le ht1 2]
-
 
 /-- A checked version-2 certificate closes its rectangle. -/
 theorem rect_of_check2 (T : Cert2) (e0 e1 h0 h1 : ℤ)

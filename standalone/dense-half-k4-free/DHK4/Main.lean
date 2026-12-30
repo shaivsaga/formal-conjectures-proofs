@@ -1,15 +1,19 @@
-import DHK4.FinalJoin
-import DHK4.Cover.Box1Join
-import DHK4.Cover.Box2Join
-import DHK4.Cover.Box3Join
-import DHK4.Cover.Box4Join
-import DHK4.Cover.Box5Join
-import DHK4.Cover.Box6Join
-import DHK4.Shoulder.HShoulder
+module
+
+public import DHK4.FinalJoin
+public import DHK4.Cover.Box1Join
+public import DHK4.Cover.Box2Join
+public import DHK4.Cover.Box3Join
+public import DHK4.Cover.Box4Join
+public import DHK4.Cover.Box5Join
+public import DHK4.Cover.Box6Join
+public import DHK4.Shoulder.HShoulder
 
 /-!
 # Complete, zero-hypothesis proof of DenseHalfK4Free (425/6498)
 -/
+
+@[expose] public section
 
 namespace DHK4
 

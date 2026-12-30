@@ -1,6 +1,10 @@
 
-import DHK4.Cover.HighEdge
-import DHK4.Cover.Edge
+module
+
+public import DHK4.Cover.HighEdge
+public import DHK4.Cover.Edge
+
+@[expose] public section
 
 set_option linter.unusedSimpArgs false
 set_option linter.unnecessarySeqFocus false
@@ -18,7 +22,6 @@ noncomputable def high (v : Fin k) : ℝ :=
 noncomputable def excess (v : Fin k) : ℝ := high W v * (W.deg v - 1 / 2)
 
 noncomputable def T (v : Fin k) : ℝ := nb W.G (excess W) v
-
 
 theorem high_zero (v : Fin k) (h : W.deg v < 1 / 2) : high W v = 0 := by
   unfold high
@@ -78,7 +81,6 @@ theorem sum_high_degH : ∑ v, high W v * degH W v = 2 * W.wMass := by
   unfold ee
   simp_rw [nb_high]
   ring
-
 
 theorem phi_term_nonneg (B : Bounds) (φ : ℝ → ℝ)
     (hB : InBounds W B)
@@ -172,7 +174,7 @@ theorem phi_term_nonneg (B : Bounds) (φ : ℝ → ℝ)
     apply Finset.sum_congr rfl
     intro u hu
     by_cases hvu : W.G.Adj v u <;> simp [hvu]
-    <;> ring
+    ring
   have hsum : 2 * (∑ v, a v * nb W.G q v) =
       ∑ v, ∑ u, if W.G.Adj v u then q v * q u *
         (φ (2 * (degH W v - (W.deg v - 1 / 2)) +

@@ -1,7 +1,11 @@
-import DHK4.Shoulder.Flo3
+module
+
+public import DHK4.Shoulder.Flo3
 
 /-! A sharper bound for the mean inner degree: if `d(I) ≤ i² + V + π i` with `π < 0` for every
 independent low `I` of mass `i`, then `Σ_J d_J² ≤ Σ_J d_J d_L` forces `mean ≤ V / (-π)`. -/
+
+@[expose] public section
 
 namespace DHK4.Shoulder
 
@@ -139,7 +143,6 @@ theorem ind_bound4 (hF : W.FailsStrict (cExt : ℝ)) (he : 0 < eps W) (hl : 1 / 
     have : ρ * ∑ v, I v * degL W v ≤ ρ * f i := by
       rcases h with h | h <;> linarith
     exact le_of_mul_le_mul_left this hρ0
-
 
 /-- `balCoef` with the extra term `ρ i²`. -/
 def bal4 (C : Cell) (V pi i2 e d : ℚ) : Fin 10 → ℚ :=

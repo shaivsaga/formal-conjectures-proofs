@@ -1,6 +1,11 @@
-import H0Region.CellTree
+module
+
+public import H0Region.CellTree
 
 /-! # Certificate of one `λ`-interval: both regimes of the threshold `q` (core Lean only) -/
+
+@[expose] public section
+
 namespace DenseHalfK4Free.H0R.Cell
 
 /-- Numbers have unit `2^-20`. `t1`: threshold exactly `q1`, `j ≤ js`. `t2`: `j = js` and `q` runs through consecutive

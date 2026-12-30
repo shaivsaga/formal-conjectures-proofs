@@ -1,6 +1,10 @@
-import DHK4.Profile.PhiNonpos
+module
+
+public import DHK4.Profile.PhiNonpos
 
 /-! # The PROFILE cell theorem: scalar conditions and `Φ > 0` on a cell refute every graph in it -/
+
+@[expose] public section
 
 namespace DHK4.Profile
 open DenseHalfK4Free DHK4.Cover DHK4.Cover.Parts DHK4.Shoulder

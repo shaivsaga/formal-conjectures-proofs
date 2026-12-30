@@ -1,6 +1,10 @@
-import DHK4.Cover.WalkTail
+module
+
+public import DHK4.Cover.WalkTail
 
 /-! # The deletion estimates (20) -/
+
+@[expose] public section
 
 namespace DHK4.Cover.Walk
 open DenseHalfK4Free

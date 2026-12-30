@@ -1,4 +1,8 @@
-import DHK4.Cover.SignHelpers
+module
+
+public import DHK4.Cover.SignHelpers
+
+@[expose] public section
 
 set_option linter.unusedSimpArgs false
 set_option linter.unnecessarySeqFocus false

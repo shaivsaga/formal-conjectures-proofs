@@ -1,4 +1,9 @@
-import DHK4.Cover.CovHyb
+module
+
+public import DHK4.Cover.CovHyb
+
+@[expose] public section
+
 set_option maxRecDepth 100000
 
 namespace DHK4.Cover.Cov.B3_21_R

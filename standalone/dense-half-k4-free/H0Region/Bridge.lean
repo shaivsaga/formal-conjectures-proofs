@@ -1,6 +1,10 @@
-import H0Region.BridgeQuad
+module
+
+public import H0Region.BridgeQuad
 
 /-! # The bridge over one ring edge, on a real weighted graph -/
+
+@[expose] public section
 
 namespace DenseHalfK4Free
 namespace H0R

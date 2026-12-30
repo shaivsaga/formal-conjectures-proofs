@@ -1,7 +1,11 @@
-import DHK4.Shoulder.Cover3
-import DHK4.Shoulder.Sound2B
+module
+
+public import DHK4.Shoulder.Cover3
+public import DHK4.Shoulder.Sound2B
 
 /-! The affine bound for the degree integral with the cover regime extended past mass `a`. -/
+
+@[expose] public section
 
 namespace DHK4.Shoulder
 
@@ -220,6 +224,5 @@ theorem floOK3_sound (hF : W.FailsStrict (cExt : ℝ)) {C : Cell} {s : ℚ} {f :
   · rw [h4, Rat.cast_zero]
     unfold missM
     linarith [degL_le_lam W y]
-
 
 end DHK4.Shoulder

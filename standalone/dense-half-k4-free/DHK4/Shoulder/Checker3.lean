@@ -1,8 +1,12 @@
-import DHK4.Shoulder.Box
-import DHK4.Shoulder.Flo3
+module
+
+public import DHK4.Shoulder.Box
+public import DHK4.Shoulder.Flo3
 
 /-! Checker, version 3: sign leaves with the saving at constant scale `f` (`HalfPath`, `Save3`).
 All polynomial work is done with integers; `D = 10^6`, `F = 151 / 12996`. Computation only. -/
+
+@[expose] public section
 
 namespace DHK4.Shoulder
 

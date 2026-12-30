@@ -1,5 +1,9 @@
-import DHK4.Shoulder.Piece_54000_59000_680000_700000_0
-import DHK4.Shoulder.Piece_54000_59000_680000_700000_1
+module
+
+public import DHK4.Shoulder.Piece_54000_59000_680000_700000_0
+public import DHK4.Shoulder.Piece_54000_59000_680000_700000_1
+
+@[expose] public section
 
 namespace DHK4.Shoulder
 

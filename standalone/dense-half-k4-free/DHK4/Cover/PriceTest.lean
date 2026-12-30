@@ -1,6 +1,10 @@
-import DHK4.Shoulder.CoverFloor
+module
+
+public import DHK4.Shoulder.CoverFloor
 
 /-! # The price test, UPPER_PROOF section 3 -/
+
+@[expose] public section
 
 namespace DHK4.Cover
 open DenseHalfK4Free DHK4.Cover.Parts DHK4.Shoulder

@@ -1,6 +1,10 @@
-import H0Region.CellReal
+module
+
+public import H0Region.CellReal
 
 /-! # Soundness of the leaf test over `ℝ`: ring edge mass, bridge condition, spectral constants, slopes -/
+
+@[expose] public section
 
 namespace DenseHalfK4Free.H0R.Cell
 

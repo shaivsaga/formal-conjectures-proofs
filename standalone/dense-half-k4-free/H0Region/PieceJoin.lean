@@ -1,6 +1,11 @@
-import H0Region.PieceSyntax
+module
+
+public import H0Region.PieceSyntax
 
 /-! # Joining subtree lemmas with every coordinate explicit, so that no tree is unfolded while elaborating -/
+
+@[expose] public section
+
 namespace DenseHalfK4Free.H0R.Cell
 
 variable {r : Row Dy} {h0 h1 j0 j1 d0 d1 b0 b1 g0 g1 : Dy} {m : Nat} {a b : Tree}

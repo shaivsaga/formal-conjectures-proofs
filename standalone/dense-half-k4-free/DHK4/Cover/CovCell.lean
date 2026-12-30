@@ -1,8 +1,12 @@
-import DHK4.Cover.CovDefs
-import DHK4.Cover.RootDegree
-import DHK4.Cover.CoverPrice
+module
+
+public import DHK4.Cover.CovDefs
+public import DHK4.Cover.RootDegree
+public import DHK4.Cover.CoverPrice
 
 /-! # What a cell says about a graph in it -/
+
+@[expose] public section
 
 namespace DHK4.Cover.Cov
 open DenseHalfK4Free DHK4.Cover DHK4.Cover.Parts DHK4.Shoulder

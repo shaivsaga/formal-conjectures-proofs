@@ -1,8 +1,10 @@
-import BSharpCap.TheoremLClosed
-import DHK4.E0Ends
-import DHK4.Defs
-import DHK4.Profile.BandTop
-import DHK4.Profile.BandRect
+module
+
+public import BSharpCap.TheoremLClosed
+public import DHK4.E0Ends
+public import DHK4.Defs
+public import DHK4.Profile.BandTop
+public import DHK4.Profile.BandRect
 
 /-!
 # Final join for DenseHalfK4Free
@@ -13,6 +15,8 @@ rectangle for the remaining shoulder range.  Once those hypotheses are
 replaced by their checked certificates, this file performs only guillotine
 joins and the upstream bridge.
 -/
+
+@[expose] public section
 
 namespace DHK4
 

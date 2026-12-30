@@ -1,8 +1,12 @@
-import DHK4.Cover.CovPoly
+module
+
+public import DHK4.Cover.CovPoly
 
 /-! # Sign leaves of the COVER checker: integer tests and what they say about real numbers
 
 Lengths are integers in units `10⁻⁶`; `G, K, γ`, savings and roots are in units `10⁻¹²`. -/
+
+@[expose] public section
 
 namespace DHK4.Cover.Cov
 open DHK4.Profile.Ck

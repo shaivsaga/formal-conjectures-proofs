@@ -1,6 +1,10 @@
-import DHK4.Shoulder.DegCap
+module
+
+public import DHK4.Shoulder.DegCap
 
 /-! Version 7 = version 6 plus leaves whose missed-mass floor comes from `deg_cap`. -/
+
+@[expose] public section
 
 namespace DHK4.Shoulder
 

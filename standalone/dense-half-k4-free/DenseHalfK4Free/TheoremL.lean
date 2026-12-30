@@ -1,4 +1,6 @@
-import DenseHalfK4Free.LowData
+module
+
+public import DenseHalfK4Free.LowData
 
 /-!
 # Theorem L, `m ∈ [1700/3249, 131/250]`, reduced to the one-vertex statement `BSharp`
@@ -7,6 +9,8 @@ Step 1 (both cap tables, all 92 pieces) and the pieces that follow from caps 1 a
 one vertex above its table cap already yields a balanced split with both sides `≤ c`. On paper this is Theorem B#
 (which uses T1 through `K* ≤ F̂`) plus the interval run `bv.cpp`. It is **not** proved in Lean.
 -/
+
+@[expose] public section
 
 namespace DenseHalfK4Free
 

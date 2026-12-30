@@ -1,4 +1,8 @@
-import DHK4.Cover.Supply
+module
+
+public import DHK4.Cover.Supply
+
+@[expose] public section
 
 namespace DHK4.Cover
 
@@ -113,7 +117,5 @@ theorem high_half_avg_gen : HighHalfAvgGenSpec := by
     _ ≤ (j ^ 2 / 4 + j / (2 * (1 / 2 - j)) * (∑ v, y v * f v)) + ee W.G y +
         (j * (1 / 2 - j) - ∑ v, y v * f v) := by nlinarith [hxp, hcross]
     _ ≤ j / 2 - 3 * j ^ 2 / 4 + ee W.G y := by nlinarith
-
-
 
 end DHK4.Cover

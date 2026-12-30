@@ -1,8 +1,12 @@
-import DHK4.Shoulder.Sound6
+module
+
+public import DHK4.Shoulder.Sound6
 
 /-! Third floor for the missed mass. On a low vertex the low degree plus the gap is `ω = 1/2 - d_H ≥ a`.
 Averaging the bounds for `∫_I ω` over the neighbourhoods inside `J = N(y) ∩ L` shows that the deficit
 `δ = ω - a` sits on vertices with almost no neighbours in `J`; this caps `2 e(J)`. -/
+
+@[expose] public section
 
 namespace DHK4.Shoulder
 

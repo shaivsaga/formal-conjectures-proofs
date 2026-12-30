@@ -1,4 +1,9 @@
-import DHK4.Cover.CovHyb
+module
+
+public import DHK4.Cover.CovHyb
+
+@[expose] public section
+
 set_option maxRecDepth 100000
 
 /-! COVER tile, low mass [526000, 526250], excess density [53250, 54062], in units 10⁻⁶. Written by `emit.py`. -/

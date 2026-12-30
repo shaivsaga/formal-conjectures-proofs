@@ -1,6 +1,10 @@
-import H0Region.Part
+module
+
+public import H0Region.Part
 
 /-! # The master inequality: what failure of every balanced split implies -/
+
+@[expose] public section
 
 namespace DenseHalfK4Free
 namespace H0R

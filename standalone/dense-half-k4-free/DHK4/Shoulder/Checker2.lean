@@ -1,7 +1,11 @@
-import DHK4.Shoulder.Checker
+module
+
+public import DHK4.Shoulder.Checker
 
 /-! Checker, version 2: missed-mass floor, quadratic cut, `ξ ≥ 0`, floor for `Q ≤ 0`,
 adjustable halving depth. Computation only. -/
+
+@[expose] public section
 
 namespace DHK4.Shoulder
 

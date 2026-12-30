@@ -1,7 +1,11 @@
-import DHK4.Profile.PhiNonpos
-import DHK4.Shoulder.LowDeficit
+module
+
+public import DHK4.Profile.PhiNonpos
+public import DHK4.Shoulder.LowDeficit
 
 /-! # The small deficit test, PROFILE section 2 (4) -/
+
+@[expose] public section
 
 namespace DHK4.Cover
 open DenseHalfK4Free DHK4.Cover.Parts DHK4.Shoulder

@@ -1,203 +1,207 @@
-import DHK4.FinalJoin
-import DHK4.Cover.CovSound
-import DHK4.Cover.B2_000
-import DHK4.Cover.B2_001
-import DHK4.Cover.B2_002
-import DHK4.Cover.B2_003
-import DHK4.Cover.B2_004
-import DHK4.Cover.B2_005
-import DHK4.Cover.B2_006
-import DHK4.Cover.B2_007
-import DHK4.Cover.B2_008
-import DHK4.Cover.B2_009
-import DHK4.Cover.B2_010
-import DHK4.Cover.B2_011
-import DHK4.Cover.B2_012
-import DHK4.Cover.B2_013
-import DHK4.Cover.B2_014
-import DHK4.Cover.B2_015
-import DHK4.Cover.B2_016
-import DHK4.Cover.B2_017
-import DHK4.Cover.B2_018
-import DHK4.Cover.B2_019
-import DHK4.Cover.B2_020
-import DHK4.Cover.B2_021
-import DHK4.Cover.B2_022
-import DHK4.Cover.B2_023
-import DHK4.Cover.B2_024
-import DHK4.Cover.B2_025
-import DHK4.Cover.B2_026
-import DHK4.Cover.B2_027
-import DHK4.Cover.B2_028
-import DHK4.Cover.B2_029
-import DHK4.Cover.B2_030
-import DHK4.Cover.B2_031
-import DHK4.Cover.B2_032
-import DHK4.Cover.B2_033
-import DHK4.Cover.B2_034
-import DHK4.Cover.B2_035
-import DHK4.Cover.B2_036
-import DHK4.Cover.B2_037
-import DHK4.Cover.B2_038
-import DHK4.Cover.B2_039
-import DHK4.Cover.B2_040
-import DHK4.Cover.B2_041
-import DHK4.Cover.B2_042
-import DHK4.Cover.B2_043
-import DHK4.Cover.B2_044
-import DHK4.Cover.B2_045
-import DHK4.Cover.B2_046
-import DHK4.Cover.B2_047
-import DHK4.Cover.B2_048
-import DHK4.Cover.B2_049
-import DHK4.Cover.B2_050
-import DHK4.Cover.B2_051
-import DHK4.Cover.B2_052
-import DHK4.Cover.B2_053
-import DHK4.Cover.B2_054
-import DHK4.Cover.B2_055
-import DHK4.Cover.B2_056
-import DHK4.Cover.B2_057
-import DHK4.Cover.B2_058
-import DHK4.Cover.B2_059
-import DHK4.Cover.B2_060
-import DHK4.Cover.B2_061
-import DHK4.Cover.B2_062
-import DHK4.Cover.B2_063
-import DHK4.Cover.B2_064
-import DHK4.Cover.B2_065
-import DHK4.Cover.B2_066
-import DHK4.Cover.B2_067
-import DHK4.Cover.B2_068
-import DHK4.Cover.B2_069
-import DHK4.Cover.B2_070
-import DHK4.Cover.B2_071
-import DHK4.Cover.B2_072
-import DHK4.Cover.B2_073
-import DHK4.Cover.B2_074
-import DHK4.Cover.B2_075
-import DHK4.Cover.B2_076
-import DHK4.Cover.B2_077
-import DHK4.Cover.B2_078
-import DHK4.Cover.B2_079
-import DHK4.Cover.B2_080
-import DHK4.Cover.B2_081
-import DHK4.Cover.B2_082
-import DHK4.Cover.B2_083
-import DHK4.Cover.B2_084
-import DHK4.Cover.B2_085
-import DHK4.Cover.B2_086
-import DHK4.Cover.B2_087
-import DHK4.Cover.B2_088
-import DHK4.Cover.B2_089
-import DHK4.Cover.B2_090
-import DHK4.Cover.B2_091
-import DHK4.Cover.B2_092
-import DHK4.Cover.B2_093
-import DHK4.Cover.B2_094
-import DHK4.Cover.B2_095
-import DHK4.Cover.B2_096
-import DHK4.Cover.B2_097
-import DHK4.Cover.B2_098
-import DHK4.Cover.B2_099
-import DHK4.Cover.B2_100
-import DHK4.Cover.B2_101
-import DHK4.Cover.B2_102
-import DHK4.Cover.B2_103
-import DHK4.Cover.B2_104
-import DHK4.Cover.B2_105
-import DHK4.Cover.B2_106
-import DHK4.Cover.B2_107
-import DHK4.Cover.B2_108
-import DHK4.Cover.B2_109
-import DHK4.Cover.B2_110
-import DHK4.Cover.B2_111
-import DHK4.Cover.B2_112
-import DHK4.Cover.B2_113
-import DHK4.Cover.B2_114
-import DHK4.Cover.B2_115
-import DHK4.Cover.B2_116
-import DHK4.Cover.B2_117
-import DHK4.Cover.B2_118
-import DHK4.Cover.B2_119
-import DHK4.Cover.B2_120
-import DHK4.Cover.B2_121
-import DHK4.Cover.B2_122
-import DHK4.Cover.B2_123
-import DHK4.Cover.B2_124
-import DHK4.Cover.B2_125
-import DHK4.Cover.B2_126
-import DHK4.Cover.B2_127
-import DHK4.Cover.B2_128
-import DHK4.Cover.B2_129
-import DHK4.Cover.B2_130
-import DHK4.Cover.B2_131
-import DHK4.Cover.B2_132
-import DHK4.Cover.B2_133
-import DHK4.Cover.B2_134
-import DHK4.Cover.B2_135
-import DHK4.Cover.B2_136
-import DHK4.Cover.B2_137
-import DHK4.Cover.B2_138
-import DHK4.Cover.B2_139
-import DHK4.Cover.B2_140
-import DHK4.Cover.B2_141
-import DHK4.Cover.B2_142
-import DHK4.Cover.B2_143
-import DHK4.Cover.B2_144
-import DHK4.Cover.B2_145
-import DHK4.Cover.B2_146
-import DHK4.Cover.B2_147
-import DHK4.Cover.B2_148
-import DHK4.Cover.B2_149
-import DHK4.Cover.B2_150
-import DHK4.Cover.B2_151
-import DHK4.Cover.B2_152
-import DHK4.Cover.B2_153
-import DHK4.Cover.B2_154
-import DHK4.Cover.B2_155
-import DHK4.Cover.B2_156
-import DHK4.Cover.B2_157
-import DHK4.Cover.B2_158
-import DHK4.Cover.B2_159
-import DHK4.Cover.B2_160
-import DHK4.Cover.B2_161
-import DHK4.Cover.B2_162
-import DHK4.Cover.B2_163
-import DHK4.Cover.B2_164
-import DHK4.Cover.B2_165
-import DHK4.Cover.B2_166
-import DHK4.Cover.B2_167
-import DHK4.Cover.B2_168
-import DHK4.Cover.B2_169
-import DHK4.Cover.B2_170
-import DHK4.Cover.B2_171
-import DHK4.Cover.B2_172
-import DHK4.Cover.B2_173
-import DHK4.Cover.B2_174
-import DHK4.Cover.B2_175
-import DHK4.Cover.B2_176
-import DHK4.Cover.B2_177
-import DHK4.Cover.B2_178
-import DHK4.Cover.B2_179
-import DHK4.Cover.B2_180
-import DHK4.Cover.B2_181
-import DHK4.Cover.B2_182
-import DHK4.Cover.B2_183
-import DHK4.Cover.B2_184
-import DHK4.Cover.B2_185
-import DHK4.Cover.B2_186
-import DHK4.Cover.B2_187
-import DHK4.Cover.B2_188
-import DHK4.Cover.B2_189
-import DHK4.Cover.B2_190
-import DHK4.Cover.B2_191
-import DHK4.Cover.B2_192
-import DHK4.Cover.B2_193
-import DHK4.Cover.B2_194
-import DHK4.Cover.B2_195
+module
+
+public import DHK4.FinalJoin
+public import DHK4.Cover.CovSound
+public import DHK4.Cover.B2_000
+public import DHK4.Cover.B2_001
+public import DHK4.Cover.B2_002
+public import DHK4.Cover.B2_003
+public import DHK4.Cover.B2_004
+public import DHK4.Cover.B2_005
+public import DHK4.Cover.B2_006
+public import DHK4.Cover.B2_007
+public import DHK4.Cover.B2_008
+public import DHK4.Cover.B2_009
+public import DHK4.Cover.B2_010
+public import DHK4.Cover.B2_011
+public import DHK4.Cover.B2_012
+public import DHK4.Cover.B2_013
+public import DHK4.Cover.B2_014
+public import DHK4.Cover.B2_015
+public import DHK4.Cover.B2_016
+public import DHK4.Cover.B2_017
+public import DHK4.Cover.B2_018
+public import DHK4.Cover.B2_019
+public import DHK4.Cover.B2_020
+public import DHK4.Cover.B2_021
+public import DHK4.Cover.B2_022
+public import DHK4.Cover.B2_023
+public import DHK4.Cover.B2_024
+public import DHK4.Cover.B2_025
+public import DHK4.Cover.B2_026
+public import DHK4.Cover.B2_027
+public import DHK4.Cover.B2_028
+public import DHK4.Cover.B2_029
+public import DHK4.Cover.B2_030
+public import DHK4.Cover.B2_031
+public import DHK4.Cover.B2_032
+public import DHK4.Cover.B2_033
+public import DHK4.Cover.B2_034
+public import DHK4.Cover.B2_035
+public import DHK4.Cover.B2_036
+public import DHK4.Cover.B2_037
+public import DHK4.Cover.B2_038
+public import DHK4.Cover.B2_039
+public import DHK4.Cover.B2_040
+public import DHK4.Cover.B2_041
+public import DHK4.Cover.B2_042
+public import DHK4.Cover.B2_043
+public import DHK4.Cover.B2_044
+public import DHK4.Cover.B2_045
+public import DHK4.Cover.B2_046
+public import DHK4.Cover.B2_047
+public import DHK4.Cover.B2_048
+public import DHK4.Cover.B2_049
+public import DHK4.Cover.B2_050
+public import DHK4.Cover.B2_051
+public import DHK4.Cover.B2_052
+public import DHK4.Cover.B2_053
+public import DHK4.Cover.B2_054
+public import DHK4.Cover.B2_055
+public import DHK4.Cover.B2_056
+public import DHK4.Cover.B2_057
+public import DHK4.Cover.B2_058
+public import DHK4.Cover.B2_059
+public import DHK4.Cover.B2_060
+public import DHK4.Cover.B2_061
+public import DHK4.Cover.B2_062
+public import DHK4.Cover.B2_063
+public import DHK4.Cover.B2_064
+public import DHK4.Cover.B2_065
+public import DHK4.Cover.B2_066
+public import DHK4.Cover.B2_067
+public import DHK4.Cover.B2_068
+public import DHK4.Cover.B2_069
+public import DHK4.Cover.B2_070
+public import DHK4.Cover.B2_071
+public import DHK4.Cover.B2_072
+public import DHK4.Cover.B2_073
+public import DHK4.Cover.B2_074
+public import DHK4.Cover.B2_075
+public import DHK4.Cover.B2_076
+public import DHK4.Cover.B2_077
+public import DHK4.Cover.B2_078
+public import DHK4.Cover.B2_079
+public import DHK4.Cover.B2_080
+public import DHK4.Cover.B2_081
+public import DHK4.Cover.B2_082
+public import DHK4.Cover.B2_083
+public import DHK4.Cover.B2_084
+public import DHK4.Cover.B2_085
+public import DHK4.Cover.B2_086
+public import DHK4.Cover.B2_087
+public import DHK4.Cover.B2_088
+public import DHK4.Cover.B2_089
+public import DHK4.Cover.B2_090
+public import DHK4.Cover.B2_091
+public import DHK4.Cover.B2_092
+public import DHK4.Cover.B2_093
+public import DHK4.Cover.B2_094
+public import DHK4.Cover.B2_095
+public import DHK4.Cover.B2_096
+public import DHK4.Cover.B2_097
+public import DHK4.Cover.B2_098
+public import DHK4.Cover.B2_099
+public import DHK4.Cover.B2_100
+public import DHK4.Cover.B2_101
+public import DHK4.Cover.B2_102
+public import DHK4.Cover.B2_103
+public import DHK4.Cover.B2_104
+public import DHK4.Cover.B2_105
+public import DHK4.Cover.B2_106
+public import DHK4.Cover.B2_107
+public import DHK4.Cover.B2_108
+public import DHK4.Cover.B2_109
+public import DHK4.Cover.B2_110
+public import DHK4.Cover.B2_111
+public import DHK4.Cover.B2_112
+public import DHK4.Cover.B2_113
+public import DHK4.Cover.B2_114
+public import DHK4.Cover.B2_115
+public import DHK4.Cover.B2_116
+public import DHK4.Cover.B2_117
+public import DHK4.Cover.B2_118
+public import DHK4.Cover.B2_119
+public import DHK4.Cover.B2_120
+public import DHK4.Cover.B2_121
+public import DHK4.Cover.B2_122
+public import DHK4.Cover.B2_123
+public import DHK4.Cover.B2_124
+public import DHK4.Cover.B2_125
+public import DHK4.Cover.B2_126
+public import DHK4.Cover.B2_127
+public import DHK4.Cover.B2_128
+public import DHK4.Cover.B2_129
+public import DHK4.Cover.B2_130
+public import DHK4.Cover.B2_131
+public import DHK4.Cover.B2_132
+public import DHK4.Cover.B2_133
+public import DHK4.Cover.B2_134
+public import DHK4.Cover.B2_135
+public import DHK4.Cover.B2_136
+public import DHK4.Cover.B2_137
+public import DHK4.Cover.B2_138
+public import DHK4.Cover.B2_139
+public import DHK4.Cover.B2_140
+public import DHK4.Cover.B2_141
+public import DHK4.Cover.B2_142
+public import DHK4.Cover.B2_143
+public import DHK4.Cover.B2_144
+public import DHK4.Cover.B2_145
+public import DHK4.Cover.B2_146
+public import DHK4.Cover.B2_147
+public import DHK4.Cover.B2_148
+public import DHK4.Cover.B2_149
+public import DHK4.Cover.B2_150
+public import DHK4.Cover.B2_151
+public import DHK4.Cover.B2_152
+public import DHK4.Cover.B2_153
+public import DHK4.Cover.B2_154
+public import DHK4.Cover.B2_155
+public import DHK4.Cover.B2_156
+public import DHK4.Cover.B2_157
+public import DHK4.Cover.B2_158
+public import DHK4.Cover.B2_159
+public import DHK4.Cover.B2_160
+public import DHK4.Cover.B2_161
+public import DHK4.Cover.B2_162
+public import DHK4.Cover.B2_163
+public import DHK4.Cover.B2_164
+public import DHK4.Cover.B2_165
+public import DHK4.Cover.B2_166
+public import DHK4.Cover.B2_167
+public import DHK4.Cover.B2_168
+public import DHK4.Cover.B2_169
+public import DHK4.Cover.B2_170
+public import DHK4.Cover.B2_171
+public import DHK4.Cover.B2_172
+public import DHK4.Cover.B2_173
+public import DHK4.Cover.B2_174
+public import DHK4.Cover.B2_175
+public import DHK4.Cover.B2_176
+public import DHK4.Cover.B2_177
+public import DHK4.Cover.B2_178
+public import DHK4.Cover.B2_179
+public import DHK4.Cover.B2_180
+public import DHK4.Cover.B2_181
+public import DHK4.Cover.B2_182
+public import DHK4.Cover.B2_183
+public import DHK4.Cover.B2_184
+public import DHK4.Cover.B2_185
+public import DHK4.Cover.B2_186
+public import DHK4.Cover.B2_187
+public import DHK4.Cover.B2_188
+public import DHK4.Cover.B2_189
+public import DHK4.Cover.B2_190
+public import DHK4.Cover.B2_191
+public import DHK4.Cover.B2_192
+public import DHK4.Cover.B2_193
+public import DHK4.Cover.B2_194
+public import DHK4.Cover.B2_195
 
 /-! Exact `DHK4.CoverBox2` from the 196 verified Box2 tiles via `CovSound.cov_sound`. -/
+
+@[expose] public section
 
 namespace DHK4.Cover.Cov
 

@@ -1,4 +1,8 @@
-import DHK4.Cover.CoordParts
+module
+
+public import DHK4.Cover.CoordParts
+
+@[expose] public section
 
 namespace DHK4.Cover
 open DenseHalfK4Free Parts

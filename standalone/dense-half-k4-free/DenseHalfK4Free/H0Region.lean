@@ -16,7 +16,11 @@
   - Exact rational `D0 = λ*(1 - λ) - v` monotonicity check for `λ ≥ 1/2` matching `h0region.h`.
 -/
 
-import DenseHalfK4Free.Core
+module
+
+public import DenseHalfK4Free.Core
+
+@[expose] public section
 
 namespace DenseHalfK4Free
 

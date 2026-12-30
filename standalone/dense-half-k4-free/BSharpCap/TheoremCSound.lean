@@ -1,4 +1,6 @@
-import BSharpCap.BSharpSound
+module
+
+public import BSharpCap.BSharpSound
 
 /-!
 # Theorem C for finite weighted K4-free graphs
@@ -7,6 +9,8 @@ import BSharpCap.BSharpSound
 the splits put weight `α` on `A`, `θ` on `C \ A`, `p` on `Z`. The paper uses the two one-parameter families `θ = 0` and `α = 1`; here all
 `α, θ, p` of total mass `1/2` are allowed. Only Mantel is used.
 -/
+
+@[expose] public section
 
 namespace DenseHalfK4Free
 namespace Cap

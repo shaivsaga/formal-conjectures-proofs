@@ -1,6 +1,10 @@
-import DHK4.Shoulder.SoundA
+module
+
+public import DHK4.Shoulder.SoundA
 
 /-! Soundness of the cover floors and of the sign leaf. -/
+
+@[expose] public section
 
 namespace DHK4.Shoulder
 

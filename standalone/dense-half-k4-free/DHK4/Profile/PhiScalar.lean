@@ -1,6 +1,10 @@
-import DHK4.Profile.TBounds
+module
+
+public import DHK4.Profile.TBounds
 
 /-! # The matching upper bounds (8) at one high vertex, PROFILE section 4 -/
+
+@[expose] public section
 
 namespace DHK4.Profile
 open DHK4.Cover

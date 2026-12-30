@@ -1,7 +1,11 @@
-import H0Region.Region
-import DenseHalfK4Free.H0Region
+module
+
+public import H0Region.Region
+public import DenseHalfK4Free.H0Region
 
 /-! # The H0-region checker: slabs, coverage, and the whole-box `R`-leaf rule -/
+
+@[expose] public section
 
 namespace DenseHalfK4Free.H0R.Cell
 

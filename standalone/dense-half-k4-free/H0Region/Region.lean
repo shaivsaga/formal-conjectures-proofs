@@ -1,7 +1,11 @@
-import H0Region.CellFinal
-import H0Region.PieceDefs
+module
+
+public import H0Region.CellFinal
+public import H0Region.PieceDefs
 
 /-! # The H0-region theorem from accepted pieces -/
+
+@[expose] public section
 
 namespace DenseHalfK4Free.H0R.Cell
 

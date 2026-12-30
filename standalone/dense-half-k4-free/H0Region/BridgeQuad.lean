@@ -1,6 +1,10 @@
-import H0Region.Vec
+module
+
+public import H0Region.Vec
 
 /-! # The bridge quadratic: all missing hub mass is credited, not only the part over the two neighbourhoods -/
+
+@[expose] public section
 
 namespace DenseHalfK4Free
 namespace H0R

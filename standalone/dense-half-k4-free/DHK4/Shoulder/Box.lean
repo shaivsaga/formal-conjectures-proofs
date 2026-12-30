@@ -1,7 +1,11 @@
-import DHK4.Shoulder.PolyPos
+module
+
+public import DHK4.Shoulder.PolyPos
 
 /-! Polynomials with natural coefficients on boxes. A signed polynomial is a difference `P - N`;
 the kernel only sees `Nat` operations. Generated text, see `box_gen` in the seat folder. -/
+
+@[expose] public section
 
 namespace DHK4.Shoulder
 

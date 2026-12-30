@@ -1,6 +1,10 @@
-import DHK4.Cover.Bounds
+module
+
+public import DHK4.Cover.Bounds
 
 /-! # Weighted edge calculus for the walk: two-graph profiles, neighbourhood profiles -/
+
+@[expose] public section
 
 namespace DHK4.Cover.Walk
 open DenseHalfK4Free

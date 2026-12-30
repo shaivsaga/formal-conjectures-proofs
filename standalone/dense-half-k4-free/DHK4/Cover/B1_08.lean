@@ -1,4 +1,9 @@
-import DHK4.Cover.CovSound
+module
+
+public import DHK4.Cover.CovSound
+
+@[expose] public section
+
 set_option maxRecDepth 100000
 
 /-! COVER tile, low mass [516500, 519000], excess density [100000, 112800], in units 10⁻⁶. Written by `emit.py`. -/

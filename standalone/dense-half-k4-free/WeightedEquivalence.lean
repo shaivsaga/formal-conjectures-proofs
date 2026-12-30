@@ -1,7 +1,9 @@
-import DHK4.Round34
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Topology.Order.Compact
-import Mathlib.Topology.Instances.Real.Lemmas
+module
+
+public import DHK4.Round34
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Topology.Instances.Real.Lemmas
 
 /-!
 # The asymptotic problem is equivalent to exact weighted bisection
@@ -10,6 +12,8 @@ A strict gap at integral weights would persist in arbitrarily large blow-ups.
 Compactness first turns the absence of a gap into attainment, then extends the
 result to nonnegative real weights. The converse uses two-sided rounding.
 -/
+
+@[expose] public section
 
 namespace Game7.Round4
 

@@ -1,9 +1,13 @@
-import DHK4.Shoulder.Glue
-import DHK4.Shoulder.Grid05
-import DHK4.Shoulder.Grid06
-import DHK4.Shoulder.Grid07
-import DHK4.Shoulder.RectCap
-import DHK4.Shoulder.V2_69000_74000_620000_640000
+module
+
+public import DHK4.Shoulder.Glue
+public import DHK4.Shoulder.Grid05
+public import DHK4.Shoulder.Grid06
+public import DHK4.Shoulder.Grid07
+public import DHK4.Shoulder.RectCap
+public import DHK4.Shoulder.V2_69000_74000_620000_640000
+
+@[expose] public section
 
 set_option maxRecDepth 100000
 

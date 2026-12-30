@@ -1,7 +1,11 @@
-import DHK4.Cover.Saving
-import DHK4.Cover.CoverPrice
+module
+
+public import DHK4.Cover.Saving
+public import DHK4.Cover.CoverPrice
 
 /-! # Admissible saving coefficients, UPPER_PROOF section 4 -/
+
+@[expose] public section
 
 namespace DHK4.Cover
 open DenseHalfK4Free DHK4.Cover.Parts DHK4.Shoulder DHK4.Cover.Walk

@@ -1,8 +1,12 @@
-import DHK4.Profile.MomentSpec
-import DHK4.Cover.Coords
-import DHK4.Shoulder.RootCap
+module
+
+public import DHK4.Profile.MomentSpec
+public import DHK4.Cover.Coords
+public import DHK4.Shoulder.RootCap
 
 /-! # The four lower bounds for the internal high cost, PROFILE section 2 -/
+
+@[expose] public section
 
 namespace DHK4.Profile
 open DenseHalfK4Free DHK4.Cover DHK4.Cover.Parts DHK4.Shoulder

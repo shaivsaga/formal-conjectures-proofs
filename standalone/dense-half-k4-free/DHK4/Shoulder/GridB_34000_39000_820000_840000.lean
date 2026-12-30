@@ -1,8 +1,12 @@
-import DHK4.Shoulder.Piece_34000_39000_820000_840000_0
-import DHK4.Shoulder.Piece_34000_39000_820000_840000_1
-import DHK4.Shoulder.Piece_34000_39000_820000_840000_2
-import DHK4.Shoulder.Piece_34000_39000_820000_840000_3
-import DHK4.Shoulder.Piece_34000_39000_820000_840000_4
+module
+
+public import DHK4.Shoulder.Piece_34000_39000_820000_840000_0
+public import DHK4.Shoulder.Piece_34000_39000_820000_840000_1
+public import DHK4.Shoulder.Piece_34000_39000_820000_840000_2
+public import DHK4.Shoulder.Piece_34000_39000_820000_840000_3
+public import DHK4.Shoulder.Piece_34000_39000_820000_840000_4
+
+@[expose] public section
 
 namespace DHK4.Shoulder
 

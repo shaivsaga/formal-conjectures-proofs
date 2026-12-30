@@ -1,7 +1,11 @@
-import DHK4.Profile.CtlSound
-import DHK4.GlobalBlueprint
+module
+
+public import DHK4.Profile.CtlSound
+public import DHK4.GlobalBlueprint
 
 /-! # Soundness of the integer PROFILE checker -/
+
+@[expose] public section
 
 namespace DHK4.Profile
 open DenseHalfK4Free DHK4.Cover DHK4.Shoulder

@@ -1,6 +1,10 @@
-import DHK4.Shoulder.Inner
+module
+
+public import DHK4.Shoulder.Inner
 
 /-! The saving in the neighbourhood of a high vertex (paper (18)), and cuts at high vertices. -/
+
+@[expose] public section
 
 namespace DHK4.Shoulder
 

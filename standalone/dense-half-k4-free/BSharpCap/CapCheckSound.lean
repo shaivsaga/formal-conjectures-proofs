@@ -1,5 +1,7 @@
-import BSharpCap.AffineSound
-import BSharpCap.TheoremCSound
+module
+
+public import BSharpCap.AffineSound
+public import BSharpCap.TheoremCSound
 
 /-!
 # Soundness of the cap checker, Theorem B# part
@@ -7,6 +9,10 @@ import BSharpCap.TheoremCSound
 `checkB` accepts a cap on a box of `(d, z)`. Then no weighted K4-free graph on which all splits fail has a vertex of that box with
 `S` above the cap. The conditions of Theorem B# are monotone in `S`, so they are checked on the cap itself.
 -/
+
+@[expose] public section
+
+set_option linter.unusedTactic false
 
 namespace DenseHalfK4Free
 namespace Cap

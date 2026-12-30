@@ -5,12 +5,12 @@ type: software
 authors:
   - family-names: Pattung
     given-names: Markus
-version: 0.1.0
-date-released: "2026-12-29"
+version: 0.2.0
+date-released: "2026-12-30"
 license: Apache-2.0
 repository-code: "https://github.com/shaivsaga/formal-conjectures-proofs"
 abstract: >-
-  Pure-kernel Lean 4 (v4.34.1) formal proof of Conjecture 2.3 of Buczek,
+  Pure-kernel Lean 4 (v4.35.0, module system) formal proof of Conjecture 2.3 of Buczek,
   Grzesik, and Kuc (arXiv:2611.07082), establishing that every K4-free graph
   on n vertices admits a balanced bipartition in which each part contains at
   most (425/6498 + eps) n^2 internal edges, using only the standard axioms

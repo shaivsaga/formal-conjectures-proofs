@@ -1,6 +1,10 @@
-import DHK4.Profile.MomentSpec
+module
+
+public import DHK4.Profile.MomentSpec
 
 /-! # PROFILE (6): the clique bound on `zH - P` gives `U' ≤ U` -/
+
+@[expose] public section
 
 namespace DHK4.Profile
 open DenseHalfK4Free DHK4.Cover
@@ -107,6 +111,5 @@ theorem weighted_profile_upper_proof : WeightedProfileUpperSpec := by
   rcases hz with rfl | hz
   · simpa using (clique_bound W (fun v => (hP v).1))
   · exact high_profile_upper_core W hP hSupp hz hw0
-
 
 end DHK4.Profile

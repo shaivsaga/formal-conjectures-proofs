@@ -1,6 +1,8 @@
-import Mathlib.Combinatorics.SimpleGraph.Clique
-import Mathlib.Combinatorics.SimpleGraph.Finite
-import Mathlib.Basic.Real.Basic
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.Clique
+public import Mathlib.Combinatorics.SimpleGraph.Finite
+public import Mathlib.Basic.Real.Basic
 import DHK4.Main
 
 /-!
@@ -9,6 +11,8 @@ import DHK4.Main
 Proves `Arxiv.«2611.07082».k4_free_balanced_bipartition` with constant `425 / 6498`,
 pure kernel proof, standard axioms `[propext, Classical.choice, Quot.sound]` only.
 -/
+
+@[expose] public section
 
 namespace Arxiv.«2611.07082»
 

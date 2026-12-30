@@ -1,9 +1,13 @@
-import DHK4.Profile.CtlSound
+module
+
+public import DHK4.Profile.CtlSound
 
 /-! # Positivity of two variable polynomials from integer samples
 
 A polynomial of degree `(6,3)` or `(3,2)` on the unit square is sampled on a grid, moved to Bernstein form with
 integer weights, and tested with integers. -/
+
+@[expose] public section
 
 namespace DHK4.Cover.Cov
 open DHK4.Profile.Ck

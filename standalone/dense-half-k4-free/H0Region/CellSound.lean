@@ -1,8 +1,12 @@
-import H0Region.CellReal3
-import H0Region.CellTree
-import H0Region.Build
+module
+
+public import H0Region.CellReal3
+public import H0Region.CellTree
+public import H0Region.Build
 
 /-! # Soundness of the executable checker on real weighted K4-free graphs -/
+
+@[expose] public section
 
 namespace DenseHalfK4Free.H0R.Cell
 

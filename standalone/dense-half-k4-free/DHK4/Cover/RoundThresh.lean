@@ -1,8 +1,12 @@
-import DHK4.Cover.Bounds
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+module
+
+public import DHK4.Cover.Bounds
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
 /-! # Threshold rounding: one threshold does at least as well as the average -/
+
+@[expose] public section
 
 namespace DHK4.Cover.Round
 open MeasureTheory

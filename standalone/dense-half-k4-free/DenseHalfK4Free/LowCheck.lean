@@ -1,4 +1,6 @@
-import DenseHalfK4Free.VertexCaps
+module
+
+public import DenseHalfK4Free.VertexCaps
 
 /-!
 # Theorem L, step 1: checker for the piecewise linear cap tables, with soundness
@@ -7,6 +9,8 @@ A table piece on `[d0, d1]` states the cap `S ≤ d (u0 + (u1 - u0) (d - d0) / (
 dual polynomial (multipliers `y3, al, be`) is negative at every vertex, against `theta_sum_nonneg`. For fixed `d` it is affine
 in `a ∈ [0, d]`, so each piece gives two quadratics in `d`, whose maxima are checked exactly.
 -/
+
+@[expose] public section
 
 namespace DenseHalfK4Free
 namespace Low

@@ -1,4 +1,6 @@
-import DenseHalfK4Free.Core
+module
+
+public import DenseHalfK4Free.Core
 
 /-!
 # Cover/Bounds.lean (C0 Frozen Interface)
@@ -7,6 +9,8 @@ Shared cell bounds, graph coordinates (`u, v, w, D, W, Q, tau, M, delta`), and `
 interface statements so Seats 1 (`C2` Walk), 2 (`C3` Dual), 3 (`C4` Edge+Check), and 5 (`C6` Shoulder)
 prove in parallel with ZERO `.olean` waits on each other.
 -/
+
+@[expose] public section
 
 namespace DHK4.Cover
 

@@ -1,56 +1,60 @@
-import DHK4.FinalJoin
-import DHK4.Cover.CovSound
-import DHK4.Cover.B5_00
-import DHK4.Cover.B5_01
-import DHK4.Cover.B5_02
-import DHK4.Cover.B5_03
-import DHK4.Cover.B5_04
-import DHK4.Cover.B5_05
-import DHK4.Cover.B5_06
-import DHK4.Cover.B5_07
-import DHK4.Cover.B5_08
-import DHK4.Cover.B5_09
-import DHK4.Cover.B5_10
-import DHK4.Cover.B5_11
-import DHK4.Cover.B5_12
-import DHK4.Cover.B5_13
-import DHK4.Cover.B5_14
-import DHK4.Cover.B5_15
-import DHK4.Cover.B5_16
-import DHK4.Cover.B5_17
-import DHK4.Cover.B5_18
-import DHK4.Cover.B5_19
-import DHK4.Cover.B5_20
-import DHK4.Cover.B5_21
-import DHK4.Cover.B5_22
-import DHK4.Cover.B5_23
-import DHK4.Cover.B5_24
-import DHK4.Cover.B5_25
-import DHK4.Cover.B5_26
-import DHK4.Cover.B5_27
-import DHK4.Cover.B5_28
-import DHK4.Cover.B5_29
-import DHK4.Cover.B5_30
-import DHK4.Cover.B5_31
-import DHK4.Cover.B5_32
-import DHK4.Cover.B5_33
-import DHK4.Cover.B5_34
-import DHK4.Cover.B5_35
-import DHK4.Cover.B5_36
-import DHK4.Cover.B5_37
-import DHK4.Cover.B5_38
-import DHK4.Cover.B5_39
-import DHK4.Cover.B5_40
-import DHK4.Cover.B5_41
-import DHK4.Cover.B5_42
-import DHK4.Cover.B5_43
-import DHK4.Cover.B5_44
-import DHK4.Cover.B5_45
-import DHK4.Cover.B5_46
-import DHK4.Cover.B5_47
-import DHK4.Cover.B5_48
+module
+
+public import DHK4.FinalJoin
+public import DHK4.Cover.CovSound
+public import DHK4.Cover.B5_00
+public import DHK4.Cover.B5_01
+public import DHK4.Cover.B5_02
+public import DHK4.Cover.B5_03
+public import DHK4.Cover.B5_04
+public import DHK4.Cover.B5_05
+public import DHK4.Cover.B5_06
+public import DHK4.Cover.B5_07
+public import DHK4.Cover.B5_08
+public import DHK4.Cover.B5_09
+public import DHK4.Cover.B5_10
+public import DHK4.Cover.B5_11
+public import DHK4.Cover.B5_12
+public import DHK4.Cover.B5_13
+public import DHK4.Cover.B5_14
+public import DHK4.Cover.B5_15
+public import DHK4.Cover.B5_16
+public import DHK4.Cover.B5_17
+public import DHK4.Cover.B5_18
+public import DHK4.Cover.B5_19
+public import DHK4.Cover.B5_20
+public import DHK4.Cover.B5_21
+public import DHK4.Cover.B5_22
+public import DHK4.Cover.B5_23
+public import DHK4.Cover.B5_24
+public import DHK4.Cover.B5_25
+public import DHK4.Cover.B5_26
+public import DHK4.Cover.B5_27
+public import DHK4.Cover.B5_28
+public import DHK4.Cover.B5_29
+public import DHK4.Cover.B5_30
+public import DHK4.Cover.B5_31
+public import DHK4.Cover.B5_32
+public import DHK4.Cover.B5_33
+public import DHK4.Cover.B5_34
+public import DHK4.Cover.B5_35
+public import DHK4.Cover.B5_36
+public import DHK4.Cover.B5_37
+public import DHK4.Cover.B5_38
+public import DHK4.Cover.B5_39
+public import DHK4.Cover.B5_40
+public import DHK4.Cover.B5_41
+public import DHK4.Cover.B5_42
+public import DHK4.Cover.B5_43
+public import DHK4.Cover.B5_44
+public import DHK4.Cover.B5_45
+public import DHK4.Cover.B5_46
+public import DHK4.Cover.B5_47
+public import DHK4.Cover.B5_48
 
 /-! Exact `DHK4.CoverBox5` from the 49 verified Box5 tiles via `CovSound.cov_sound`. -/
+
+@[expose] public section
 
 namespace DHK4.Cover.Cov
 

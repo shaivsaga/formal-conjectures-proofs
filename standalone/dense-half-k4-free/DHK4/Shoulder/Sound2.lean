@@ -1,9 +1,13 @@
-import DHK4.Shoulder.Checker2
-import DHK4.Shoulder.Sound
-import DHK4.Shoulder.Saving
-import DHK4.Shoulder.IndAffine
+module
+
+public import DHK4.Shoulder.Checker2
+public import DHK4.Shoulder.Sound
+public import DHK4.Shoulder.Saving
+public import DHK4.Shoulder.IndAffine
 
 /-! Soundness of checker version 2. -/
+
+@[expose] public section
 
 namespace DHK4.Shoulder
 
@@ -313,6 +317,5 @@ theorem signOK2_sound (hF : W.FailsStrict (cExt : ℝ)) {C : Cell} {fuel : ℕ} 
     field_simp
   rw [e3 _ _ _ hB.ne']
   exact h2
-
 
 end DHK4.Shoulder

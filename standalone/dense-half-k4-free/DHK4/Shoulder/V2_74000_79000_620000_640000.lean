@@ -1,4 +1,8 @@
-import DHK4.Shoulder.V2P_74000_79000_620000_640000_0
+module
+
+public import DHK4.Shoulder.V2P_74000_79000_620000_640000_0
+
+@[expose] public section
 
 namespace DHK4.Shoulder
 

@@ -1,6 +1,10 @@
-import DHK4.Cover.Bounds
+module
+
+public import DHK4.Cover.Bounds
 
 /-! # Scalar estimates of the rounded test (18) -/
+
+@[expose] public section
 
 namespace DHK4.Cover.Round
 

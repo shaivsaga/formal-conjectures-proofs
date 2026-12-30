@@ -1,6 +1,10 @@
-import H0Region.CellReal2
+module
+
+public import H0Region.CellReal2
 
 /-! # Soundness of the leaf test over `ℝ`: bridge condition, slopes, final linear form, Lemma X -/
+
+@[expose] public section
 
 namespace DenseHalfK4Free.H0R.Cell
 

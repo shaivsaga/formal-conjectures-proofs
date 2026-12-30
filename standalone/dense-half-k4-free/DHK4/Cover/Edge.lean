@@ -1,4 +1,9 @@
-import DHK4.Cover.Bounds
+module
+
+public import DHK4.Cover.Bounds
+
+@[expose] public section
+
 namespace DHK4.Cover
 open DenseHalfK4Free
 open scoped BigOperators

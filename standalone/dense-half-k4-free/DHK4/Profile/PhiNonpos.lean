@@ -1,8 +1,12 @@
-import DHK4.Profile.PhiScalar
-import DHK4.Profile.HighCostLower
-import DHK4.Profile.ProfileUpper
+module
+
+public import DHK4.Profile.PhiScalar
+public import DHK4.Profile.HighCostLower
+public import DHK4.Profile.ProfileUpper
 
 /-! # PROFILE sections 3 and 4: `Φ ≤ 0` for the weighted high profile -/
+
+@[expose] public section
 
 namespace DHK4.Profile
 open DenseHalfK4Free DHK4.Cover DHK4.Cover.Parts DHK4.Shoulder

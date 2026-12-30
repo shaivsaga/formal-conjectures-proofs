@@ -1,9 +1,13 @@
-import DenseHalfK4Free.VertexCaps
-import DenseHalfK4Free.HighDefs
+module
+
+public import DenseHalfK4Free.VertexCaps
+public import DenseHalfK4Free.HighDefs
 
 /-!
 # Soundness of the kernel checker for `high.cert` (definitions in `HighDefs.lean`)
 -/
+
+@[expose] public section
 
 namespace DenseHalfK4Free
 namespace High

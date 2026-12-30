@@ -1,5 +1,9 @@
-import DHK4.Cover.Edge
-import DHK4.Cover.Supply
+module
+
+public import DHK4.Cover.Edge
+public import DHK4.Cover.Supply
+
+@[expose] public section
 
 namespace DHK4.Cover.Parts
 open DenseHalfK4Free

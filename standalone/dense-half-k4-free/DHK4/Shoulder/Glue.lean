@@ -1,6 +1,10 @@
-import DHK4.Shoulder.Sound
+module
+
+public import DHK4.Shoulder.Sound
 
 /-! Checking a large certificate piece by piece. -/
+
+@[expose] public section
 
 namespace DHK4.Shoulder
 

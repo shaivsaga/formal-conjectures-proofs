@@ -1,5 +1,9 @@
-import DHK4.Cover.Supply
-import DHK4.Shoulder.NeighbourT
+module
+
+public import DHK4.Cover.Supply
+public import DHK4.Shoulder.NeighbourT
+
+@[expose] public section
 
 namespace DHK4.Shoulder
 

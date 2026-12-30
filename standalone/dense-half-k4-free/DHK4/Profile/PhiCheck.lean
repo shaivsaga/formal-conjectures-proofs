@@ -1,11 +1,15 @@
-import DHK4.Profile.CellFalse
-import Mathlib.Algebra.Polynomial.Eval.Degree
-import Mathlib.Algebra.Polynomial.BigOperators
+module
+
+public import DHK4.Profile.CellFalse
+public import Mathlib.Algebra.Polynomial.Eval.Degree
+public import Mathlib.Algebra.Polynomial.BigOperators
 
 /-! # `Φ > 0` on a cell from finitely many Bernstein controls, PROFILE section 5
 
 `h Φ` has degrees at most 4, 1, 2, 3 in `h, ε, G, p`. Its values on the `5 × 2 × 3 × 4` grid give the
 120 Bernstein controls. If all are positive then `Φ > 0` on the closed cell. -/
+
+@[expose] public section
 
 namespace DHK4.Profile
 open DenseHalfK4Free DHK4.Cover

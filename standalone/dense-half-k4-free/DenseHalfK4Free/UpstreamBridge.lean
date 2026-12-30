@@ -1,6 +1,8 @@
-import DenseHalfK4Free.Core
-import WeightedEquivalence
-import Mathlib.Topology.Order.Compact
+module
+
+public import DenseHalfK4Free.Core
+public import WeightedEquivalence
+public import Mathlib.Topology.Order.Compact
 
 /-!
 # The bridge to the upstream statement
@@ -10,6 +12,8 @@ weighted K4-free graph fails strictly at `c = 425/6498` with minimum degree `≥
 rounding are the shelf theorems `k4_free_asymptotic_iff_weighted` and `fractional_bisection_round`. The minimum degree
 comes from an actual maximizer over the simplex of weights, constructed below.
 -/
+
+@[expose] public section
 
 namespace DenseHalfK4Free
 

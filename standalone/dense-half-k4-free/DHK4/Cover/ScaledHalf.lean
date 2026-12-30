@@ -1,4 +1,8 @@
-import DHK4.Cover.Supply
+module
+
+public import DHK4.Cover.Supply
+
+@[expose] public section
 
 namespace DHK4.Cover
 open DenseHalfK4Free
@@ -148,7 +152,6 @@ theorem scaled_half_of_second {k : ℕ} (W : WeightedK4Free k) (P : Fin k → �
       W.density / 2 - (∑ u, P u * W.deg u) + ee W.G P := by
     linarith only [hscaled]
   exact rearrange W P hA
-
 
 theorem scaled_half_first {k : ℕ} (W : WeightedK4Free k) (v : Fin k) (r : ℝ) (P : Fin k → ℝ)
     (hF : W.FailsStrict (cExt : ℝ)) (hv : 1 / 2 ≤ W.deg v) (hr : 0 < r) (hr2 : r < 1 / 2)

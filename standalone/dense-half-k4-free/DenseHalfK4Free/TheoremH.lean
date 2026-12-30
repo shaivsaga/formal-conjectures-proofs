@@ -1,19 +1,21 @@
-import DenseHalfK4Free.HighCheck
-import DenseHalfK4Free.HighData0
-import DenseHalfK4Free.HighData1
-import DenseHalfK4Free.HighData2
-import DenseHalfK4Free.HighData3
-import DenseHalfK4Free.HighData4
-import DenseHalfK4Free.HighData5
-import DenseHalfK4Free.HighData6
-import DenseHalfK4Free.HighData7
-import DenseHalfK4Free.HighData8
-import DenseHalfK4Free.HighData9
-import DenseHalfK4Free.HighData10
-import DenseHalfK4Free.HighData11
-import DenseHalfK4Free.HighData12
-import DenseHalfK4Free.HighData13
-import DenseHalfK4Free.HighData14
+module
+
+public import DenseHalfK4Free.HighCheck
+public import DenseHalfK4Free.HighData0
+public import DenseHalfK4Free.HighData1
+public import DenseHalfK4Free.HighData2
+public import DenseHalfK4Free.HighData3
+public import DenseHalfK4Free.HighData4
+public import DenseHalfK4Free.HighData5
+public import DenseHalfK4Free.HighData6
+public import DenseHalfK4Free.HighData7
+public import DenseHalfK4Free.HighData8
+public import DenseHalfK4Free.HighData9
+public import DenseHalfK4Free.HighData10
+public import DenseHalfK4Free.HighData11
+public import DenseHalfK4Free.HighData12
+public import DenseHalfK4Free.HighData13
+public import DenseHalfK4Free.HighData14
 
 /-!
 # Theorem H, proved
@@ -22,6 +24,8 @@ No weighted K4-free graph with `m ≥ 0.6299` (binary64) fails strictly at `c = 
 (sha256 `83b427423db75827...`, all 513 cells, multipliers unchanged), replayed by the kernel in the `HighData*` modules.
 There are no hypotheses besides failure and density: no minimum degree, no T1, no B#.
 -/
+
+@[expose] public section
 
 namespace DenseHalfK4Free
 namespace High

@@ -1,4 +1,8 @@
-import DHK4.Cover.WalkVec
+module
+
+public import DHK4.Cover.WalkVec
+
+@[expose] public section
 
 set_option linter.unusedVariables false
 

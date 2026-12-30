@@ -1,6 +1,10 @@
-import DHK4.Profile.BandRect
+module
+
+public import DHK4.Profile.BandRect
 
 /-! # The PROFILE band as one rectangle, with no hypotheses -/
+
+@[expose] public section
 
 namespace DHK4.Profile
 

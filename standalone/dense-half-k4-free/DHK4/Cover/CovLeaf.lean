@@ -1,13 +1,17 @@
-import DHK4.Cover.CovCell
-import DHK4.Cover.SumTest
-import DHK4.Cover.PriceTest
-import DHK4.Cover.HalfAvgUniform
-import DHK4.Cover.Edge
-import DHK4.Cover.Walk
-import DHK4.Cover.Rounded
-import DHK4.Shoulder.SignPoint
+module
+
+public import DHK4.Cover.CovCell
+public import DHK4.Cover.SumTest
+public import DHK4.Cover.PriceTest
+public import DHK4.Cover.HalfAvgUniform
+public import DHK4.Cover.Edge
+public import DHK4.Cover.Walk
+public import DHK4.Cover.Rounded
+public import DHK4.Shoulder.SignPoint
 
 /-! # Soundness of the scalar leaves -/
+
+@[expose] public section
 
 namespace DHK4.Cover.Cov
 open DenseHalfK4Free DHK4.Cover DHK4.Cover.Parts DHK4.Shoulder

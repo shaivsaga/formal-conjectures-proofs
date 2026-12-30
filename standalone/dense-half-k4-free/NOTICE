@@ -1,7 +1,7 @@
 DenseHalfK4Free (425/6498)
 
-The formal theorem statement and `innerEdges` definition in `Solution.lean`
-are derived from `google-deepmind/formal-conjectures` at commit
+The formal theorem statement and `innerEdges` definition in `Challenge.lean` and
+`Solution.lean` are derived from `google-deepmind/formal-conjectures` at commit
 `cf95275ab9c511809aadb90ee53855a2c9054188`
 (`FormalConjectures/Arxiv/2611.07082/DenseHalfK4Free.lean`):
   Copyright 2026 The Formal Conjectures Authors.
@@ -9,8 +9,8 @@ are derived from `google-deepmind/formal-conjectures` at commit
   https://github.com/google-deepmind/formal-conjectures/tree/cf95275ab9c511809aadb90ee53855a2c9054188
 
 This proof depends on Mathlib (`leanprover-community/mathlib4`, revision
-`d13f23b723b8a846827a245b89c10fc7d3f11612`, tag `v4.34.1`), licensed under
-the Apache License, Version 2.0, and Lean 4 (`v4.34.1`), licensed under the
+`56a005855ea17e0b0958f73ec801ae140b0a1679`, tag `v4.35.0`), licensed under
+the Apache License, Version 2.0, and Lean 4 (`v4.35.0`), licensed under the
 Apache License, Version 2.0.
 
 The conjecture itself is Conjecture 2.3 of:

@@ -1,6 +1,10 @@
-import DenseHalfK4Free.Core
+module
+
+public import DenseHalfK4Free.Core
 
 /-! # Weighted edge calculus for the H0 region: two-graph profiles, neighbourhood profiles -/
+
+@[expose] public section
 
 namespace DenseHalfK4Free
 namespace H0R

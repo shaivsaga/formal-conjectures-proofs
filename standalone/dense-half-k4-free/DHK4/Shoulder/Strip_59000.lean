@@ -1,16 +1,20 @@
-import DHK4.Shoulder.Glue
-import DHK4.Shoulder.Grid10
-import DHK4.Shoulder.Grid11
-import DHK4.Shoulder.GridB_59000_64000_660000_680000
-import DHK4.Shoulder.RectCap
-import DHK4.Shoulder.V4_59000_61500_620000_630000
-import DHK4.Shoulder.V4_59000_61500_630000_640000
-import DHK4.Shoulder.V4_59000_61500_640000_650000
-import DHK4.Shoulder.V4_59000_61500_650000_660000
-import DHK4.Shoulder.V4_61500_64000_620000_630000
-import DHK4.Shoulder.V4_61500_64000_630000_640000
-import DHK4.Shoulder.V4_61500_64000_640000_650000
-import DHK4.Shoulder.V4_61500_64000_650000_660000
+module
+
+public import DHK4.Shoulder.Glue
+public import DHK4.Shoulder.Grid10
+public import DHK4.Shoulder.Grid11
+public import DHK4.Shoulder.GridB_59000_64000_660000_680000
+public import DHK4.Shoulder.RectCap
+public import DHK4.Shoulder.V4_59000_61500_620000_630000
+public import DHK4.Shoulder.V4_59000_61500_630000_640000
+public import DHK4.Shoulder.V4_59000_61500_640000_650000
+public import DHK4.Shoulder.V4_59000_61500_650000_660000
+public import DHK4.Shoulder.V4_61500_64000_620000_630000
+public import DHK4.Shoulder.V4_61500_64000_630000_640000
+public import DHK4.Shoulder.V4_61500_64000_640000_650000
+public import DHK4.Shoulder.V4_61500_64000_650000_660000
+
+@[expose] public section
 
 set_option maxRecDepth 100000
 

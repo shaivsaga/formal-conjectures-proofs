@@ -1,10 +1,14 @@
-import BSharpCap.CapCheckSound
+module
+
+public import BSharpCap.CapCheckSound
 
 /-!
 # From a vertex of a failing graph to a closed cap
 
 `cap_closed`: an accepted certificate (`checkB` or `checkC`) proves the claim of one cap plane for all weighted K4-free graphs.
 -/
+
+@[expose] public section
 
 namespace DenseHalfK4Free
 namespace Cap

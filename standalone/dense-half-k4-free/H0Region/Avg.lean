@@ -1,6 +1,10 @@
-import H0Region.Bridge
+module
+
+public import H0Region.Bridge
 
 /-! # Averaging over the ring edges, and Lemma E -/
+
+@[expose] public section
 
 namespace DenseHalfK4Free
 namespace H0R

@@ -1,6 +1,10 @@
-import DenseHalfK4Free.VertexCaps
+module
+
+public import DenseHalfK4Free.VertexCaps
 
 /-! # Weighted edge calculus: three-part profiles, walks with three edges, four-cycles -/
+
+@[expose] public section
 
 namespace DenseHalfK4Free
 namespace Cap

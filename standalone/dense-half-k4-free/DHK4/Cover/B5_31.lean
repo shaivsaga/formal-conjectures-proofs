@@ -1,7 +1,12 @@
-import DHK4.Cover.B5_31_R
-import DHK4.Cover.B5_31_S0
-import DHK4.Cover.B5_31_S1
-import DHK4.Cover.B5_31_S2
+module
+
+public import DHK4.Cover.B5_31_R
+public import DHK4.Cover.B5_31_S0
+public import DHK4.Cover.B5_31_S1
+public import DHK4.Cover.B5_31_S2
+
+@[expose] public section
+
 set_option maxRecDepth 100000
 
 namespace DHK4.Cover.Cov.B5_31

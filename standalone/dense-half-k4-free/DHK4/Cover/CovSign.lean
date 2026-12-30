@@ -1,8 +1,12 @@
-import DHK4.Cover.CovSave
-import DHK4.Cover.CovTree
-import DHK4.Cover.Dual
+module
+
+public import DHK4.Cover.CovSave
+public import DHK4.Cover.CovTree
+public import DHK4.Cover.Dual
 
 /-! # Sign leaves of the COVER checker -/
+
+@[expose] public section
 
 namespace DHK4.Cover.Cov
 open DenseHalfK4Free DHK4.Cover DHK4.Cover.Parts DHK4.Shoulder DHK4.Profile.Ck

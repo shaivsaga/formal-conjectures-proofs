@@ -1,6 +1,10 @@
-import DHK4.Cover.WalkAverage
+module
+
+public import DHK4.Cover.WalkAverage
 
 /-! # Three-edge walks: the averaging inequality (24) -/
+
+@[expose] public section
 
 namespace DHK4.Cover.Walk
 open DenseHalfK4Free

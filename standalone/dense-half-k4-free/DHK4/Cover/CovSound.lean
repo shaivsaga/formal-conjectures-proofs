@@ -1,10 +1,14 @@
-import DHK4.Cover.CovSign
-import DHK4.FinalJoin
+module
+
+public import DHK4.Cover.CovSign
+public import DHK4.FinalJoin
 
 /-! # COVER checker: all leaves, tiles, tilings
 
 `tile_sound` turns one accepted tile into a `Rect`. `cov_sound` joins any number of tiles of any size.
 `cover_boxes` gives the six boxes of `FinalJoin`. The only inputs are Boolean checks. -/
+
+@[expose] public section
 
 namespace DHK4.Cover.Cov
 open DenseHalfK4Free

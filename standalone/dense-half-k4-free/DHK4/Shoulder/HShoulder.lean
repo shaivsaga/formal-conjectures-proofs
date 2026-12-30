@@ -1,23 +1,27 @@
-import DHK4.Shoulder.Strip_24000
-import DHK4.Shoulder.Strip_29000
-import DHK4.Shoulder.Strip_34000
-import DHK4.Shoulder.Strip_39000
-import DHK4.Shoulder.Strip_44000
-import DHK4.Shoulder.Strip_49000
-import DHK4.Shoulder.Strip_54000
-import DHK4.Shoulder.Strip_59000
-import DHK4.Shoulder.Strip_64000
-import DHK4.Shoulder.Strip_69000
-import DHK4.Shoulder.Strip_74000
-import DHK4.Shoulder.Strip_79000
-import DHK4.Shoulder.Strip_84000
-import DHK4.Shoulder.Strip_89000
-import DHK4.Shoulder.Strip_94000
-import DHK4.Shoulder.Strip_99000
-import DHK4.Shoulder.Strip_104000
-import DHK4.Shoulder.Strip_109000
-import DHK4.Shoulder.Strip_114000
-import DHK4.Shoulder.RectCap
+module
+
+public import DHK4.Shoulder.Strip_24000
+public import DHK4.Shoulder.Strip_29000
+public import DHK4.Shoulder.Strip_34000
+public import DHK4.Shoulder.Strip_39000
+public import DHK4.Shoulder.Strip_44000
+public import DHK4.Shoulder.Strip_49000
+public import DHK4.Shoulder.Strip_54000
+public import DHK4.Shoulder.Strip_59000
+public import DHK4.Shoulder.Strip_64000
+public import DHK4.Shoulder.Strip_69000
+public import DHK4.Shoulder.Strip_74000
+public import DHK4.Shoulder.Strip_79000
+public import DHK4.Shoulder.Strip_84000
+public import DHK4.Shoulder.Strip_89000
+public import DHK4.Shoulder.Strip_94000
+public import DHK4.Shoulder.Strip_99000
+public import DHK4.Shoulder.Strip_104000
+public import DHK4.Shoulder.Strip_109000
+public import DHK4.Shoulder.Strip_114000
+public import DHK4.Shoulder.RectCap
+
+@[expose] public section
 
 set_option maxRecDepth 100000
 

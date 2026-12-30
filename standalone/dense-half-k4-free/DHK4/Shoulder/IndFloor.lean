@@ -1,4 +1,8 @@
-import DHK4.Shoulder.CoverFloor
+module
+
+public import DHK4.Shoulder.CoverFloor
+
+@[expose] public section
 
 namespace DHK4.Shoulder
 

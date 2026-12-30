@@ -1,6 +1,10 @@
-import DHK4.Shoulder.Checker4
+module
+
+public import DHK4.Shoulder.Checker4
 
 /-! Soundness of the version-4 sign leaf (multiplier terms, sixteen corners). -/
+
+@[expose] public section
 
 namespace DHK4.Shoulder
 

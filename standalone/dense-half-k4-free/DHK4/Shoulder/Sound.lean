@@ -1,7 +1,11 @@
-import DHK4.Shoulder.SoundB
-import DHK4.GlobalBlueprint
+module
+
+public import DHK4.Shoulder.SoundB
+public import DHK4.GlobalBlueprint
 
 /-! The checker is sound, and a checked certificate gives a `DHK4.Rect`. -/
+
+@[expose] public section
 
 namespace DHK4.Shoulder
 

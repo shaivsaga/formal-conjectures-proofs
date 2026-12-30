@@ -1,5 +1,10 @@
+module
+
 /-! # Leaf test for one cell, written once for every number type (core Lean only)
 The kernel runs it on dyadic numbers, the soundness proof reads the same formula over `ℝ`. Parameters are untrusted. -/
+
+@[expose] public section
+
 namespace DenseHalfK4Free.H0R.Cell
 
 /-- Dyadic number `n / 2^e`. -/

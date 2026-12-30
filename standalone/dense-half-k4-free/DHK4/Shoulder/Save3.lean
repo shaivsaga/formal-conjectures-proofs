@@ -1,7 +1,11 @@
-import DHK4.Shoulder.HalfPath
-import DHK4.Shoulder.Cover3
+module
+
+public import DHK4.Shoulder.HalfPath
+public import DHK4.Shoulder.Cover3
 
 /-! Bounds for the high excess in a neighbourhood, with the saving from the inner cover number. -/
+
+@[expose] public section
 
 namespace DHK4.Shoulder
 

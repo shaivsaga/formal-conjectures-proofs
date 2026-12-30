@@ -1,6 +1,10 @@
-import DHK4.Cover.WalkPath
+module
+
+public import DHK4.Cover.WalkPath
 
 /-! # The scalar inequalities behind (22), inner and outer part -/
+
+@[expose] public section
 
 namespace DHK4.Cover.Walk
 

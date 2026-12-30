@@ -1,5 +1,9 @@
-import DHK4.Shoulder.V4P_54000_56500_650000_660000_0
-import DHK4.Shoulder.V4P_54000_56500_650000_660000_1
+module
+
+public import DHK4.Shoulder.V4P_54000_56500_650000_660000_0
+public import DHK4.Shoulder.V4P_54000_56500_650000_660000_1
+
+@[expose] public section
 
 set_option maxHeartbeats 0
 

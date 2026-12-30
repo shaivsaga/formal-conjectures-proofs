@@ -1,6 +1,10 @@
-import DHK4.Profile.PhiNonpos
+module
+
+public import DHK4.Profile.PhiNonpos
 
 /-! # `z ≥ 0`, UPPER_PROOF section 2 -/
+
+@[expose] public section
 
 namespace DHK4.Cover
 open DenseHalfK4Free

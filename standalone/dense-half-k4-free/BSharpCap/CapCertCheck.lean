@@ -1,4 +1,6 @@
 /- No imports beyond core Lean: the data shards need no Mathlib in memory. -/
+module
+
 /-!
 # Kernel checker for cap planes (definitions; soundness is in `CapCheckSound.lean`)
 
@@ -9,6 +11,8 @@ form encloses the quantity times `16 n T³`; the common denominator `16 n` belon
 * `Tr` proves Theorem B# (`CondA`, `CondB`) on a box of `(d, z = e/d²)`; the inner variables are `(p, θ)`.
 * `Ou`, `In` prove Theorem C on a box of `(d, z, s)`, `s = S - cap`; the inner variables are `(a, v, m)`.
 -/
+
+@[expose] public section
 
 namespace DenseHalfK4Free
 namespace Cap

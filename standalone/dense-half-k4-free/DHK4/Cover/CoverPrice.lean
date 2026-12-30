@@ -1,7 +1,11 @@
-import DHK4.Cover.ZNonneg
-import DHK4.Shoulder.CoverFloor
+module
+
+public import DHK4.Cover.ZNonneg
+public import DHK4.Shoulder.CoverFloor
 
 /-! # Prices of low profiles and the cover floors, UPPER_PROOF (4) and (5) -/
+
+@[expose] public section
 
 namespace DHK4.Cover
 open DenseHalfK4Free DHK4.Cover.Parts DHK4.Shoulder

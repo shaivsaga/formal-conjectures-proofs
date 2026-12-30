@@ -1,6 +1,10 @@
-import DHK4.Shoulder.Opt3B
+module
+
+public import DHK4.Shoulder.Opt3B
 
 /-! Soundness of the version-3 sign leaf. -/
+
+@[expose] public section
 
 namespace DHK4.Shoulder
 

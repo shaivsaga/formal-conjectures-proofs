@@ -1,9 +1,13 @@
-import DHK4.Cover.WalkCross
-import DHK4.Cover.WalkDelete
-import DHK4.Cover.WalkRetained
-import DHK4.Cover.WalkIdentities
+module
+
+public import DHK4.Cover.WalkCross
+public import DHK4.Cover.WalkDelete
+public import DHK4.Cover.WalkRetained
+public import DHK4.Cover.WalkIdentities
 
 /-! # `walk_refutes`: assembly of the deletion, the walk and the averaging (25) -/
+
+@[expose] public section
 
 namespace DHK4.Cover
 open DenseHalfK4Free

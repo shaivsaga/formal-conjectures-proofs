@@ -1,4 +1,8 @@
-import DHK4.Shoulder.Glue
+module
+
+public import DHK4.Shoulder.Glue
+
+@[expose] public section
 
 set_option maxRecDepth 100000
 

@@ -1,4 +1,6 @@
-import DenseHalfK4Free.Core
+module
+
+public import DenseHalfK4Free.Core
 
 /-!
 # Vertex caps and one-vertex rows (`opus_O2_statement_S.md`, sections 1-2)
@@ -6,6 +8,8 @@ import DenseHalfK4Free.Core
 `d = a + b` splits the degree of `y` over `L = {d < 1/2}` and `H`; `S y` is the sum of degrees over `N(y)`.
 The caps on `S` come from real splits of the failing graph, the rows from double counting and weighted Mantel.
 -/
+
+@[expose] public section
 
 namespace DenseHalfK4Free
 namespace WeightedK4Free

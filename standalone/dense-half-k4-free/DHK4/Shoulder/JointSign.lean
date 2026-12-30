@@ -1,4 +1,8 @@
-import DHK4.Shoulder.SignPoint
+module
+
+public import DHK4.Shoulder.SignPoint
+
+@[expose] public section
 
 namespace DHK4.Shoulder
 

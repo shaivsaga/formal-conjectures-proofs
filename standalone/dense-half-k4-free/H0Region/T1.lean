@@ -1,7 +1,11 @@
-import H0Region.Avg
-import H0Region.FlagRun
+module
+
+public import H0Region.Avg
+public import H0Region.FlagRun
 
 /-! # Lemma 3 on real weighted graphs, from the order-6 flag certificate -/
+
+@[expose] public section
 
 namespace DenseHalfK4Free
 namespace H0R

@@ -1,4 +1,8 @@
-import DHK4.Cover.WalkGraph
+module
+
+public import DHK4.Cover.WalkGraph
+
+@[expose] public section
 
 namespace DHK4.Cover.Walk
 open DenseHalfK4Free
@@ -144,6 +148,5 @@ theorem edge_average_lower {k : ℕ} (G : SimpleGraph (Fin k)) [DecidableRel G.A
   linarith
 
 end Vector
-
 
 end DHK4.Cover.Walk

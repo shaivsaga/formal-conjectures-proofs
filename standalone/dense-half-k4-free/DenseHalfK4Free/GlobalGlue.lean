@@ -1,7 +1,9 @@
-import DenseHalfK4Free.UpstreamBridge
-import DenseHalfK4Free.TheoremH
-import DenseHalfK4Free.TheoremL
-import DenseHalfK4Free.CodegreeCut
+module
+
+public import DenseHalfK4Free.UpstreamBridge
+public import DenseHalfK4Free.TheoremH
+public import DenseHalfK4Free.TheoremL
+public import DenseHalfK4Free.CodegreeCut
 
 /-!
 # Assembly: from the open slots to the verbatim upstream statement
@@ -9,6 +11,8 @@ import DenseHalfK4Free.CodegreeCut
 `GlobalSlabAtlas` lists exactly what is still missing. The sparse range, the minimum degree reduction and Theorem H
 are proved and therefore are not fields any more.
 -/
+
+@[expose] public section
 
 namespace DenseHalfK4Free
 

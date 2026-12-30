@@ -1,5 +1,11 @@
-import BSharpCap.CapCertCheck
+module
+
+public import BSharpCap.CapCertCheck
+
 /-! Certificates in chunks: one kernel evaluation per subtree, joined by proof terms. No Mathlib. -/
+
+@[expose] public section
+
 namespace DenseHalfK4Free.Cap
 
 /-- Some tree is accepted on this box. -/

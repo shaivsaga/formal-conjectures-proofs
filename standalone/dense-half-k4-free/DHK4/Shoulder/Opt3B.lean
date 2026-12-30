@@ -1,7 +1,11 @@
-import DHK4.Shoulder.Opt3
+module
+
+public import DHK4.Shoulder.Opt3
 
 /-! Every option of a version-3 sign leaf really bounds `highT`: the unbalanced forms, and the
 statement for all options. -/
+
+@[expose] public section
 
 namespace DHK4.Shoulder
 

@@ -1,5 +1,7 @@
-import BSharpCap.CapTypes
-import DenseHalfK4Free.LowCheck
+module
+
+public import BSharpCap.CapTypes
+public import DenseHalfK4Free.LowCheck
 
 /-!
 # One vertex above a cap of Theorem L
@@ -7,6 +9,8 @@ import DenseHalfK4Free.LowCheck
 `Good m1 hi p`: the piece `p` of a cap table has an accepted certificate at density `m1`. Then no failing graph of density at most
 `m1` has a vertex on `p` with `S` above the cap.
 -/
+
+@[expose] public section
 
 namespace DenseHalfK4Free
 namespace Cap

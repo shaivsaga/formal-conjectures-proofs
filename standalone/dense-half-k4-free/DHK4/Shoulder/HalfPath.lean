@@ -1,6 +1,10 @@
-import DHK4.Shoulder.Saving
+module
+
+public import DHK4.Shoulder.Saving
 
 /-! The first half bound along a segment of profiles, with the saving inside the gap condition. -/
+
+@[expose] public section
 
 namespace DHK4.Shoulder
 

@@ -1,6 +1,10 @@
-import H0Region.PieceDefs
+module
+
+public import H0Region.PieceDefs
 
 /-! H0 certificates are written directly with `Piece` and `Tree` constructors. -/
+
+@[expose] public section
 
 namespace DenseHalfK4Free.H0R.Cell
 

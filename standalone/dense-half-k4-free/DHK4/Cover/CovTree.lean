@@ -1,9 +1,13 @@
-import DHK4.Cover.CovLeaf
-import DHK4.Cover.SmallDeficit
-import DHK4.Profile.CheckSound
-import H0Region.H0RegionMain
+module
+
+public import DHK4.Cover.CovLeaf
+public import DHK4.Cover.SmallDeficit
+public import DHK4.Profile.CheckSound
+public import H0Region.H0RegionMain
 
 /-! # The COVER tree: splits, the root window, and the stability core -/
+
+@[expose] public section
 
 namespace DHK4.Cover.Cov
 open DenseHalfK4Free DHK4.Cover DHK4.Cover.Parts DHK4.Shoulder

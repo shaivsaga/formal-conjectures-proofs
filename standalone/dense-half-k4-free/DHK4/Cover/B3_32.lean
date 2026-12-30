@@ -1,14 +1,19 @@
-import DHK4.Cover.B3_32_R
-import DHK4.Cover.B3_32_S0
-import DHK4.Cover.B3_32_S1
-import DHK4.Cover.B3_32_S2
-import DHK4.Cover.B3_32_S3
-import DHK4.Cover.B3_32_S4
-import DHK4.Cover.B3_32_S5
-import DHK4.Cover.B3_32_S6
-import DHK4.Cover.B3_32_S7
-import DHK4.Cover.B3_32_S8
-import DHK4.Cover.B3_32_S9
+module
+
+public import DHK4.Cover.B3_32_R
+public import DHK4.Cover.B3_32_S0
+public import DHK4.Cover.B3_32_S1
+public import DHK4.Cover.B3_32_S2
+public import DHK4.Cover.B3_32_S3
+public import DHK4.Cover.B3_32_S4
+public import DHK4.Cover.B3_32_S5
+public import DHK4.Cover.B3_32_S6
+public import DHK4.Cover.B3_32_S7
+public import DHK4.Cover.B3_32_S8
+public import DHK4.Cover.B3_32_S9
+
+@[expose] public section
+
 set_option maxRecDepth 100000
 
 namespace DHK4.Cover.Cov.B3_32

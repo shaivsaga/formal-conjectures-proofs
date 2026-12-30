@@ -1,6 +1,10 @@
-import H0Region.Spec
+module
+
+public import H0Region.Spec
 
 /-! # Choosing the threshold `q` and the part `J` of the low vertices that is moved to the ring -/
+
+@[expose] public section
 
 namespace DenseHalfK4Free
 namespace H0R

@@ -1,10 +1,14 @@
-import DHK4.Cover.Bounds
+module
+
+public import DHK4.Cover.Bounds
 
 /-!
 # Cover/Supply.lean — statements that SUPPLY the hypotheses of `Cover/Bounds.lean`
 
 Additive to the frozen `Bounds.lean`. Each spec is a definition, not an assumption: a seat must prove it.
 -/
+
+@[expose] public section
 
 namespace DHK4.Cover
 

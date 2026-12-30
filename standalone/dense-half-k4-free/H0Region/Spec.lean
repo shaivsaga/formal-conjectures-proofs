@@ -1,6 +1,10 @@
-import H0Region.Avg
+module
+
+public import H0Region.Avg
 
 /-! # Lemma R: spectral bound for the ring graph, by elementary squares -/
+
+@[expose] public section
 
 namespace DenseHalfK4Free
 namespace H0R

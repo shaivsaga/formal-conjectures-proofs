@@ -1,15 +1,19 @@
-import DHK4.FinalJoin
-import DHK4.Cover.CovSound
-import DHK4.Cover.B4_00
-import DHK4.Cover.B4_01
-import DHK4.Cover.B4_02
-import DHK4.Cover.B4_03
-import DHK4.Cover.B4_04
-import DHK4.Cover.B4_05
-import DHK4.Cover.B4_06
-import DHK4.Cover.B4_07
+module
+
+public import DHK4.FinalJoin
+public import DHK4.Cover.CovSound
+public import DHK4.Cover.B4_00
+public import DHK4.Cover.B4_01
+public import DHK4.Cover.B4_02
+public import DHK4.Cover.B4_03
+public import DHK4.Cover.B4_04
+public import DHK4.Cover.B4_05
+public import DHK4.Cover.B4_06
+public import DHK4.Cover.B4_07
 
 /-! Exact `DHK4.CoverBox4` from the 8 verified Box4 tiles via `CovSound.cov_sound`. -/
+
+@[expose] public section
 
 namespace DHK4.Cover.Cov
 

@@ -1,4 +1,8 @@
-import DHK4.Cover.WalkGraph
+module
+
+public import DHK4.Cover.WalkGraph
+
+@[expose] public section
 
 namespace DHK4.Cover.Walk
 

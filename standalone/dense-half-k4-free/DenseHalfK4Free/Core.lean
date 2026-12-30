@@ -1,8 +1,10 @@
-import Mathlib.Combinatorics.SimpleGraph.Clique
-import Mathlib.Data.Rat.Defs
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.Clique
+public import Mathlib.Data.Rat.Defs
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Tactic
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 
 /-!
 # Finite weighted K4-free graphs: definitions and the vector calculus
@@ -12,6 +14,8 @@ Track 4 draft. Everything below them is proved here from scratch.
 A *profile* is a vector `x : Fin k → ℝ` of vertex masses; `nb G x v` is its mass next to `v`
 and `ee G x` its edge mass.
 -/
+
+@[expose] public section
 
 namespace DenseHalfK4Free
 

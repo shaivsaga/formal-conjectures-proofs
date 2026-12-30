@@ -1,4 +1,9 @@
-import DHK4.Cover.B3_28_R
+module
+
+public import DHK4.Cover.B3_28_R
+
+@[expose] public section
+
 set_option maxRecDepth 100000
 
 namespace DHK4.Cover.Cov.B3_28_S0

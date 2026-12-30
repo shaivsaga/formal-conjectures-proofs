@@ -1,4 +1,8 @@
-import DHK4.Cover.WalkPath
+module
+
+public import DHK4.Cover.WalkPath
+
+@[expose] public section
 
 namespace DHK4.Cover.Walk
 

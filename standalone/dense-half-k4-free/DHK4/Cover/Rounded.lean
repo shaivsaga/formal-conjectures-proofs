@@ -1,12 +1,16 @@
-import DHK4.Cover.RoundThresh
-import DHK4.Cover.RoundScalar
-import DHK4.Cover.Moment2
-import DHK4.Cover.HalfAvg
-import DHK4.Cover.HighEdge
-import DHK4.Cover.Coords
-import DHK4.Cover.WalkVec
+module
+
+public import DHK4.Cover.RoundThresh
+public import DHK4.Cover.RoundScalar
+public import DHK4.Cover.Moment2
+public import DHK4.Cover.HalfAvg
+public import DHK4.Cover.HighEdge
+public import DHK4.Cover.Coords
+public import DHK4.Cover.WalkVec
 
 /-! # `rounded_refutes`: the threshold rounding of the fractional high cover -/
+
+@[expose] public section
 
 namespace DHK4.Cover
 open DenseHalfK4Free Parts Walk

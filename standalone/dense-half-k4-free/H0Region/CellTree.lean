@@ -1,6 +1,11 @@
-import H0Region.CellDefs
+module
+
+public import H0Region.CellDefs
 
 /-! # Executable leaf check and split tree (core Lean only) -/
+
+@[expose] public section
+
 namespace DenseHalfK4Free.H0R.Cell
 
 def con : Con Dy where
