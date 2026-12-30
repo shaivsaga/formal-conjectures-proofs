@@ -37,7 +37,7 @@ This Challenge module matches `FormalConjectures/Arxiv/2611.07082/DenseHalfK4Fre
 
 @[expose] public section
 
-namespace Arxiv.«2611.07082»
+namespace Arxiv2611_07082
 
 open scoped Classical in
 /-- The number of edges of `G` with both endpoints in `A`. -/
@@ -56,4 +56,4 @@ theorem k4_free_balanced_bipartition (ε : ℝ) (hε : 0 < ε) :
         (innerEdges G Aᶜ : ℝ) ≤ (425 / 6498 + ε) * n ^ 2 := by
   sorry
 
-end Arxiv.«2611.07082»
+end Arxiv2611_07082

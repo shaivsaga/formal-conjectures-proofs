@@ -92,10 +92,10 @@ review:
     files and independent kernel replay performed.
 
 alignment:
-  namespace: "Arxiv.«2611.07082»"
+  namespace: "Arxiv2611_07082"
   statements:
     - source: "Conjecture 2.3 of arXiv:2611.07082"
-      lean: "Arxiv.«2611.07082».k4_free_balanced_bipartition"
+      lean: "Arxiv2611_07082.k4_free_balanced_bipartition"
       module: "Challenge"
       status: "proved"
       note: >-
